@@ -72,6 +72,7 @@ p { text-wrap: pretty; color: var(--slate); }
 .nav-wrap, #nav, .nav-actions, .brand, .lang-toggle, .nav-contact { display: flex; align-items: center; }
 .nav-wrap { justify-content: space-between; min-height: 76px; gap: 24px; }
 .brand, #toTop { color: #c5a46d; font: 400 2.65rem/1 UnifrakturMaguntia, serif; }
+.brand-sub { color: #dae5ed; font: 700 .56rem/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin-left: 7px; align-self: flex-end; padding-bottom: .55em; }
 .brand img { width: 58px; padding-left: 15px; border-left: 1px solid #907751; margin-left: 16px; }
 #nav { gap: clamp(20px, 2.5vw, 40px); }
 #nav a, .nav-actions { font-size: .91rem; font-weight: 510; }

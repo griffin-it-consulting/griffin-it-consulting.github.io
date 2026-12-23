@@ -1,26 +1,26 @@
-# Griffin AWS — Independent cloud consulting
+# Griffin IT Consulting — Independent cloud consulting
 
-[View the site](https://emanuelgm1998-byte.github.io/) · [Leer en español](README.es.md)
+[View the site](https://griffin-it-consulting.github.io/) · [Leer en español](README.es.md)
 
-Griffin AWS provides independent infrastructure reviews for teams deciding whether to approve an AWS change. Each review covers costs, permissions, risks, acceptance criteria and rollback steps.
+Griffin IT Consulting provides independent infrastructure reviews for teams deciding whether to approve an AWS change. Each review covers costs, permissions, risks, acceptance criteria and rollback steps.
 
-The [sample decision brief](https://emanuelgm1998-byte.github.io/assets/reports/review-en.html) compares three Amazon ECS capacity options using illustrative figures. It includes a recommendation, a test plan and criteria for authorizing a pilot. [Download the one-page PDF](assets/reports/review-en.pdf) or [read the Markdown version](assets/reports/review-en.md).
+The [sample decision brief](https://griffin-it-consulting.github.io/assets/reports/review-en.html) compares three Amazon ECS capacity options using illustrative figures. It includes a recommendation, a test plan and criteria for authorizing a pilot. [Download the one-page PDF](assets/reports/review-en.pdf) or [read the Markdown version](assets/reports/review-en.md).
 
 ## AWS Architecture Series
 
 | Project | Access | What you can evaluate |
 | --- | --- | --- |
-| [Serverless SaaS Architecture](https://github.com/emanuelgm1998-byte/aws-serverless-saas-platform) | Public | Tenant isolation design, diagrams and infrastructure contracts. Application implementation is pending. |
-| [Cloud Security & CSPM](https://github.com/emanuelgm1998-byte/aws-cloud-security-platform) | Public | Finding prioritization, control coverage and simulated response in a custom local dashboard. |
-| [Intelligent FinOps](https://github.com/emanuelgm1998-byte/aws-intelligent-finops) | Public | Cost estimates with explicit assumptions and proposed Terraform changes for review. |
-| [AI Business Automation](https://github.com/emanuelgm1998-byte/aws-ai-business-automation) | Public | A local sales workflow with consent, human approval and simulated delivery in Sales Kit v0.2. |
-| [Secure Cloud Foundation](https://github.com/emanuelgm1998-byte/aws-secure-cloud-foundation) | Public | Network segmentation, permissions and auditing for one AWS account and Region. |
-| [DevSecOps Platform](https://github.com/emanuelgm1998-byte/aws-devsecops-platform) | Public | Continuous integration checks and reusable GitHub Actions workflows. |
-| [Container Platform](https://github.com/emanuelgm1998-byte/aws-container-platform) | Public | Amazon ECS Fargate service configuration with private networking and release controls. |
+| [Serverless SaaS Architecture](https://github.com/griffin-it-consulting/aws-serverless-saas-platform) | Public | Tenant isolation design, diagrams and infrastructure contracts. Application implementation is pending. |
+| [Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform) | Public | Finding prioritization, control coverage and simulated response in a custom local dashboard. |
+| [Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops) | Public | Cost estimates with explicit assumptions and proposed Terraform changes for review. |
+| [AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation) | Public | A local sales workflow with consent, human approval and simulated delivery in Sales Kit v0.2. |
+| [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) | Public | Network segmentation, permissions and auditing for one AWS account and Region. |
+| [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) | Public | Continuous integration checks and reusable GitHub Actions workflows. |
+| [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) | Public | Amazon ECS Fargate service configuration with private networking and release controls. |
 
 ## Profile and website
 
-The [directory of all nine repositories](https://emanuelgm1998-byte.github.io/#repositories) includes the seven projects, the [engineering profile](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte) and the [Griffin AWS website source](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte.github.io).
+The [directory of all nine repositories](https://griffin-it-consulting.github.io/#repositories) includes the seven projects, the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
 
 ## Education and certifications
 

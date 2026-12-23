@@ -47,7 +47,7 @@
     if (feedback) feedback.textContent = "";
     if (menu) setMenu(false);
     if (!enDescription) return;
-    document.title = english ? enTitle : "Griffin AWS | Revisión independiente de infraestructura AWS";
+    document.title = english ? enTitle : "Griffin IT Consulting | Revisión independiente de infraestructura AWS";
     const description = english ? enDescription
       : "Compara costos, permisos y alternativas de despliegue antes de aprobar un cambio en AWS. Recibe un informe para ingeniería y finanzas.";
     for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')) tag.content = description;

@@ -1,4 +1,4 @@
-# Griffin AWS | Revisión de un cambio de infraestructura
+# Griffin IT Consulting | Revisión de un cambio de infraestructura
 ## Aumentar la capacidad de una API durante el horario punta
 
 **Informe ilustrativo.** La carga, la tarifa y el umbral de aceptación son ficticios. Este ejemplo se elaboró sin datos de clientes ni acceso a una cuenta AWS.

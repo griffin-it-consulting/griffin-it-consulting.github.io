@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emanuelgm1998-byte.github.io/sitemap.xml
+Sitemap: https://griffin-it-consulting.github.io/sitemap.xml
