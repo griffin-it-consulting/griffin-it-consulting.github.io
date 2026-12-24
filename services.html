@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="description" content="Compare fixed-price AWS reviews for Terraform, cloud costs, GitHub Actions, Fargate, SaaS, security and Python workflows. Written reports from USD 49."><link rel="canonical" href="https://griffin-it-consulting.github.io/services.html"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AWS engineering reviews | Griffin IT Consulting</title>
+<!doctype html><html lang="en"><head><meta name="description" content="Compare fixed-price AWS reviews for Terraform, cloud costs, GitHub Actions, Fargate, SaaS, security and Python workflows. Written reports from USD 49."><link rel="canonical" href="https://griffin-it-consulting.github.io/services.html"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AWS Consulting Services &amp; Pricing | Griffin IT Consulting</title>
 <style>
 :root{color-scheme:dark;--night:#080d15;--paper:#0c1420;--panel:#111c2e;--line:#293649;--gold:#e6bd77;--ink:#f4f6f9;--muted:#b7c4d5}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -43,6 +43,46 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 .footer-wordmark sup{font:12px/1 system-ui,sans-serif;color:var(--gold);align-self:flex-start;margin-left:-5px}
 .footer-note{font-size:13px;color:var(--muted)}
 .footer-action{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600}
+
+/* Service catalogue and package presentation */
+header .header-inner{padding-block:28px 48px}
+header h1{max-width:820px}
+.hero-label,.section-kicker{font-size:.74rem;font-weight:750;letter-spacing:.17em;color:var(--gold)}
+.hero-label{margin-top:30px}
+.hero-actions,.hero-facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-actions{margin-top:24px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:650;font-size:.95rem}
+.primary-action{background:var(--gold);color:var(--night)}
+.primary-action:hover{background:#f5d598;color:var(--night)}
+.secondary-action{border:1px solid #465671;color:var(--ink)}
+.hero-facts{margin-top:27px;gap:8px 20px;color:var(--muted);font-size:.84rem}
+.hero-facts span{border-left:2px solid #806b46;padding-left:9px}
+.directory{margin-bottom:36px}
+.directory h2{margin:8px 0}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin:20px 0 0}
+.directory-card{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 32px 16px 16px;background:var(--paper);border:1px solid var(--line);border-radius:9px;text-decoration:none;line-height:1.4}
+.directory-card:hover{border-color:var(--gold);background:var(--panel)}
+.directory-card strong{color:var(--ink);font-size:1rem}
+.directory-card span:not(.directory-number){color:var(--muted);font-size:.82rem}
+.directory-number{color:var(--gold);font-size:.7rem;letter-spacing:.12em;font-weight:700}
+.directory-card b{position:absolute;right:13px;top:14px;color:var(--gold)}
+article{box-shadow:0 8px 24px #0002}
+article>small{letter-spacing:.13em;font-size:.72rem}
+article h2{max-width:760px}
+article>p{margin-bottom:22px}
+article section{gap:14px}
+aside{padding:20px;gap:5px}
+aside small{letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+aside b{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
+aside:nth-child(2){border-color:#806b46;background:#172338}
+aside:first-child a{background:#243750;color:var(--ink);border-color:#3b506d;font-weight:600}
+aside:nth-child(2) a{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:700}
+aside:first-child a:hover{background:#354d6c;color:white}
+aside:nth-child(2) a:hover{background:#f5d598;color:var(--night)}
+details{border-top:1px solid var(--line);padding-top:14px}
+summary{font-size:.92rem}
+footer p{max-width:75ch}
+@media(max-width:600px){main,header .header-inner,footer .footer-inner{padding-inline:5%}article section{grid-template-columns:1fr}aside{padding:16px}.hero-facts{gap:8px 14px}}
 </style></head><body>
 <header><div class="header-inner">
 <div class="brand-lockup">
@@ -51,20 +91,35 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
   <a href="https://aws.amazon.com/" target="_blank" rel="noopener" aria-label="Amazon Web Services"><img class="aws-mark" src="assets/aws-logo.svg" alt="AWS"></a>
   <span class="brand-caption">Independent AWS consulting</span>
 </div>
-<a class="back-link" href="./">← Back to portfolio</a><h1>AWS engineering reviews</h1>
-<p>Decide what to change, what to test and what can wait. Get a written assessment based on redacted files, without sharing account access.</p><a href="#services">Compare seven services from USD 49 ↓</a></div></header>
+<a class="back-link" href="./">← Back to portfolio</a>
+<div class="hero-label">AWS CONSULTING SERVICES</div>
+<h1>Clear decisions for your AWS projects.</h1>
+<p>Explore focused, fixed-price reviews with written recommendations for your engineering team. Start with sanitized files and choose the scope that fits your project.</p>
+<div class="hero-actions"><a class="primary-action" href="#service-directory">Explore services ↓</a><a class="secondary-action" href="#contact">How to get started</a></div>
+<div class="hero-facts"><span>7 service areas</span><span>Packages from USD 49</span><span>Written deliverables</span></div></div></header>
 <main id="services">
-<nav><a href="#secure-cloud-foundation">AWS Terraform</a><a href="#intelligent-finops">AWS costs</a><a href="#devsecops-platform">GitHub Actions</a><a href="#container-platform">ECS Fargate</a><a href="#serverless-saas-platform">Serverless SaaS</a><a href="#cloud-security-platform">AWS security</a><a href="#ai-business-automation">Python workflows</a></nav>
+<div class="directory" id="service-directory">
+<div class="section-kicker">SERVICE DIRECTORY</div>
+<h2>Choose your review</h2>
+<p>Explore each service and compare its Starter, Standard and Advanced packages.</p>
+<nav class="directory-grid" aria-label="Service directory"><a class="directory-card" href="#secure-cloud-foundation"><span class="directory-number">01</span><strong>AWS Terraform</strong><span>Infrastructure change review</span><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#intelligent-finops"><span class="directory-number">02</span><strong>Cloud costs</strong><span>Cost analysis and planning</span><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#devsecops-platform"><span class="directory-number">03</span><strong>GitHub Actions</strong><span>Delivery workflow review</span><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#container-platform"><span class="directory-number">04</span><strong>ECS Fargate</strong><span>Capacity and scaling review</span><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#serverless-saas-platform"><span class="directory-number">05</span><strong>Serverless SaaS</strong><span>Architecture and workflow review</span><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#cloud-security-platform"><span class="directory-number">06</span><strong>Cloud security</strong><span>Findings prioritization</span><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#ai-business-automation"><span class="directory-number">07</span><strong>Business automation</strong><span>Python workflow review</span><b aria-hidden="true">↗</b></a></nav>
+</div>
 <article id="secure-cloud-foundation"><small>01 / AWS TERRAFORM</small>
 <h2>Which access paths could change after your next merge?</h2>
 <p>I check intended traffic against the proposed rules and flag rollback dependencies. You receive a table of intended versus declared access and rollback checks.</p>
 <section>
 <aside><small>Starter</small><b>USD 59</b>
-<p>One diff, access matrix and rollback checks.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20Terraform%20%C2%B7%20Starter%20%C2%B7%20USD%2059&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20Terraform%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>One diff, access matrix and rollback checks.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20Terraform%20%C2%B7%20Starter%20%C2%B7%20USD%2059&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20Terraform%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 149</b>
-<p>Two diffs, access comparison and prioritized corrections.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20Terraform%20%C2%B7%20Standard%20%C2%B7%20USD%20149&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20Terraform%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Two diffs, access comparison and prioritized corrections.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20Terraform%20%C2%B7%20Standard%20%C2%B7%20USD%20149&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20Terraform%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 299</b>
-<p>Three diffs, corrective plan and rollback handover.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20Terraform%20%C2%B7%20Advanced%20%C2%B7%20USD%20299&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20Terraform%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Three diffs, corrective plan and rollback handover.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20Terraform%20%C2%B7%20Advanced%20%C2%B7%20USD%20299&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20Terraform%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one Terraform diff up to 200 lines and its intended traffic paths. Share only sanitized files after we confirm scope.</p>
 <p>The plan guard distinguishes creation from replacement and checks the target profile. Missing change data can still pass. The review includes a separate check for missing data.</p><a href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article>
@@ -73,11 +128,11 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <p>I separate measured costs from estimates and identify the usage data needed to test each option. You receive a cost breakdown with assumptions, estimated impact and missing usage data.</p>
 <section>
 <aside><small>Starter</small><b>USD 49</b>
-<p>One month, cost drivers and evidence gaps.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20costs%20%C2%B7%20Starter%20%C2%B7%20USD%2049&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20costs%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>One month, cost drivers and evidence gaps.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20costs%20%C2%B7%20Starter%20%C2%B7%20USD%2049&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20costs%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 129</b>
-<p>Two months, variance analysis and ranked opportunities.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20costs%20%C2%B7%20Standard%20%C2%B7%20USD%20129&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20costs%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Two months, variance analysis and ranked opportunities.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20costs%20%C2%B7%20Standard%20%C2%B7%20USD%20129&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20costs%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 249</b>
-<p>Three months, trends, action plan and handover.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20costs%20%C2%B7%20Advanced%20%C2%B7%20USD%20249&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20costs%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Three months, trends, action plan and handover.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20costs%20%C2%B7%20Advanced%20%C2%B7%20USD%20249&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20costs%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one anonymized month of AWS costs by service, up to 30 rows, with currency and usage notes. Share only sanitized files after we confirm scope.</p>
 <p>Decimal inputs and payback tests separate unknown usage from modeled returns. The model cannot establish realized savings.</p><a href="https://github.com/griffin-it-consulting/aws-intelligent-finops">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article>
@@ -86,11 +141,11 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <p>I trace job dependencies, token permissions and failure points against the run log. You receive an annotated YAML change proposal and a release verification checklist.</p>
 <section>
 <aside><small>Starter</small><b>USD 59</b>
-<p>One workflow, annotated YAML and release checklist.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=GitHub%20Actions%20%C2%B7%20Starter%20%C2%B7%20USD%2059&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20GitHub%20Actions%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>One workflow, annotated YAML and release checklist.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=GitHub%20Actions%20%C2%B7%20Starter%20%C2%B7%20USD%2059&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20GitHub%20Actions%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 159</b>
-<p>Two workflows, permission comparison and correction plan.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=GitHub%20Actions%20%C2%B7%20Standard%20%C2%B7%20USD%20159&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20GitHub%20Actions%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Two workflows, permission comparison and correction plan.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=GitHub%20Actions%20%C2%B7%20Standard%20%C2%B7%20USD%20159&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20GitHub%20Actions%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 319</b>
-<p>Three workflows, release checklist and handover guide.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=GitHub%20Actions%20%C2%B7%20Advanced%20%C2%B7%20USD%20319&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20GitHub%20Actions%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Three workflows, release checklist and handover guide.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=GitHub%20Actions%20%C2%B7%20Advanced%20%C2%B7%20USD%20319&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20GitHub%20Actions%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one sanitized workflow up to 200 lines and one redacted run log. Share only sanitized files after we confirm scope.</p>
 <p>Local tests cover deterministic rendering and blocked cloud commands. The ECS task allows outbound HTTPS to all IPv4 destinations. Review allowed destinations before rollout.</p><a href="https://github.com/griffin-it-consulting/aws-devsecops-platform">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article>
@@ -99,11 +154,11 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <p>I calculate task counts, CPU and memory at each scaling threshold and identify what to load test. You receive a minimum, desired and maximum capacity table with a load test plan.</p>
 <section>
 <aside><small>Starter</small><b>USD 69</b>
-<p>One service, reservation table and load test plan.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=ECS%20Fargate%20%C2%B7%20Starter%20%C2%B7%20USD%2069&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20ECS%20Fargate%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>One service, reservation table and load test plan.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=ECS%20Fargate%20%C2%B7%20Starter%20%C2%B7%20USD%2069&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20ECS%20Fargate%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 179</b>
-<p>Two services, combined capacity and scaling priorities.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=ECS%20Fargate%20%C2%B7%20Standard%20%C2%B7%20USD%20179&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20ECS%20Fargate%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Two services, combined capacity and scaling priorities.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=ECS%20Fargate%20%C2%B7%20Standard%20%C2%B7%20USD%20179&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20ECS%20Fargate%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 349</b>
-<p>Three services, capacity scenarios and test handover.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=ECS%20Fargate%20%C2%B7%20Advanced%20%C2%B7%20USD%20349&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20ECS%20Fargate%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Three services, capacity scenarios and test handover.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=ECS%20Fargate%20%C2%B7%20Advanced%20%C2%B7%20USD%20349&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20ECS%20Fargate%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one service definition with CPU, memory, task range and workload notes. Share only sanitized files after we confirm scope.</p>
 <p>The calculator aggregates task reservations at three levels. Reservations do not predict throughput. Validate scaling with a separate load test.</p><a href="https://github.com/griffin-it-consulting/aws-container-platform">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article>
@@ -112,11 +167,11 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <p>I compare synthetic deliveries with expected job states and document duplicate and conflict handling. You receive a replay matrix covering duplicates, conflicts and tenant boundaries.</p>
 <section>
 <aside><small>Starter</small><b>USD 79</b>
-<p>One schema, up to five events and a replay matrix.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=Serverless%20SaaS%20%C2%B7%20Starter%20%C2%B7%20USD%2079&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Serverless%20SaaS%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>One schema, up to five events and a replay matrix.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=Serverless%20SaaS%20%C2%B7%20Starter%20%C2%B7%20USD%2079&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Serverless%20SaaS%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 189</b>
-<p>Two schemas, up to ten events and a gap analysis.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=Serverless%20SaaS%20%C2%B7%20Standard%20%C2%B7%20USD%20189&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Serverless%20SaaS%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Two schemas, up to ten events and a gap analysis.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=Serverless%20SaaS%20%C2%B7%20Standard%20%C2%B7%20USD%20189&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Serverless%20SaaS%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 369</b>
-<p>Three schemas, up to 15 events and a replay guide.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=Serverless%20SaaS%20%C2%B7%20Advanced%20%C2%B7%20USD%20369&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Serverless%20SaaS%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Three schemas, up to 15 events and a replay guide.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=Serverless%20SaaS%20%C2%B7%20Advanced%20%C2%B7%20USD%20369&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Serverless%20SaaS%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one event schema and up to five synthetic events with expected job states. Share only sanitized files after we confirm scope.</p>
 <p>Offline replay checks event validity and tenant-specific identities. It needs an authoritative snapshot and does not execute queue jobs.</p><a href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article>
@@ -125,11 +180,11 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <p>I rank reported issues by asset impact, note uncertainty and define a retest for each decision. You receive a priority register with evidence gaps, suggested owners and retest steps.</p>
 <section>
 <aside><small>Starter</small><b>USD 79</b>
-<p>Up to 10 findings with priorities and retest steps.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20security%20%C2%B7%20Starter%20%C2%B7%20USD%2079&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20security%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>Up to 10 findings with priorities and retest steps.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20security%20%C2%B7%20Starter%20%C2%B7%20USD%2079&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20security%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 199</b>
-<p>Up to 20 findings, grouped risks and an action plan.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20security%20%C2%B7%20Standard%20%C2%B7%20USD%20199&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20security%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Up to 20 findings, grouped risks and an action plan.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20security%20%C2%B7%20Standard%20%C2%B7%20USD%20199&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20security%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 389</b>
-<p>Up to 30 findings, owner map and handover guide.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=AWS%20security%20%C2%B7%20Advanced%20%C2%B7%20USD%20389&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20security%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Up to 30 findings, owner map and handover guide.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=AWS%20security%20%C2%B7%20Advanced%20%C2%B7%20USD%20389&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20AWS%20security%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>Prepare the findings covered by your package, with asset criticality and status for each. Share only sanitized files after we confirm scope.</p>
 <p>Tests cover retries and stale updates to resolved findings. Missing asset context can change priority. Effective permissions remain unverified.</p><a href="https://github.com/griffin-it-consulting/aws-cloud-security-platform">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article>
@@ -138,15 +193,15 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <p>I map approval and retry decisions using synthetic records and identify where duplicate sends could occur. You receive a workflow map and test cases for consent, expiry and retry behavior.</p>
 <section>
 <aside><small>Starter</small><b>USD 69</b>
-<p>One workflow, approval map and retry tests.</p>2 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=Python%20workflows%20%C2%B7%20Starter%20%C2%B7%20USD%2069&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Python%20workflows%20/%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Starter ↗</a></aside>
+<p>One workflow, approval map and retry tests.</p>2 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=Python%20workflows%20%C2%B7%20Starter%20%C2%B7%20USD%2069&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Python%20workflows%20%2F%20Starter.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Starter ↗</a></aside>
 <aside><small>Standard</small><b>USD 169</b>
-<p>Two workflows, exception comparison and action plan.</p>4 days · 1 revision<a href="mailto:emanuelgm1998@gmail.com?subject=Python%20workflows%20%C2%B7%20Standard%20%C2%B7%20USD%20169&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Python%20workflows%20/%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Standard ↗</a></aside>
+<p>Two workflows, exception comparison and action plan.</p>4 days · 1 revision<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=Python%20workflows%20%C2%B7%20Standard%20%C2%B7%20USD%20169&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Python%20workflows%20%2F%20Standard.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Standard ↗</a></aside>
 <aside><small>Advanced</small><b>USD 329</b>
-<p>Three workflows, test matrix and handover guide.</p>7 days · 2 revisions<a href="mailto:emanuelgm1998@gmail.com?subject=Python%20workflows%20%C2%B7%20Advanced%20%C2%B7%20USD%20329&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Python%20workflows%20/%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A">Request Advanced ↗</a></aside></section>
+<p>Three workflows, test matrix and handover guide.</p>7 days · 2 revisions<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emanuelgm1998%40gmail.com&amp;su=Python%20workflows%20%C2%B7%20Advanced%20%C2%B7%20USD%20329&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0APlease%20confirm%20availability%20for%20Python%20workflows%20%2F%20Advanced.%0AMy%20decision%20or%20goal%3A%20%0ATarget%20date%3A%20%0A" target="_blank" rel="noopener">Request Advanced ↗</a></aside></section>
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one lead workflow with up to five steps, approval rules and synthetic records. Share only sanitized files after we confirm scope.</p>
 <p>Versioned steps and local checkpoints support restart tests. Messaging is simulated. No live CRM integration or AI inference is demonstrated.</p><a href="https://github.com/griffin-it-consulting/aws-ai-business-automation">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article></main>
-<footer><div class="footer-inner">
+<footer id="contact"><div class="footer-inner">
 <h2>How to get started</h2>
 <p>Select a package to open an email inquiry. Describe your decision without attaching sensitive files. Your request creates no charge. Delivery begins once scope, payment terms and complete inputs are confirmed.</p>
 <p>All packages include the core written assessment. Each revision covers one round of feedback within scope. Services exclude deployments, live testing, software licensing and guaranteed savings. Reference projects are independent engineering work. If we met on Upwork, please keep communication and contracting on Upwork.</p>
