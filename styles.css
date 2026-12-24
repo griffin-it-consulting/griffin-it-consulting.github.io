@@ -532,3 +532,11 @@ footer a { display: block; width: fit-content; padding-block: 5px; }
   .zoom img { max-height: 200px; }
 }
 
+
+
+/* Compact institutional recognition marks */
+.institution-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.institution-badges a { display: inline-flex; align-items: center; }
+.institution-badges img { display: block; height: 38px; width: auto; object-fit: contain; }
+.institution-badges a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.degree h3 { font-size: 1.1rem; }
