@@ -8,7 +8,7 @@
 
 [![Publication status](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://griffin-it-consulting.github.io/)
 
-[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [Español](README.es.md)
+[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Services and prices](https://griffin-it-consulting.github.io/services.html) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -30,7 +30,7 @@ The [sample decision brief](https://griffin-it-consulting.github.io/assets/repor
 
 ## Profile and website
 
-The [directory of all nine repositories](https://griffin-it-consulting.github.io/#repositories) includes the seven projects, the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
+The [site](https://griffin-it-consulting.github.io/#portafolio) shows the seven projects. The [nine repositories](https://github.com/griffin-it-consulting?tab=repositories) also include the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
 
 ## Education and certifications
 
@@ -48,11 +48,11 @@ From the repository root, start the server with Python 3 and open [localhost:808
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-GitHub Pages serves the root of `main`. The site uses HTML, CSS and JavaScript without a build step. `index.html` contains both languages, `assets/projects/` holds diagrams and screenshots, and `assets/reports/` contains the sample reports. Inter and UnifrakturMaguntia are served locally.
+GitHub Pages serves the root of `main`. The site uses HTML, CSS and JavaScript without a build step. Every page contains both languages and opens in the browser's language, `assets/projects/` holds diagrams and screenshots, and `assets/reports/` contains the sample reports. Inter and UnifrakturMaguntia are served locally.
 
 ## Contact
 
-[emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com) is the only contact channel. You can open your email app or copy the address directly from the site.
+Use the [inquiry form](https://griffin-it-consulting.github.io/contact.html), which FormSubmit delivers by email, or write to [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
 
 ## Usage
 
