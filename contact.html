@@ -1,72 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Send a project inquiry or request a meeting with Griffin IT Consulting.">
+<head><script defer="" src="contact-settings.js?v=1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Send a project inquiry or request a meeting with Griffin IT Consulting." name="description"/>
 <title>Contact | Griffin IT Consulting</title>
-<link rel="icon" href="assets/griffin.png">
-<link rel="stylesheet" href="contact.css?v=1">
-<script src="contact.js?v=1" defer></script>
+<link href="assets/griffin.png" rel="icon"/>
+<link href="contact.css?v=1" rel="stylesheet"/>
+<script defer="" src="contact.js?v=1"></script>
 </head>
 <body>
 <header class="contact-header">
-  <a class="brand" href="./"><img src="assets/griffin.png" width="38" height="38" alt=""> <span>Griffin IT Consulting™</span></a>
-  <button id="language" type="button">Español</button>
+<a class="brand" href="./"><img alt="" height="38" src="assets/griffin.png" width="38"/> <span>Griffin IT Consulting™</span></a>
+<button id="language" type="button">Español</button>
 </header>
 <main>
-  <a class="back" href="./" data-en="← Back to portfolio" data-es="← Volver al portafolio">← Back to portfolio</a>
-  <p class="kicker" data-en="PROJECT ENQUIRIES" data-es="CONSULTAS DE PROYECTO">PROJECT ENQUIRIES</p>
-  <h1 data-en="Let’s discuss your project." data-es="Conversemos sobre tu proyecto.">Let’s discuss your project.</h1>
-  <p class="intro" data-en="Share your goals or propose a meeting. Prepare an email with the details below." data-es="Comparte tus objetivos o propone una reunión. Prepara un correo con los datos siguientes.">Share your goals or propose a meeting. Prepare an email with the details below.</p>
-  <div class="layout">
-    <form id="inquiry-form">
-      <div class="mode">
-        <label><input type="radio" name="mode" value="project" checked> <span data-en="Project inquiry" data-es="Consulta de proyecto">Project inquiry</span></label>
-        <label><input type="radio" name="mode" value="meeting"> <span data-en="Meeting request" data-es="Solicitud de reunión">Meeting request</span></label>
-      </div>
-      <div class="fields">
-        <label><span data-en="Your name" data-es="Tu nombre">Your name</span><input name="name" required maxlength="100" autocomplete="name"></label>
-        <label><span data-en="Company" data-es="Empresa">Company</span><input name="company" maxlength="120" autocomplete="organization"></label>
-        <label><span data-en="Work email" data-es="Correo de trabajo">Work email</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        <label><span data-en="Service of interest" data-es="Servicio de interés">Service of interest</span>
-          <select name="service" required>
-            <option value="" data-en="Choose a service" data-es="Elige un servicio">Choose a service</option>
-            <option>AWS Terraform</option><option value="Cloud costs" data-en="Cloud costs" data-es="Costos cloud">Cloud costs</option>
-            <option>GitHub Actions</option><option>ECS Fargate</option><option>Serverless SaaS</option>
-            <option value="Cloud security" data-en="Cloud security" data-es="Seguridad cloud">Cloud security</option>
-            <option value="Business automation" data-en="Business automation" data-es="Automatización empresarial">Business automation</option>
-            <option value="Other" data-en="Other / not sure" data-es="Otro / aún no sé">Other / not sure</option>
-          </select>
-        </label>
-        <label><span data-en="Budget (optional)" data-es="Presupuesto (opcional)">Budget (optional)</span>
-          <select name="budget"><option value="" data-en="Prefer to discuss" data-es="Prefiero conversarlo">Prefer to discuss</option><option>USD 49–149</option><option>USD 150–399</option><option>USD 400+</option></select>
-        </label>
-        <label><span data-en="Target date (optional)" data-es="Fecha objetivo (opcional)">Target date (optional)</span><input name="target" type="date"></label>
-      </div>
-      <fieldset id="meeting-fields" hidden>
-        <legend data-en="Proposed meeting time" data-es="Horario propuesto">Proposed meeting time</legend>
-        <div class="fields">
-          <label><span data-en="Preferred date" data-es="Fecha preferida">Preferred date</span><input name="meetingDate" type="date"></label>
-          <label><span data-en="Preferred time" data-es="Hora preferida">Preferred time</span><input name="meetingTime" type="time"></label>
-          <label><span data-en="Time zone" data-es="Zona horaria">Time zone</span><input name="zone" placeholder="America/Santiago" maxlength="80"></label>
-        </div>
-        <p data-en="Your proposed time will be confirmed by email." data-es="El horario propuesto se confirmará por correo.">Your proposed time will be confirmed by email.</p>
-      </fieldset>
-      <label class="message"><span data-en="Project goals" data-es="Objetivos del proyecto">Project goals</span><textarea name="goals" rows="5" required maxlength="2000" placeholder="Describe the decision or outcome you need."></textarea></label>
-      <p class="privacy" data-en="Please exclude passwords, credentials and sensitive files. This form prepares an email; it does not submit data to a server." data-es="No incluyas contraseñas, credenciales ni archivos sensibles. Este formulario prepara un correo y no envía datos a un servidor.">Please exclude passwords, credentials and sensitive files. This form prepares an email; it does not submit data to a server.</p>
-      <button class="submit" type="submit" data-en="Prepare email ↗" data-es="Preparar correo ↗">Prepare email ↗</button>
-      <button class="copy" type="button" id="copy-draft" data-en="Copy draft" data-es="Copiar borrador">Copy draft</button>
-      <p id="status" role="status"></p>
-    </form>
-    <aside>
-      <h2 data-en="Direct contact" data-es="Contacto directo">Direct contact</h2>
-      <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
-      <p data-en="Scope, timing and payment terms are confirmed before work begins." data-es="El alcance, los plazos y las condiciones de pago se confirman antes de comenzar.">Scope, timing and payment terms are confirmed before work begins.</p>
-      <a href="services.html" data-en="View services and pricing →" data-es="Ver servicios y precios →">View services and pricing →</a>
-      <a href="assets/reports/review-en.html" id="sample-link" data-en="See a sample report →" data-es="Ver informe de ejemplo →">See a sample report →</a>
-    </aside>
-  </div>
+<a class="back" data-en="← Back to portfolio" data-es="← Volver al portafolio" href="./">← Back to portfolio</a>
+<p class="kicker" data-en="PROJECT ENQUIRIES" data-es="CONSULTAS DE PROYECTO">PROJECT ENQUIRIES</p>
+<h1 data-en="Let’s discuss your project." data-es="Conversemos sobre tu proyecto.">Let’s discuss your project.</h1>
+<p class="intro" data-en="Share your goals or propose a meeting using the inquiry form." data-es="Comparte tus objetivos o propone una reunión mediante el formulario.">Share your goals or propose a meeting using the inquiry form.</p>
+<div class="layout">
+<form action="https://formsubmit.co/emanuelgm1998@gmail.com" id="inquiry-form" method="POST"><input name="_next" type="hidden" value="https://griffin-it-consulting.github.io/contact-thanks.html"/><input name="_template" type="hidden" value="table"/><input name="_subject" type="hidden" value="Griffin IT Consulting | New inquiry"/>
+<div class="mode">
+<label><input checked="" name="mode" type="radio" value="project"/> <span data-en="Project inquiry" data-es="Consulta de proyecto">Project inquiry</span></label>
+<label><input name="mode" type="radio" value="meeting"/> <span data-en="Meeting request" data-es="Solicitud de reunión">Meeting request</span></label>
+</div>
+<div class="fields">
+<label><span data-en="Your name" data-es="Tu nombre">Your name</span><input autocomplete="name" maxlength="100" name="name" required=""/></label>
+<label><span data-en="Company" data-es="Empresa">Company</span><input autocomplete="organization" maxlength="120" name="company"/></label>
+<label><span data-en="Work email" data-es="Correo de trabajo">Work email</span><input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label>
+<label><span data-en="Service of interest" data-es="Servicio de interés">Service of interest</span>
+<select name="service" required="">
+<option data-en="Choose a service" data-es="Elige un servicio" value="">Choose a service</option>
+<option>AWS Terraform</option><option data-en="Cloud costs" data-es="Costos cloud" value="Cloud costs">Cloud costs</option>
+<option>GitHub Actions</option><option>ECS Fargate</option><option>Serverless SaaS</option>
+<option data-en="Cloud security" data-es="Seguridad cloud" value="Cloud security">Cloud security</option>
+<option data-en="Business automation" data-es="Automatización empresarial" value="Business automation">Business automation</option>
+<option data-en="Other / not sure" data-es="Otro / aún no sé" value="Other">Other / not sure</option>
+</select>
+</label>
+<label><span data-en="Budget (optional)" data-es="Presupuesto (opcional)">Budget (optional)</span>
+<select name="budget"><option data-en="Prefer to discuss" data-es="Prefiero conversarlo" value="">Prefer to discuss</option><option>USD 49–149</option><option>USD 150–399</option><option>USD 400+</option></select>
+</label>
+<label><span data-en="Target date (optional)" data-es="Fecha objetivo (opcional)">Target date (optional)</span><input name="target" type="date"/></label>
+</div>
+<fieldset hidden="" id="meeting-fields">
+<legend data-en="Proposed meeting time" data-es="Horario propuesto">Proposed meeting time</legend>
+<div class="fields">
+<label><span data-en="Preferred date" data-es="Fecha preferida">Preferred date</span><input name="meetingDate" type="date"/></label>
+<label><span data-en="Preferred time" data-es="Hora preferida">Preferred time</span><input name="meetingTime" type="time"/></label>
+<label><span data-en="Time zone" data-es="Zona horaria">Time zone</span><input maxlength="80" name="zone" placeholder="America/Santiago"/></label>
+</div>
+<p data-en="Your proposed time will be confirmed by email." data-es="El horario propuesto se confirmará por correo.">Your proposed time will be confirmed by email.</p>
+</fieldset>
+<label class="message"><span data-en="Project goals" data-es="Objetivos del proyecto">Project goals</span><textarea maxlength="2000" name="goals" placeholder="Describe the decision or outcome you need." required="" rows="5"></textarea></label>
+<p class="privacy" data-en="Your inquiry is delivered through FormSubmit. Please exclude credentials and sensitive information." data-es="Tu consulta se entrega mediante FormSubmit. No incluyas credenciales ni información sensible.">Your inquiry is delivered through FormSubmit. Please exclude credentials and sensitive information.</p><label class="consent"><input name="consent" required="" type="checkbox" value="yes"/><span data-en="I agree to send these details to Griffin via FormSubmit." data-es="Acepto enviar estos datos a Griffin mediante FormSubmit.">I agree to send these details to Griffin via FormSubmit.</span></label><a class="privacy-link" data-en="FormSubmit privacy policy" data-es="Privacidad de FormSubmit" href="https://formsubmit.co/privacy.pdf" rel="noopener" target="_blank">FormSubmit privacy policy</a>
+<button class="submit" data-en="Send inquiry ↗" data-es="Enviar consulta ↗" type="submit">Send inquiry ↗</button>
+<button class="copy" data-en="Copy draft" data-es="Copiar borrador" id="copy-draft" type="button">Copy draft</button>
+<p id="status" role="status"></p>
+</form>
+<aside>
+<a data-en="Book an available time ↗" data-es="Reservar horario disponible ↗" hidden="" href="#" id="booking-link" rel="noopener" target="_blank">Book an available time ↗</a><h2 data-en="Direct contact" data-es="Contacto directo">Direct contact</h2>
+<a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
+<p data-en="Scope, timing and payment terms are confirmed before work begins." data-es="El alcance, los plazos y las condiciones de pago se confirman antes de comenzar.">Scope, timing and payment terms are confirmed before work begins.</p>
+<a data-en="View services and pricing →" data-es="Ver servicios y precios →" href="services.html">View services and pricing →</a>
+<a data-en="See a sample report →" data-es="Ver informe de ejemplo →" href="assets/reports/review-en.html" id="sample-link">See a sample report →</a>
+</aside>
+</div>
 </main>
 <footer>© 2026 Griffin IT Consulting™</footer>
 </body>

@@ -44,12 +44,15 @@
     return {subject,body:lines.join(String.fromCharCode(10))};
   }
   form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const d = draft();
-    status.textContent = lang === 'es' ? 'Se abrirá tu aplicación de correo. Revisa y envía el mensaje.' : 'Your email app will open. Review and send the message.';
-    location.href = 'mailto:emanuelgm1998@gmail.com?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body);
+    if (!form.reportValidity()) { e.preventDefault(); return; }
+    status.textContent = lang === 'es' ? 'Enviando consulta…' : 'Sending inquiry…';
   });
+  const booking = document.getElementById('booking-link');
+  const bookingUrl = window.GriffinContactSettings?.bookingUrl || '';
+  try {
+    const url = new URL(bookingUrl);
+    if (url.protocol === 'https:') { booking.href = url.href; booking.hidden = false; }
+  } catch (_) {}
   document.getElementById('copy-draft').addEventListener('click', async () => {
     if (!form.reportValidity()) return;
     const d = draft(), nl = String.fromCharCode(10), text = 'To: emanuelgm1998@gmail.com' + nl + 'Subject: ' + d.subject + nl + nl + d.body;

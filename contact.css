@@ -26,3 +26,7 @@ aside h2{margin:0;font-size:1.2rem}aside a{display:block;margin-top:12px;overflo
 footer{border-top:1px solid var(--line);padding:16px 0 24px;color:var(--muted);font-size:.85rem}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 @media(max-width:480px){.fields,.mode{grid-template-columns:1fr}.brand span{font-size:.9rem}.copy{margin:8px 0 0}}
+.consent{display:flex;align-items:flex-start;gap:9px;font-size:.88rem;color:var(--muted);margin:10px 0}
+.consent input{margin-top:4px;accent-color:var(--gold)}
+.privacy-link{font-size:.85rem;display:inline-block;margin-bottom:14px}
+[hidden]{display:none!important}
