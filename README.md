@@ -1,6 +1,16 @@
-# Griffin IT Consulting — Independent cloud consulting
+<div align="center">
 
-[View the site](https://griffin-it-consulting.github.io/) · [Leer en español](README.es.md)
+<a href="https://griffin-it-consulting.github.io/"><img src="assets/emblem-320.webp" alt="Griffin IT Consulting" width="60"></a>
+
+# Griffin IT Consulting
+
+**Website of an independent AWS consultancy**
+
+[![Publication status](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://griffin-it-consulting.github.io/)
+
+[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [Español](README.es.md)
+
+</div>
 
 Griffin IT Consulting provides independent infrastructure reviews for teams deciding whether to approve an AWS change. Each review covers costs, permissions, risks, acceptance criteria and rollback steps.
 
