@@ -1,159 +1,171 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-es="Griffin IT Consulting | Revisión independiente de costos y arquitectura AWS">Griffin IT Consulting | Independent AWS cost and architecture reviews</title>
-<meta name="description" content="Approve your AWS changes knowing what they cost. Fixed-price written reviews of costs, access and risk by Emanuel González Michea, from USD 49." data-es-content="Aprueba tus cambios en AWS sabiendo cuánto cuestan. Revisiones escritas de costos, accesos y riesgos a precio fijo, por Emanuel González Michea, desde USD 49.">
-<meta name="author" content="Emanuel González Michea">
-<meta name="theme-color" content="#12182b">
-<link rel="canonical" href="https://griffin-it-consulting.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Griffin IT Consulting">
-<meta property="og:title" content="Griffin IT Consulting | Independent AWS cost and architecture reviews" data-es-content="Griffin IT Consulting | Revisión independiente de costos y arquitectura AWS">
-<meta property="og:description" content="Approve your AWS changes knowing what they cost. Fixed-price written reviews of costs, access and risk by Emanuel González Michea, from USD 49." data-es-content="Aprueba tus cambios en AWS sabiendo cuánto cuestan. Revisiones escritas de costos, accesos y riesgos a precio fijo, por Emanuel González Michea, desde USD 49.">
-<meta property="og:url" content="https://griffin-it-consulting.github.io/">
-<meta property="og:image" content="https://griffin-it-consulting.github.io/assets/og.png?v=20">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Griffin IT Consulting. Approve your AWS changes knowing what they cost.">
-<meta property="og:locale" content="en_US" data-es-content="es_CL">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/griffin.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="assets/UnifrakturMaguntia-Book.ttf" crossorigin>
-<script>
-// Choose the language before the first paint: link, earlier choice, then browser.
-(() => {
-  const root = document.documentElement;
-  let language = new URLSearchParams(location.search).get("lang");
-  try {
-    if (language === "es" || language === "en") localStorage.setItem("griffin-language", language);
-    else language = localStorage.getItem("griffin-language");
-  } catch {}
-  language ||= (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
-  if (language !== "es") return;
-  root.lang = "es";
-  root.classList.add("translating");
-  setTimeout(() => root.classList.remove("translating"), 1500);
-})();
-</script>
-<link rel="stylesheet" href="styles.css?v=20">
-<script src="script.js?v=20" defer></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Griffin IT Consulting | Independent AWS infrastructure reviews</title>
+<meta content="Get an independent AWS architecture review from Emanuel González Michea. Compare costs, security risks and deployment options in a written decision brief." name="description"/>
+<meta content="Emanuel González Michea" name="author"/>
+<meta content="#080d15" name="theme-color"/>
+<link href="https://griffin-it-consulting.github.io/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Griffin IT Consulting" property="og:site_name"/>
+<meta content="Griffin IT Consulting | Independent AWS infrastructure reviews" property="og:title"/>
+<meta content="Get an independent AWS architecture review from Emanuel González Michea. Compare costs, security risks and deployment options in a written decision brief." property="og:description"/>
+<meta content="https://griffin-it-consulting.github.io/" property="og:url"/>
+<meta content="https://griffin-it-consulting.github.io/assets/og.png?v=19" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Griffin IT Consulting — Independent AWS architecture reviews" property="og:image:alt"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Griffin IT Consulting | Independent AWS infrastructure reviews" name="twitter:title"/>
+<meta content="Get an independent AWS architecture review from Emanuel González Michea. Compare costs, security risks and deployment options in a written decision brief." name="twitter:description"/>
+<meta content="https://griffin-it-consulting.github.io/assets/og.png?v=19" name="twitter:image"/>
+<meta content="Griffin IT Consulting — Independent AWS architecture reviews" name="twitter:image:alt"/>
+<link href="assets/griffin.png" rel="icon"/>
+<link as="font" crossorigin="" href="assets/inter.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="assets/UnifrakturMaguntia-Book.ttf" rel="preload" type="font/ttf"/>
+<link href="styles.css?v=22" rel="stylesheet"/>
+<script defer="" src="script.js?v=12"></script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Emanuel González Michea",
-  "url": "https://griffin-it-consulting.github.io/",
-  "image": "https://griffin-it-consulting.github.io/assets/og.png",
-  "worksFor": { "@type": "Organization", "name": "Griffin IT Consulting" },
-  "jobTitle": "AWS Solutions Architect | Cloud Security & DevSecOps",
-  "description": "AWS solutions architecture, cloud security and DevSecOps.",
-  "address": { "@type": "PostalAddress", "addressCountry": "CL" },
-  "alumniOf": { "@type": "EducationalOrganization", "name": "Instituto Profesional Providencia (IPP)" },
-  "email": "emanuelgm1998@gmail.com",
-  "sameAs": [
-    "https://github.com/griffin-it-consulting",
-    "https://www.credly.com/users/emanuel-gonzalez.f52e9a04",
-    "https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"
-  ],
-  "knowsAbout": [
-    "AWS Solutions Architecture", "Cloud Security", "DevSecOps", "Terraform",
-    "Infrastructure as Code", "Cloud Security Posture Management", "FinOps",
-    "Serverless", "Containers", "Zero Trust"
-  ],
-  "hasCredential": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "AWS Certified Developer – Associate",
-      "url": "https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543",
-      "credentialCategory": "certification",
-      "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services Training and Certification" }
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "CompTIA Security+ ce",
-      "url": "https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce",
-      "credentialCategory": "certification",
-      "recognizedBy": { "@type": "Organization", "name": "CompTIA" }
-    }
-  ]
-}
-</script>
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Emanuel González Michea",
+    "url": "https://griffin-it-consulting.github.io/",
+    "image": "https://griffin-it-consulting.github.io/assets/og.png",
+    "worksFor": { "@type": "Organization", "name": "Griffin IT Consulting" },
+    "jobTitle": "AWS Solutions Architect | Cloud Security & DevSecOps",
+    "description": "AWS solutions architecture, cloud security and DevSecOps.",
+    "address": { "@type": "PostalAddress", "addressCountry": "CL" },
+    "alumniOf": { "@type": "EducationalOrganization", "name": "Instituto Profesional Providencia (IPP)" },
+    "email": "emanuelgm1998@gmail.com",
+    "sameAs": [
+      "https://github.com/griffin-it-consulting",
+      "https://www.credly.com/users/emanuel-gonzalez.f52e9a04",
+      "https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"
+    ],
+    "knowsAbout": [
+      "AWS Solutions Architecture", "Cloud Security", "DevSecOps", "Terraform",
+      "Infrastructure as Code", "Cloud Security Posture Management", "FinOps",
+      "Serverless", "Containers", "Zero Trust"
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "AWS Certified Developer – Associate",
+        "url": "https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services Training and Certification" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CompTIA Security+ ce",
+        "url": "https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "CompTIA" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<a class="skip-link" href="#main" data-es="Saltar al contenido">Skip to content</a>
+<a class="skip-link" data-es="Saltar al contenido" href="#main">Skip to content</a>
 <header class="site-header" id="header">
 <div class="wrap nav-wrap">
-<a class="brand" href="#top" aria-label="Griffin IT Consulting, home" data-es-aria-label="Griffin IT Consulting, inicio"><span>Griffin</span><span class="brand-sub">IT Consulting</span></a>
-<nav id="nav" aria-label="Main navigation" data-es-aria-label="Navegación principal">
-<a href="#especialidades" data-es="Servicios y precios">Services and prices</a>
-<a href="#approach" data-es="Método">Method</a>
-<a href="#portafolio" data-es="Proyectos">Projects</a>
-<a href="#sobre-mi" data-es="Sobre mí">About</a>
-<a class="mobile-contact" href="contact.html" data-es="Contacto">Contact</a>
+<a aria-label="Griffin IT Consulting, home" class="brand" data-es-aria-label="Griffin IT Consulting, inicio" href="#top"><span>Griffin</span><span class="brand-sub">IT Consulting</span></a>
+<nav aria-label="Main navigation" data-es-aria-label="Navegación principal" id="nav">
+<a data-es="Servicios" href="#especialidades">Services</a>
+<a data-es="Método" href="#approach">Approach</a>
+<a data-es="Soluciones" href="#portafolio">Solutions</a>
+<a data-es="Informe" href="#sample-review">Sample report</a>
+<a data-es="Perfil" href="#sobre-mi">About</a>
+<a class="mobile-contact" data-es="Contacto" href="#contacto">Contact</a>
 </nav>
 <div class="nav-actions">
-<button class="lang-toggle" id="langToggle" type="button" lang="es" aria-label="Español: cambiar a español" hidden><svg aria-hidden="true" fill="none" height="18" width="18" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button>
-<a class="nav-contact" href="contact.html" data-es="Contacto">Contact</a>
-<button class="menu-toggle" id="menuToggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu" hidden><span></span><span></span><span></span></button>
+<button aria-label="Cambiar a español" class="lang-toggle" hidden="" id="langToggle" lang="es" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.5" ry="10"></ellipse><path d="M2 12h20"></path></svg><span>Español</span>
+</button>
+<a class="nav-contact" href="#contacto"><span data-es="Contacto">Contact</span></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" hidden="" id="menuToggle" type="button">
+<span></span><span></span><span></span>
+</button>
 </div>
 </div>
 </header>
 <main id="main">
 <section class="hero" id="top">
-<div class="wrap">
+<div class="wrap intro">
 <div class="hero-copy">
-<h1 data-es="Aprueba tus cambios en AWS sabiendo cuánto cuestan.">Approve your AWS changes knowing what they cost.</h1>
-<p class="tagline"><span data-es="Soy">I am</span> <strong>Emanuel González Michea</strong>, <span data-es="consultor AWS independiente. Reviso los costos, los accesos y los riesgos de tu cambio y escribo un informe que ingeniería y finanzas pueden aprobar.">an independent AWS consultant. I review the costs, access and risks of your change and write a report that engineering and finance can approve.</span></p>
-<div class="actions"><a class="btn primary" href="contact.html" data-es="Solicitar una revisión">Request a review</a><a class="btn quiet" href="#especialidades" data-es="Ver servicios y precios">See services and prices</a></div>
-<ul class="facts"><li data-es="Desde USD 49">From USD 49</li><li data-es="Precio fijo">Fixed price</li><li data-es="Sin acceso a tu cuenta">No access to your account</li></ul>
+<p class="eyebrow" data-es="Consultoría independiente en AWS">Independent AWS consulting</p>
+<h1><span data-es="Arquitectura cloud">Cloud architecture</span> <span data-es="para decisiones">for critical business</span> <em data-es="empresariales críticas.">decisions.</em></h1>
+<p class="hero-offer" data-es="Revisiones escritas de AWS · Desde USD 49">Written AWS reviews · From USD 49</p>
+<p class="tagline" data-es="Antes de aprobar un cambio en AWS, compara costos, riesgos de seguridad y opciones de despliegue en un informe para ingeniería y finanzas.">Compare costs, security risks and release options in a written brief for engineering and finance before approving an AWS change.</p>
+<div class="actions">
+<a class="btn primary" data-es-href="contact.html?lang=es" href="contact.html"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="19"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="m3 6 9 7 9-7"></path></svg><span data-es="Solicitar una revisión">Request a review</span></a>
+<a class="btn secondary" href="services.html" hreflang="en"><span data-es="Servicios y precios (EN)">Services &amp; Pricing</span></a>
+<a class="btn secondary" href="#sample-review">
+<svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="19"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"></path></svg>
+<span data-es="Ver informe de ejemplo">View sample report</span>
+</a>
+<a class="btn secondary" data-es-href="contact.html?mode=meeting&amp;lang=es" href="contact.html?mode=meeting"><span data-es="Solicitar reunión">Request a meeting</span></a></div>
 </div>
-<article class="brief" id="sample-review" aria-labelledby="sample-title">
-<div class="brief-head"><span class="brief-mark">Griffin</span><span data-es="Informe de ejemplo con cifras ilustrativas">Sample report with illustrative figures</span></div>
-<h2 id="sample-title" data-es="¿Capacidad extra todo el mes o solo en horario punta?">Extra capacity all month or just at peak hours?</h2>
-<p data-es="Una API usa dos tareas de Amazon ECS y necesita una tercera en horario punta. Mueve el control para ver la factura mensual.">An API runs on two Amazon ECS tasks and needs a third at peak time. Move the slider to see the monthly bill.</p>
-<div class="hours"><label for="hours" data-es="Horas punta al día">Peak hours a day</label><output id="hours-out" for="hours">4 h</output><input id="hours" type="range" min="1" max="24" value="4"></div>
-<table class="costs">
-<caption data-es="Costo mensual de cómputo">Monthly compute cost</caption>
-<thead><tr><th scope="col" data-es="Opción">Option</th><th scope="col" data-es="Mes">Month</th><th scope="col" data-es="Cambio">Change</th></tr></thead>
-<tbody>
-<tr><th scope="row"><span data-es="Dos tareas actuales">Two current tasks</span><div class="bar" aria-hidden="true"><i style="width:66.67%"></i></div></th><td id="cost-base">$72</td><td>–</td></tr>
-<tr class="pick"><th scope="row"><span data-es="Tercera en horario punta">Third task at peak</span><div class="bar" aria-hidden="true"><i style="width:66.67%"></i><i id="bar-peak" style="width:5.56%"></i></div></th><td id="cost-peak">$78</td><td id="diff-peak">+$6</td></tr>
-<tr><th scope="row"><span data-es="Tercera todo el mes">Third task all month</span><div class="bar" aria-hidden="true"><i style="width:66.67%"></i><i style="width:33.33%"></i></div></th><td id="cost-full">$108</td><td id="diff-full">+$36</td></tr>
-</tbody>
-</table>
-<div class="verdict"><h3 data-es="Recomendación">Recommendation</h3><p id="verdict" aria-live="polite">Test the third task in staging for 4 h a day. It costs $30 less a month than running it all day.</p></div>
-<div class="brief-links"><a href="assets/reports/review-en.html" data-es-href="assets/reports/review-es.html" data-es="Leer el informe completo">Read the full report</a><a href="assets/reports/review-en.pdf" data-es-href="assets/reports/review-es.pdf" download>PDF</a><a href="assets/reports/review-en.md" data-es-href="assets/reports/review-es.md" download>Markdown</a></div>
-<p class="brief-note" data-es="Mes de 30 días con una tarifa ficticia de USD 0,05 por hora de tarea. Solo cómputo.">30-day month at a fictional $0.05 per task-hour. Compute only.</p>
-<div class="seal" aria-hidden="true"><img src="assets/griffin.png" width="241" height="235" alt=""><sup>™</sup></div>
-</article>
+<img alt="" class="hero-art" fetchpriority="high" height="585" src="assets/griffin-hero.webp" width="600"/>
 </div>
 </section>
-<section class="section deep rates-section" id="especialidades">
+<section class="section practice" id="especialidades">
 <div class="wrap">
-<h2 data-es="Qué reviso y cuánto cuesta">What I review and what it costs</h2>
-<p class="lead" data-es="Siete revisiones de precio fijo, cada una con su informe escrito. Trabajo con archivos anonimizados, así que no necesito acceso a tu cuenta.">Seven fixed-price reviews, each with a written report. I work from sanitized files, so I never need access to your account.</p>
-<p class="rates-key" data-es="Inicial toma 2 días, Estándar 4 y Avanzado 7.">Starter takes 2 days, Standard 4 and Advanced 7.</p>
-<table class="rates">
-<thead><tr><th scope="col" data-es="Área">Area</th><th scope="col"><strong data-es="Inicial">Starter</strong><span data-es="2 días · 1 revisión">2 days · 1 revision</span></th><th scope="col" class="best"><em data-es="Recomendado">Recommended</em><strong data-es="Estándar">Standard</strong><span data-es="4 días · 1 revisión">4 days · 1 revision</span></th><th scope="col"><strong data-es="Avanzado">Advanced</strong><span data-es="7 días · 2 revisiones">7 days · 2 revisions</span></th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="services.html#intelligent-finops"><strong data-es="Costos cloud">Cloud costs</strong></a><span data-es="¿Qué cargos de AWS conviene revisar este mes?">Which AWS charges deserve a closer look this month?</span></th><td>USD 49</td><td class="best">USD 129</td><td>USD 249</td></tr>
-<tr><th scope="row"><a href="services.html#secure-cloud-foundation"><strong>AWS Terraform</strong></a><span data-es="¿Qué rutas de acceso podrían cambiar tras tu próxima integración?">Which access paths could change after your next merge?</span></th><td>USD 59</td><td class="best">USD 149</td><td>USD 299</td></tr>
-<tr><th scope="row"><a href="services.html#devsecops-platform"><strong>GitHub Actions</strong></a><span data-es="¿Qué podría detener tu próxima publicación con GitHub Actions?">What could stop your next GitHub Actions release?</span></th><td>USD 59</td><td class="best">USD 159</td><td>USD 319</td></tr>
-<tr><th scope="row"><a href="services.html#container-platform"><strong>ECS Fargate</strong></a><span data-es="¿Cuánta capacidad reservan tus límites de escalado ECS?">How much capacity do your ECS scaling limits reserve?</span></th><td>USD 69</td><td class="best">USD 179</td><td>USD 349</td></tr>
-<tr><th scope="row"><a href="services.html#serverless-saas-platform"><strong>Serverless SaaS</strong></a><span data-es="¿Puede un trabajo reintentado afectar al cliente equivocado?">Can a retried job affect the wrong tenant?</span></th><td>USD 79</td><td class="best">USD 189</td><td>USD 369</td></tr>
-<tr><th scope="row"><a href="services.html#cloud-security-platform"><strong data-es="Seguridad cloud">Cloud security</strong></a><span data-es="¿Qué hallazgos de AWS debería atender primero tu equipo?">Which AWS findings should your team address first?</span></th><td>USD 79</td><td class="best">USD 199</td><td>USD 389</td></tr>
-<tr><th scope="row"><a href="services.html#ai-business-automation"><strong data-es="Automatización empresarial">Business automation</strong></a><span data-es="¿Qué ocurre si una aprobación vence antes de contactar a un prospecto?">What happens if approval expires before a lead is contacted?</span></th><td>USD 69</td><td class="best">USD 169</td><td>USD 329</td></tr>
-</tbody>
-</table>
-<div class="custom"><div><h3 data-es="¿Tu caso necesita algo más amplio?">Does your case need something broader?</h3><p data-es="La revisión de costos y arquitectura toma 5 días hábiles desde que tengo la información. Recibes un informe con 3 mejoras priorizadas, un plan de piloto y una reunión. El precio es fijo y lo acordamos antes de empezar.">The cost and architecture review takes 5 business days once I have the information. You get a report with 3 prioritized improvements, a pilot plan and a meeting. The price is fixed and agreed before I start.</p></div><a class="btn quiet" href="contact.html?service=Other" data-es="Contar mi caso">Describe my case</a></div>
+<p class="eyebrow" data-es="Especialidades">Our expertise</p>
+<div class="repo-head">
+<h2 data-es="Servicios de consultoría AWS">AWS consulting services</h2>
+<a href="#portafolio"><span data-es="Explorar las siete arquitecturas">Explore all seven architectures</span></a>
+</div>
+<div class="services">
+<a href="#case-4">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>
+<h3><span data-es="AWS Terraform">AWS Terraform</span></h3>
+<p data-es="Planifica cómo separar redes, conceder acceso y auditar la actividad de una nueva cuenta AWS.">Plan how to separate networks, grant access and record activity in a new AWS account.</p>
+</a>
+<a href="#case-0">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"></path></svg>
+<h3><span data-es="Seguridad cloud">Cloud security</span></h3>
+<p data-es="Prioriza los permisos excesivos y las configuraciones de riesgo. Define cómo verificar cada corrección.">Prioritize risky permissions and misconfigurations, then define how to verify each fix.</p>
+</a>
+<a href="#case-1">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M3 21h4v-7H3zM10 21h4V9h-4zM17 21h4V3h-4z"></path></svg>
+<h3><span data-es="Costos cloud">Cloud costs</span></h3>
+<p data-es="Compara costos mensuales con distintos niveles de demanda antes de contratar más capacidad.">Compare monthly costs across usage scenarios before committing to more capacity.</p>
+</a>
+<a href="#case-5">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M5 3a2 2 0 1 0 .1 0M5 7v10m0 0a2 2 0 1 0 .1 0M19 3a2 2 0 1 0 .1 0M19 7q0 6-14 6"></path></svg>
+<h3><span data-es="GitHub Actions">GitHub Actions</span></h3>
+<p data-es="Define las pruebas, los controles de seguridad y el plan de reversión para cada entrega.">Define the tests, security checks and rollback plan your team needs for each release.</p>
+</a>
+<a href="#case-6">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"></path></svg>
+<h3><span data-es="ECS Fargate">ECS Fargate</span></h3>
+<p data-es="Decide cuándo ampliar la capacidad de los contenedores y en qué condiciones revertir una versión.">Decide how to scale a container service as demand grows and when to roll back a release.</p>
+</a>
+<a href="#case-3">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M2 4h7v6H2zM15 14h7v6h-7zM9 7h10v4m-4 6H5v-4M16 9l3 3 3-3M2 15l3-3 3 3"></path></svg>
+<h3><span data-es="Automatización empresarial">Business automation</span></h3>
+<p data-es="Decide qué tareas comerciales automatizar y cuándo exigir aprobación humana.">Decide which sales tasks to automate and where a person must approve a reply.</p>
+</a>
+<a href="#case-2">
+<svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 24 24" width="32"><path d="M13 2L4 14h7l-1 8 10-13h-7z"></path></svg>
+<h3><span data-es="Serverless SaaS">Serverless SaaS</span></h3><p data-es="Explora una arquitectura de referencia para aplicaciones SaaS.">Explore a reference architecture for SaaS applications.</p></a></div>
 </div>
 </section>
-<section class="section method" id="approach">
+<section class="section" id="approach">
 <div class="wrap">
-<div class="intro"><h2 data-es="Cómo funciona la revisión">How the review works</h2><p class="lead" data-es="Trabajas directamente conmigo. Para definir el alcance basta con describir el cambio y la decisión pendiente.">You work directly with me. A short description of the proposed change and the decision you face is enough to scope the review.</p><a class="link" href="assets/reports/review-en.html" data-es-href="assets/reports/review-es.html" data-es="Leer un informe de ejemplo">Read a sample report</a></div>
+<p class="eyebrow" data-es="Método de trabajo">Our approach</p>
+<div class="repo-head">
+<h2 data-es="Cómo funciona la revisión">How the review works</h2>
+<a href="#sample-review"><span data-es="Ver informe de ejemplo">See a sample report</span></a>
+</div>
+<p class="review-intro" data-es="Trabajas directamente con Emanuel González Michea. Para definir el alcance basta con describir el cambio y la decisión pendiente.">Work directly with Emanuel González Michea. A short description of the proposed change and the decision you face is enough to scope the review.</p>
 <ol class="steps">
 <li><h3 data-es="Alcance">Scope</h3><p data-es="Acordamos qué evaluar, qué queda fuera y quién aprueba el cambio.">Agree on the scope, exclusions and who will approve the change.</p></li>
 <li><h3 data-es="Evaluación">Assess</h3><p data-es="Reviso la arquitectura, los accesos y los supuestos de costo.">Review the proposed architecture, access and cost assumptions.</p></li>
@@ -161,7 +173,196 @@
 <li><h3 data-es="Pruebas">Test plan</h3><p data-es="Defino cómo verificar el cambio y cuándo detenerlo o revertirlo.">Define how to verify the change and when to stop or reverse it.</p></li>
 <li><h3 data-es="Informe">Decision brief</h3><p data-es="Recibes una recomendación con costos, riesgos y próximos pasos.">Receive the recommendation, cost comparison, risks and next steps.</p></li>
 </ol>
-<dl class="principles" id="principles">
+</div>
+</section>
+<section class="section projects" id="portafolio">
+<div class="wrap">
+<p class="eyebrow" data-es="Soluciones destacadas">Featured solutions</p>
+<div class="repo-head">
+<h2 data-es="Proyectos de demostración">Demonstration projects</h2>
+<a href="#repositories"><span data-es="Ver los 9 repositorios">View all 9 repositories</span></a>
+</div>
+<div class="featured-grid"><a class="featured-card" href="#case-4"><strong data-es="AWS Terraform">AWS Terraform</strong><span data-es="Revisión de infraestructura">Infrastructure review</span><small data-es="Proyecto de demostración ↗">Demonstration project ↗</small></a><a class="featured-card" href="#case-1"><strong data-es="Costos cloud">Cloud costs</strong><span data-es="Planificación de costos">Cost planning</span><small data-es="Proyecto de demostración ↗">Demonstration project ↗</small></a><a class="featured-card" href="#case-3"><strong data-es="Automatización empresarial">Business automation</strong><span data-es="Automatización empresarial">Workflow review</span><small data-es="Proyecto de demostración ↗">Demonstration project ↗</small></a></div><details class="project-explorer" id="project-explorer"><summary data-es="Ver más proyectos y diagramas">See more projects and diagrams</summary><div class="project-picker" hidden="">
+<select aria-label="Choose a reference architecture" data-es-aria-label="Elegir una arquitectura de referencia" id="project-select"></select>
+</div><div aria-label="Reference architectures" class="tabs" data-es-aria-label="Arquitecturas de referencia" hidden="" role="tablist">
+<button aria-controls="case-4" data-es="Base AWS" id="tab-4" role="tab" type="button">Foundation</button>
+<button aria-controls="case-5" data-es="DevSecOps" id="tab-5" role="tab" type="button">DevSecOps</button>
+<button aria-controls="case-6" data-es="Contenedores" id="tab-6" role="tab" type="button">Containers</button>
+<button aria-controls="case-2" data-es="SaaS" id="tab-2" role="tab" type="button">SaaS</button>
+<button aria-controls="case-0" data-es="Seguridad" id="tab-0" role="tab" type="button">Security</button>
+<button aria-controls="case-1" data-es="FinOps" id="tab-1" role="tab" type="button">FinOps</button>
+<button aria-controls="case-3" data-es="Automatización" id="tab-3" role="tab" type="button">Automation</button>
+</div><div class="project" id="case-4">
+<div class="project-copy">
+<p class="eyebrow">GF-01   /   Secure Cloud Foundation</p>
+<h3 data-es="¿Cómo organizar una cuenta AWS nueva?">How should a new AWS account be organized?</h3>
+<p data-es="Una base regional en Terraform permite separar redes, definir accesos y registrar actividad. Revisa los límites antes de añadir cargas de trabajo.">Use a regional Terraform baseline to separate networks, define access and record activity. Review the proposed boundaries before adding workloads.</p>
+<p class="stack">Terraform · IAM · VPC</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20Secure%20Cloud%20Foundation" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20Secure%20Cloud%20Foundation"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge Secure Cloud Foundation" class="zoom" data-es-aria-label="Ampliar Secure Cloud Foundation" href="assets/projects/foundation.svg">
+<img alt="Regional network and access controls" data-es-alt="Red regional y controles de acceso" height="620" loading="lazy" src="assets/projects/foundation.svg" width="1146"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div><div class="project" id="case-5">
+<div class="project-copy">
+<p class="eyebrow">GF-02   /   DevSecOps Platform</p>
+<h3 data-es="¿Qué controles deben detener una entrega?">Which checks should block a release?</h3>
+<p data-es="Aplica controles comunes en los repositorios. Una configuración compartida reúne pruebas de código, revisión de dependencias e informes para aprobar la entrega.">Apply the same checks across repositories. A shared configuration connects code tests, dependency checks and reports for release approval.</p>
+<p class="stack">Python · GitHub Actions · Terraform</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20DevSecOps%20Platform" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20DevSecOps%20Platform"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-devsecops-platform" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge DevSecOps Platform" class="zoom" data-es-aria-label="Ampliar DevSecOps Platform" href="assets/projects/devsecops.svg">
+<img alt="Release checks and delivery workflow" data-es-alt="Controles de entrega e integración continua" height="520" loading="lazy" src="assets/projects/devsecops.svg" width="1120"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div><div class="project" id="case-6">
+<div class="project-copy">
+<p class="eyebrow">GF-03   /   Container Platform</p>
+<h3 data-es="¿Cómo escalar un servicio privado según la demanda?">How can a private service scale with demand?</h3>
+<p data-es="Compara reglas de escalado y controles de despliegue para ECS Fargate en subredes privadas. Define cómo restaurar la versión anterior del contenedor.">Compare scaling rules and deployment controls for ECS Fargate services in private subnets. Define how to restore the previous container version.</p>
+<p class="stack">Amazon ECS · Fargate · Terraform</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20Container%20Platform" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20Container%20Platform"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-container-platform" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge Container Platform" class="zoom" data-es-aria-label="Ampliar Container Platform" href="assets/projects/containers.svg">
+<img alt="Network and service layout for ECS Fargate" data-es-alt="Red y servicios de ECS Fargate" height="500" loading="lazy" src="assets/projects/containers.svg" width="1146"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div><div class="project" id="case-2">
+<div class="project-copy">
+<p class="eyebrow">GF-04   /   Serverless SaaS Architecture</p>
+<h3 data-es="¿Cómo separar los datos de cada cliente?">How do you isolate tenant data?</h3>
+<p data-es="Los diagramas muestran cómo autenticar solicitudes, limitar el acceso de cada cliente y recuperar tareas en segundo plano. El diseño queda documentado para guiar la implementación y sus pruebas.">Diagrams show how to authenticate requests, isolate tenant access and recover background jobs. The design documents what to implement and test.</p>
+<p class="stack">Cognito · Lambda · DynamoDB</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20Serverless%20SaaS%20Architecture" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20Serverless%20SaaS%20Architecture"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge image for Serverless SaaS Architecture" class="zoom" data-es-aria-label="Ampliar imagen de Serverless SaaS Architecture" href="assets/projects/serverless.svg">
+<img alt="Reference architecture from the serverless project." data-es-alt="Arquitectura de referencia del proyecto serverless." height="820" loading="lazy" src="assets/projects/serverless.svg" width="1280"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div><div class="project" id="case-0">
+<div class="project-copy">
+<p class="eyebrow">GF-05   /   Cloud Security &amp; CSPM</p>
+<h3 data-es="¿Qué riesgo conviene resolver primero?">Which risk should you tackle first?</h3>
+<p data-es="El panel agrupa hallazgos de seguridad y muestra qué controles cubren cada riesgo. El equipo puede revisar una propuesta de corrección y simularla antes de tocar su entorno.">The dashboard groups security findings and shows which controls cover each risk. Teams can review a proposed fix and simulate it before changing their environment.</p>
+<p class="stack">Python · React · Terraform</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20Cloud%20Security%20%26%20CSPM" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20Cloud%20Security%20%26%20CSPM"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-cloud-security-platform" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge image for Cloud Security &amp; CSPM" class="zoom" data-es-aria-label="Ampliar imagen de Cloud Security &amp; CSPM" href="assets/projects/cspm-dashboard.webp?v=22">
+<img alt="Independent project dashboard with synthetic data." data-es-alt="Panel independiente del proyecto con datos sintéticos." height="1200" loading="lazy" src="assets/projects/cspm-dashboard.webp?v=22" width="1486"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div><div class="project" id="case-1">
+<div class="project-copy">
+<p class="eyebrow">GF-06   /   Intelligent FinOps</p>
+<h3 data-es="¿Cómo cambiaría la factura de AWS?">How would a change affect your AWS bill?</h3>
+<p data-es="Los escenarios comparan el costo estimado de distintas configuraciones de Terraform. Puedes revisar los supuestos de uso y el cambio propuesto en el código antes de aplicarlo.">Compare estimated costs for alternative Terraform configurations. Inspect usage assumptions and review the proposed code change before applying it.</p>
+<p class="stack">Python · React · Terraform</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20Intelligent%20FinOps" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20Intelligent%20FinOps"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-intelligent-finops" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge image for Intelligent FinOps" class="zoom" data-es-aria-label="Ampliar imagen de Intelligent FinOps" href="assets/projects/finops-dashboard.webp?v=22">
+<img alt="Independent project dashboard showing a synthetic financial scenario." data-es-alt="Panel independiente del proyecto con un escenario financiero sintético." height="1218" loading="lazy" src="assets/projects/finops-dashboard.webp?v=22" width="1440"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div><div class="project" id="case-3">
+<div class="project-copy">
+<p class="eyebrow">GF-07   /   AI Business Automation</p>
+<h3 data-es="¿Cómo mantener el control de las respuestas comerciales?">How can sales teams review replies before delivery?</h3>
+<p data-es="Sales Kit v0.2 registra una consulta, prepara una respuesta con plantillas y solicita aprobación humana. La simulación conserva el historial de cada decisión sin enviar mensajes reales.">Sales Kit v0.2 records an inquiry, drafts a template-based reply and requests human approval. This simulation records each decision without sending live messages.</p>
+<p class="stack">Python · SQLite · Sales Kit v0.2</p>
+<div class="project-actions">
+<a class="inquiry" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20AWS%20%C2%B7%20AI%20Business%20Automation" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20review%20%C2%B7%20AI%20Business%20Automation"><span data-es="Consultar">Discuss project</span></a>
+<a class="project-link" data-es-href="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md" href="https://github.com/griffin-it-consulting/aws-ai-business-automation" rel="noopener" target="_blank"><span data-es="Documentación">Documentation</span></a>
+</div>
+</div>
+<figure>
+<a aria-label="Enlarge image for AI Business Automation" class="zoom" data-es-aria-label="Ampliar imagen de AI Business Automation" href="assets/projects/sales-report.webp">
+<img alt="Report from a local Sales Kit simulation." data-es-alt="Informe de una simulación local del Sales Kit." height="850" loading="lazy" src="assets/projects/sales-report.webp" width="1280"/>
+<span><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l6 6M7 10h6M10 7v6"></path></svg></span>
+</a>
+<figcaption data-es="Proyecto de demostración.">Demonstration project.</figcaption>
+</figure>
+</div></details>
+</div>
+</section>
+<section aria-labelledby="sample-title" class="section brief">
+<div class="wrap">
+<article aria-labelledby="sample-title" class="sample-review" id="sample-review">
+<div class="sample-content">
+<p class="eyebrow" data-es="Informe de ejemplo">Sample decision brief</p>
+<h2 data-es="¿Capacidad extra todo el mes o solo en horario punta?" id="sample-title">Extra capacity all month or just at peak hours?</h2>
+<p data-es="En este caso ilustrativo, una API usa dos tareas de Amazon ECS. ¿Cuánto costaría añadir una tercera durante las cuatro horas de mayor demanda?">In this example, an API runs on two Amazon ECS tasks. What would a third task cost during the four busiest hours each day?</p>
+<div class="decision-note">
+<h3 data-es="Recomendación">Recommendation</h3>
+<p data-es="Probar en preproducción la opción de USD 6 adicionales al mes. Antes de aprobar el piloto, verificar que la tercera tarea esté lista a tiempo, la latencia p95 sea inferior a 300 ms y los errores no aumenten.">Test the peak-hours option in staging. It would add $6 per month. Before approving a pilot, verify that the third task is ready before the peak, p95 latency stays below 300 ms and errors do not increase.</p>
+</div>
+<div class="report-actions">
+<a class="project-link" data-es-href="assets/reports/review-es.html" href="assets/reports/review-en.html"><span data-es="Leer informe">Read the brief</span></a>
+<a class="pdf" data-es-href="assets/reports/review-es.pdf" download="" href="assets/reports/review-en.pdf"><span data-es="Descargar PDF">Download PDF</span></a>
+</div>
+</div>
+<div class="sample-cost">
+<table>
+<caption data-es="Costo mensual de cómputo">Monthly compute cost</caption>
+<thead><tr><th data-es="Opción" scope="col">Option</th><th data-es="Total" scope="col">Total</th><th data-es="Diferencia" scope="col">Change</th></tr></thead>
+<tbody>
+<tr><th data-es="Dos tareas actuales" scope="row">Two existing tasks</th><td>$72</td><td data-es="Base">Baseline</td></tr>
+<tr class="trial"><th data-es="Tercera en horario punta" scope="row">Third task at peak</th><td>$78</td><td>+$6</td></tr>
+<tr><th data-es="Tercera todo el mes" scope="row">Third task all month</th><td>$108</td><td>+$36</td></tr>
+</tbody>
+</table>
+<div aria-hidden="true" class="cost-visual">
+<div><span data-es="Costo adicional al mes">Monthly increase</span></div>
+<div class="peak"><span data-es="4 h al día">4 hrs/day</span><i></i><b>+$6</b></div>
+<div><span data-es="24 h al día">24 hrs/day</span><i></i><b>+$36</b></div>
+</div>
+<p data-es="Modelo en USD para 30 días, con una tarifa ficticia de USD 0,05 por hora de tarea.">In USD for a 30-day month, using an illustrative rate of $0.05 per task-hour.</p>
+<a class="download" data-es-href="assets/reports/review-es.md" download="" href="assets/reports/review-en.md"><span data-es="Descargar Markdown">Download Markdown</span></a>
+</div>
+</article>
+</div>
+</section>
+<section class="section principles" id="principles">
+<div class="wrap">
+<p class="eyebrow" data-es="Principios de ingeniería">Engineering principles</p>
+<h2 data-es="Qué guía cada decisión">What guides each decision</h2>
+<dl>
 <div><dt data-es="Seguridad desde el diseño">Security by design</dt><dd data-es="Identificar quién puede hacer qué antes de conceder acceso.">Map who can do what before granting access.</dd></div>
 <div><dt data-es="Transparencia de costos">Cost transparency</dt><dd data-es="Explicitar los supuestos y las exclusiones de cada estimación.">Show the assumptions and exclusions behind every estimate.</dd></div>
 <div><dt data-es="Infraestructura como código">Infrastructure as code</dt><dd data-es="Mantener un historial de cambios que el equipo pueda revisar.">Keep configuration changes traceable and open to review.</dd></div>
@@ -169,127 +370,147 @@
 </dl>
 </div>
 </section>
-<section class="section deep" id="portafolio">
-<div class="wrap" id="repositories">
-<h2 data-es="Siete proyectos que puedes revisar por dentro">Seven projects you can inspect</h2>
-<p class="lead" data-es="Los hice con datos sintéticos para poner a prueba decisiones de nube. Son demostraciones, no trabajos para clientes. El código, los diagramas y las pruebas están en GitHub, y las pruebas se ejecutan con cada cambio.">I built them with synthetic data to test cloud decisions. They are demonstrations, not client work. The code, diagrams and tests are on GitHub, and the tests run on every change.</p>
-<div class="explorer" id="project-explorer">
-<div class="project-picker" hidden><label for="project-select" data-es="Proyecto">Project</label><select id="project-select"></select></div>
-<div class="tabs" role="tablist" aria-orientation="vertical" aria-label="Projects" data-es-aria-label="Proyectos" hidden>
-<button id="tab-4" role="tab" type="button" aria-controls="case-4" data-es="Base de una cuenta AWS">Cloud foundation</button>
-<button id="tab-5" role="tab" type="button" aria-controls="case-5" data-es="Entrega de software">Software delivery</button>
-<button id="tab-6" role="tab" type="button" aria-controls="case-6" data-es="Contenedores">Containers</button>
-<button id="tab-2" role="tab" type="button" aria-controls="case-2" data-es="SaaS serverless">Serverless SaaS</button>
-<button id="tab-0" role="tab" type="button" aria-controls="case-0" data-es="Seguridad cloud">Cloud security</button>
-<button id="tab-1" role="tab" type="button" aria-controls="case-1" data-first data-es="Costos cloud">Cloud costs</button>
-<button id="tab-3" role="tab" type="button" aria-controls="case-3" data-es="Automatización empresarial">Business automation</button>
-</div>
-<div class="panels">
-<article class="project" id="case-4">
-<a class="zoom diagram" href="assets/projects/foundation.svg" aria-label="Enlarge image: Secure Cloud Foundation" data-es-aria-label="Ampliar imagen: Secure Cloud Foundation"><img src="assets/projects/foundation.svg" width="1146" height="620" loading="lazy" alt="Regional network and access controls" data-es-alt="Red regional y controles de acceso"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Cómo organizar una cuenta AWS nueva?">How should a new AWS account be organized?</h3><p class="stack">Terraform · IAM · VPC</p></div>
-<div><p data-es="Una base regional en Terraform permite separar redes, definir accesos y registrar actividad. Revisa los límites antes de añadir cargas de trabajo.">Use a regional Terraform baseline to separate networks, define access and record activity. Review the proposed boundaries before adding workloads.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation" data-es-href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md" rel="noopener"><span data-es="Secure Cloud Foundation en GitHub">Secure Cloud Foundation on GitHub</span></a><a class="link" href="contact.html?service=AWS+Terraform" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-<article class="project" id="case-5">
-<a class="zoom diagram" href="assets/projects/devsecops.svg" aria-label="Enlarge image: DevSecOps Platform" data-es-aria-label="Ampliar imagen: DevSecOps Platform"><img src="assets/projects/devsecops.svg" width="1120" height="520" loading="lazy" alt="Release checks and delivery workflow" data-es-alt="Controles de entrega e integración continua"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Qué controles deben detener una entrega?">Which checks should block a release?</h3><p class="stack">Python · GitHub Actions · Terraform</p></div>
-<div><p data-es="Aplica controles comunes en los repositorios. Una configuración compartida reúne pruebas de código, revisión de dependencias e informes para aprobar la entrega.">Apply the same checks across repositories. A shared configuration connects code tests, dependency checks and reports for release approval.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-devsecops-platform" data-es-href="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md" rel="noopener"><span data-es="DevSecOps Platform en GitHub">DevSecOps Platform on GitHub</span></a><a class="link" href="contact.html?service=GitHub+Actions" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-<article class="project" id="case-6">
-<a class="zoom diagram" href="assets/projects/containers.svg" aria-label="Enlarge image: Container Platform" data-es-aria-label="Ampliar imagen: Container Platform"><img src="assets/projects/containers.svg" width="1146" height="500" loading="lazy" alt="Network and service layout for ECS Fargate" data-es-alt="Red y servicios de ECS Fargate"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Cómo escalar un servicio privado según la demanda?">How can a private service scale with demand?</h3><p class="stack">Amazon ECS · Fargate · Terraform</p></div>
-<div><p data-es="Compara reglas de escalado y controles de despliegue para ECS Fargate en subredes privadas. Define cómo restaurar la versión anterior del contenedor.">Compare scaling rules and deployment controls for ECS Fargate services in private subnets. Define how to restore the previous container version.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-container-platform" data-es-href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md" rel="noopener"><span data-es="Container Platform en GitHub">Container Platform on GitHub</span></a><a class="link" href="contact.html?service=ECS+Fargate" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-<article class="project" id="case-2">
-<a class="zoom diagram" href="assets/projects/serverless.svg" aria-label="Enlarge image: Serverless SaaS Architecture" data-es-aria-label="Ampliar imagen: Serverless SaaS Architecture"><img src="assets/projects/serverless.svg" width="1280" height="820" loading="lazy" alt="Reference architecture from the serverless project" data-es-alt="Arquitectura de referencia del proyecto serverless"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Cómo separar los datos de cada cliente?">How do you isolate tenant data?</h3><p class="stack">Cognito · Lambda · DynamoDB</p></div>
-<div><p data-es="Los diagramas muestran cómo autenticar solicitudes, limitar el acceso de cada cliente y recuperar tareas en segundo plano. Es un diseño documentado; la aplicación aún no está construida.">Diagrams show how to authenticate requests, isolate tenant access and recover background jobs. This project is a documented design. The application is not built yet.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform" data-es-href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md" rel="noopener"><span data-es="Serverless SaaS Architecture en GitHub">Serverless SaaS Architecture on GitHub</span></a><a class="link" href="contact.html?service=Serverless+SaaS" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-<article class="project" id="case-0">
-<a class="zoom" href="assets/projects/cspm-dashboard.webp?v=2" aria-label="Enlarge image: Cloud Security &amp; CSPM" data-es-aria-label="Ampliar imagen: Cloud Security &amp; CSPM"><img src="assets/projects/cspm-dashboard.webp?v=2" width="1486" height="1200" loading="lazy" alt="Project dashboard with synthetic data" data-es-alt="Panel del proyecto con datos sintéticos"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Qué riesgo conviene resolver primero?">Which risk should you tackle first?</h3><p class="stack">Python · React · Terraform</p></div>
-<div><p data-es="El panel agrupa hallazgos de seguridad y muestra qué controles cubren cada riesgo. El equipo puede revisar una propuesta de corrección y simularla antes de tocar su entorno.">The dashboard groups security findings and shows which controls cover each risk. Teams can review a proposed fix and simulate it before changing their environment.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-cloud-security-platform" data-es-href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md" rel="noopener"><span data-es="Cloud Security &amp; CSPM en GitHub">Cloud Security &amp; CSPM on GitHub</span></a><a class="link" href="contact.html?service=Cloud+security" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-<article class="project" id="case-1">
-<a class="zoom" href="assets/projects/finops-dashboard.webp?v=2" aria-label="Enlarge image: Intelligent FinOps" data-es-aria-label="Ampliar imagen: Intelligent FinOps"><img src="assets/projects/finops-dashboard.webp?v=2" width="1440" height="1218" alt="Project dashboard with a synthetic financial scenario" data-es-alt="Panel del proyecto con un escenario financiero sintético"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Cómo cambiaría la factura de AWS?">How would a change affect your AWS bill?</h3><p class="stack">Python · React · Terraform</p></div>
-<div><p data-es="Los escenarios comparan el costo estimado de distintas configuraciones de Terraform. Puedes revisar los supuestos de uso y el cambio propuesto en el código antes de aplicarlo.">Compare estimated costs for alternative Terraform configurations. Inspect usage assumptions and review the proposed code change before applying it.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-intelligent-finops" data-es-href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md" rel="noopener"><span data-es="Intelligent FinOps en GitHub">Intelligent FinOps on GitHub</span></a><a class="link" href="contact.html?service=Cloud+costs" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-<article class="project" id="case-3">
-<a class="zoom" href="assets/projects/sales-report.webp" aria-label="Enlarge image: AI Business Automation" data-es-aria-label="Ampliar imagen: AI Business Automation"><img src="assets/projects/sales-report.webp" width="1280" height="850" loading="lazy" alt="Report from a local Sales Kit simulation" data-es-alt="Informe de una simulación local del Sales Kit"><span aria-hidden="true"><svg fill="none" height="19" width="19" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></span></a>
-<div class="project-copy">
-<div><h3 data-es="¿Cómo mantener el control de las respuestas comerciales?">How can sales teams review replies before delivery?</h3><p class="stack">Python · SQLite · Sales Kit v0.2</p></div>
-<div><p data-es="Sales Kit v0.2 registra una consulta, prepara una respuesta con plantillas y solicita aprobación humana. La simulación conserva el historial de cada decisión sin enviar mensajes reales.">Sales Kit v0.2 records an inquiry, drafts a template-based reply and requests human approval. This simulation records each decision without sending live messages.</p>
-<div class="actions"><a class="link" href="https://github.com/griffin-it-consulting/aws-ai-business-automation" data-es-href="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md" rel="noopener"><span data-es="AI Business Automation en GitHub">AI Business Automation on GitHub</span></a><a class="link" href="contact.html?service=Business+automation" data-es="Consultar por mi caso">Ask about my case</a></div></div>
-</div>
-</article>
-</div>
-</div>
-<div class="repos"><p data-es="Mi perfil de ingeniería y el código de este sitio también son públicos.">My engineering profile and the source of this site are public too.</p><a class="link" href="https://github.com/griffin-it-consulting?tab=repositories" rel="noopener" data-es="Ver los 9 repositorios">See all 9 repositories</a></div>
-</div>
-</section>
-<section class="section about" id="sobre-mi">
 <div class="wrap">
-<div id="formacion">
-<h2>Emanuel González Michea</h2>
-<p class="lead" data-es="Desde Chile trabajo de forma remota con equipos de ingeniería. Reviso tu arquitectura, analizamos juntos las alternativas y escribo yo la recomendación.">Based in Chile, I work remotely with engineering teams. I review your architecture, discuss the trade-offs with you and write the recommendation myself.</p>
-<div class="degree"><h3 data-es="Técnico de Nivel Superior en Administración en la Nube">Higher Technical Degree in Cloud Administration</h3><p>Instituto Profesional Providencia, Chile</p><p data-es="Titulado con distinción">Graduated with distinction</p></div>
+<section aria-labelledby="repo-heading" class="section directory" id="repositories">
+<p class="eyebrow">GitHub</p>
+<div class="repo-head">
+<h2 data-es="Documentación y código" id="repo-heading">Documentation and code</h2>
+<span data-es="9 repositorios públicos">9 public repositories</span>
 </div>
-<ul class="creds" id="certificaciones">
-<li><img src="assets/certifications/aws-developer-associate.svg" width="44" height="44" alt=""><div><a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" rel="noopener">AWS Certified Developer – Associate</a><span data-es="Certificación verificable en Credly">Certification verified on Credly</span></div></li>
-<li><img src="assets/certifications/comptia-security-plus.svg" width="44" height="44" alt=""><div><a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce" rel="noopener">CompTIA Security+ ce</a><span data-es="Certificación verificable en Credly">Certification verified on Credly</span></div></li>
-<li id="credenciales"><div><b>The Linux Foundation</b><span data-es="14 cursos completados">14 course completions</span></div></li>
-<li><div><b>Cisco Networking Academy</b><span data-es="7 insignias de curso">7 course badges</span></div></li>
-<li><div><b>AWS Educate</b><span data-es="5 insignias de formación">5 training badges</span></div></li>
-<li><div><a class="link" href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly" rel="noopener" data-es="Ver las insignias de formación en Credly">See the training badges on Credly</a></div></li>
+<h3 data-es="Serie de arquitectura AWS" id="aws-series">AWS Architecture Series</h3>
+<ol aria-labelledby="aws-series">
+<li>
+<div><strong>Secure Cloud Foundation</strong><code>aws-secure-cloud-foundation</code></div>
+<p><span data-es="Define los límites de red, los permisos y la auditoría de una cuenta AWS.">Set network boundaries, define access and record activity in one AWS account.</span><small>HCL · Terraform · IAM</small></p>
+<a aria-label="Open aws-secure-cloud-foundation on GitHub" data-es-aria-label="Abrir aws-secure-cloud-foundation en GitHub" href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>DevSecOps Platform</strong><code>aws-devsecops-platform</code></div>
+<p><span data-es="Aplica los mismos controles de seguridad en cada repositorio antes de desplegar.">Run the same security checks across repositories before releasing changes.</span><small>Python · GitHub Actions · Terraform</small></p>
+<a aria-label="Open aws-devsecops-platform on GitHub" data-es-aria-label="Abrir aws-devsecops-platform en GitHub" href="https://github.com/griffin-it-consulting/aws-devsecops-platform" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>Container Platform</strong><code>aws-container-platform</code></div>
+<p><span data-es="Planifica cómo ejecutar y escalar servicios en contenedores dentro de una red privada.">Plan how to run and scale containerized services on a private network.</span><small>Python · Amazon ECS · Fargate</small></p>
+<a aria-label="Open aws-container-platform on GitHub" data-es-aria-label="Abrir aws-container-platform en GitHub" href="https://github.com/griffin-it-consulting/aws-container-platform" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>Serverless SaaS Architecture</strong><code>aws-serverless-saas-platform</code></div>
+<p><span data-es="Revisa un diseño SaaS para aislar datos por cliente y procesar tareas en segundo plano.">Review a SaaS design that isolates customer data and handles background jobs.</span><small>Python · Lambda · Cognito</small></p>
+<a aria-label="Open aws-serverless-saas-platform on GitHub" data-es-aria-label="Abrir aws-serverless-saas-platform en GitHub" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>Cloud Security &amp; CSPM</strong><code>aws-cloud-security-platform</code></div>
+<p><span data-es="Prioriza hallazgos de seguridad y simula una respuesta con datos de ejemplo.">Prioritize security findings and simulate a response with sample data.</span><small>Python · React · Terraform</small></p>
+<a aria-label="Open aws-cloud-security-platform on GitHub" data-es-aria-label="Abrir aws-cloud-security-platform en GitHub" href="https://github.com/griffin-it-consulting/aws-cloud-security-platform" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>Intelligent FinOps</strong><code>aws-intelligent-finops</code></div>
+<p><span data-es="Compara escenarios de costo y revisa los cambios propuestos antes de aplicarlos.">Compare cost scenarios and inspect proposed changes before applying them.</span><small>Python · React · Terraform</small></p>
+<a aria-label="Open aws-intelligent-finops on GitHub" data-es-aria-label="Abrir aws-intelligent-finops en GitHub" href="https://github.com/griffin-it-consulting/aws-intelligent-finops" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>AI Business Automation</strong><code>aws-ai-business-automation</code></div>
+<p><span data-es="Sigue una consulta comercial desde su registro hasta la aprobación humana y el envío simulado.">Follow a sales inquiry from first contact to human approval and simulated delivery.</span><small>Python · SQLite · Sales Kit v0.2</small></p>
+<a aria-label="Open aws-ai-business-automation on GitHub" data-es-aria-label="Abrir aws-ai-business-automation en GitHub" href="https://github.com/griffin-it-consulting/aws-ai-business-automation" rel="noopener" target="_blank">GitHub</a>
+</li>
+</ol>
+<h3 data-es="Perfil y sitio web" id="profile-site">Profile and website</h3>
+<ul aria-labelledby="profile-site">
+<li>
+<div><strong data-es="Perfil de ingeniería">Engineering profile</strong><code>griffin-it-consulting</code></div>
+<p><span data-es="Explora la serie de arquitectura y su documentación bilingüe.">Explore the architecture series and its bilingual documentation.</span><small>Markdown · GitHub</small></p>
+<a aria-label="Open griffin-it-consulting on GitHub" data-es-aria-label="Abrir griffin-it-consulting en GitHub" href="https://github.com/griffin-it-consulting/griffin-it-consulting" rel="noopener" target="_blank">GitHub</a>
+</li>
+<li>
+<div><strong>Griffin IT Consulting</strong><code>griffin-it-consulting.github.io</code></div>
+<p><span data-es="Consulta el código fuente y el contenido bilingüe de la web de Griffin IT Consulting.">Review the source code and bilingual content of the Griffin IT Consulting site.</span><small>HTML · CSS · JavaScript</small></p>
+<a aria-label="Open griffin-it-consulting.github.io on GitHub" data-es-aria-label="Abrir griffin-it-consulting.github.io en GitHub" href="https://github.com/griffin-it-consulting/griffin-it-consulting.github.io" rel="noopener" target="_blank">GitHub</a>
+</li>
 </ul>
+<aside class="walkthrough">
+<p data-es="¿Qué proyecto encaja con tu entorno? Solicita una presentación para revisar la arquitectura y los pasos de implementación.">Which project fits your environment? Request a walkthrough of the architecture and implementation steps.</p>
+<a class="project-link" href="mailto:emanuelgm1998@gmail.com"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="m3 6 9 7 9-7"></path></svg><span data-es="Solicitar presentación">Request a walkthrough</span></a>
+</aside>
+</section>
+</div>
+<section class="section profile" id="sobre-mi">
+<div class="wrap">
+<div class="profile-grid">
+<div id="formacion">
+<p class="eyebrow" data-es="Tu consultor">Your consultant</p>
+<h2 data-es="Emanuel González Michea">Emanuel González Michea</h2><div class="name-credentials" id="certificaciones"><a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" rel="noopener" target="_blank"><img alt="" height="32" src="assets/certifications/aws-developer-associate.svg" width="32"/>AWS Certified Developer – Associate</a><a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce" rel="noopener" target="_blank"><img alt="" height="32" src="assets/certifications/comptia-security-plus.svg" width="32"/>CompTIA Security+ ce</a></div>
+<p data-es="Desde Chile trabajo de forma remota con equipos de ingeniería. Reviso tu arquitectura, analizamos las alternativas y preparo el informe de decisión.">Based in Chile, I work remotely with engineering teams. I review your architecture, discuss the trade-offs with you and prepare the written recommendation.</p>
+<div class="degree">
+<h3 data-es="Técnico de Nivel Superior en Administración en la Nube">Higher Technical Degree in Cloud Administration</h3>
+<p>Instituto Profesional Providencia · Chile</p>
+<span data-es="Titulado con distinción">Graduated with distinction</span>
+</div>
+</div>
+<div class="credentials" id="credenciales">
+<h3 data-es="Formación complementaria y afiliaciones">Additional training and memberships</h3>
+<p class="training-summary"><strong>The Linux Foundation</strong> · <span data-es="14 cursos completados">14 course completions</span></p>
+<p class="training-summary"><strong>Cisco Networking Academy</strong> · <span data-es="7 insignias de curso">7 course badges</span></p>
+<p class="training-summary"><strong>AWS Educate</strong> · <span data-es="5 insignias de formación">5 training badges</span></p>
+<a class="credly-link" href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly" rel="noopener" target="_blank">
+<img alt="" height="44" loading="lazy" src="assets/icons/credly.svg" width="44"/>
+<span data-es="Insignias de formación en Credly">Training badges on Credly</span>
+</a>
+</div>
+</div>
 </div>
 </section>
-<section class="section deep contact" id="contacto">
+<section class="section contact" id="contacto">
 <div class="wrap">
+<div class="contact-copy">
+<p class="eyebrow" data-es="Contacto directo">Direct contact</p>
 <h2 data-es="¿Qué cambio en AWS estás evaluando?">What AWS change are you considering?</h2>
-<p class="lead" data-es="Cuéntame qué quiere cambiar tu equipo, qué necesita decidir y para cuándo. Te responderé con una propuesta de alcance y los entregables para tu caso.">Tell me what your team wants to change, what you need to decide and when. I’ll reply with a proposed scope and the deliverables for your review.</p>
-<div class="actions"><a class="btn primary" href="contact.html" data-es="Solicitar una revisión">Request a review</a><a class="btn quiet" href="contact.html?mode=meeting" data-es="Proponer una reunión">Propose a meeting</a></div>
-<div class="mail"><a class="link" id="email" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20change%20review&amp;body=Proposed%20change%3A%0D%0ADecision%20we%20need%20to%20make%3A%0D%0ATarget%20date%20(if%20known)%3A" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20de%20un%20cambio%20en%20AWS&amp;body=Cambio%20previsto%3A%0D%0ADecisi%C3%B3n%20que%20necesitamos%20tomar%3A%0D%0AFecha%20objetivo%20(si%20est%C3%A1%20definida)%3A">emanuelgm1998@gmail.com</a><button id="copy" type="button" hidden data-es="Copiar correo">Copy email</button><span id="feedback" role="status"></span></div>
+<p data-es="Cuéntame qué quiere cambiar tu equipo, qué necesita decidir y para cuándo. Te responderé con una propuesta de alcance y los entregables para tu caso.">Tell me what your team wants to change, what you need to decide and when. I’ll reply with a proposed scope and the deliverables for your review.</p>
+</div>
+<div class="contact-person">
+<h3>Emanuel González Michea</h3>
+<p data-es="Consultoría AWS · Chile · Atención remota">AWS consulting · Chile · Remote</p>
+<div class="mail">
+<a data-es-href="mailto:emanuelgm1998@gmail.com?subject=Revisi%C3%B3n%20de%20un%20cambio%20en%20AWS&amp;body=Cambio%20previsto%3A%0D%0ADecisi%C3%B3n%20que%20necesitamos%20tomar%3A%0D%0AFecha%20objetivo%20(si%20est%C3%A1%20definida)%3A" href="mailto:emanuelgm1998@gmail.com?subject=AWS%20change%20review&amp;body=Proposed%20change%3A%0D%0ADecision%20we%20need%20to%20make%3A%0D%0ATarget%20date%20(if%20known)%3A" id="email">emanuelgm1998@gmail.com</a>
+<button hidden="" id="copy" type="button"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="19"><rect height="13" rx="2" width="12" x="8" y="8"></rect><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"></path></svg><span data-es="Copiar correo">Copy email</span></button>
+</div>
+<span id="feedback" role="status"></span>
+</div>
 </div>
 </section>
 </main>
-<footer class="site-footer">
+<footer>
 <div class="wrap">
 <div class="foot-grid">
+<div>
 <p data-es="Consultoría independiente AWS · Chile">Independent AWS consulting · Chile</p>
-<ul>
-<li><a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a></li>
-<li><a href="contact.html" data-es="Formulario de consulta">Project inquiry form</a></li>
-<li><a href="https://github.com/griffin-it-consulting" rel="noopener">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/emanuel-gonzalez-michea/" rel="noopener">LinkedIn</a></li>
-<li><a href="https://www.credly.com/users/emanuel-gonzalez.f52e9a04" rel="noopener">Credly</a></li>
-</ul>
 </div>
-<p class="legal" data-es="© 2026 Griffin IT Consulting™. Todos los derechos reservados.">© 2026 Griffin IT Consulting™. All rights reserved.</p>
+<div>
+<h3 data-es="Servicios">Services</h3>
+<a data-es="Especialidades" href="#especialidades">Expertise</a>
+<a data-es="Método" href="#approach">Approach</a>
+<a data-es="Informe de ejemplo" href="#sample-review">Sample report</a>
 </div>
-<div class="wordmark" aria-hidden="true">Griffin</div>
+<div>
+<h3 data-es="Soluciones">Solutions</h3>
+<a data-es="Arquitecturas" href="#portafolio">Architectures</a>
+<a data-es="Principios" href="#principles">Principles</a>
+<a data-es="Repositorios" href="#repositories">Repositories</a>
+</div>
+<div>
+<h3 data-es="Contacto">Contact</h3>
+<a class="footer-email" href="mailto:emanuelgm1998@gmail.com"><img alt="" height="28" src="assets/griffin.png" width="28"/>emanuelgm1998@gmail.com</a>
+<a data-es="Consultor" href="#sobre-mi">Consultant</a>
+<a href="https://github.com/griffin-it-consulting">GitHub</a>
+<a href="https://www.linkedin.com/in/emanuel-gonzalez-michea/" rel="noopener" target="_blank">LinkedIn</a>
+<a href="https://www.credly.com/users/emanuel-gonzalez.f52e9a04"><span data-es="Certificaciones en Credly">Certifications on Credly</span></a>
+<a data-es="Formulario de consulta" data-es-href="contact.html?lang=es" href="contact.html">Project inquiry form</a></div>
+</div>
+<div class="legal">© 2026 Griffin™ <a data-es="Volver al inicio" href="#top">Back to top</a></div>
+</div>
 </footer>
-<dialog id="viewer" aria-labelledby="caption">
-<div><p id="caption"></p><a class="link" id="original" rel="noopener" target="_blank" data-es="Abrir en tamaño original">Open full size</a><button type="button" autofocus aria-label="Close image" data-es-aria-label="Cerrar imagen">×</button></div>
+<dialog aria-labelledby="caption" id="viewer">
+<div><p id="caption"></p><a id="original" rel="noopener" target="_blank"><span data-es="Tamaño original">Full size</span></a><button aria-label="Close image" autofocus="" data-es-aria-label="Cerrar imagen" type="button">×</button></div>
 </dialog>
 </body>
 </html>

@@ -1,59 +1,26 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-es="Página no encontrada | Griffin IT Consulting">Page not found | Griffin IT Consulting</title>
-<meta name="description" content="This page has moved or is no longer available." data-es-content="Esta página cambió de ubicación o ya no está disponible.">
-<meta name="author" content="Emanuel González Michea">
-<meta name="theme-color" content="#12182b">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/assets/griffin.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/inter.woff2" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="/assets/UnifrakturMaguntia-Book.ttf" crossorigin>
-<script>
-// Choose the language before the first paint: link, earlier choice, then browser.
-(() => {
-  const root = document.documentElement;
-  let language = new URLSearchParams(location.search).get("lang");
-  try {
-    if (language === "es" || language === "en") localStorage.setItem("griffin-language", language);
-    else language = localStorage.getItem("griffin-language");
-  } catch {}
-  language ||= (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
-  if (language !== "es") return;
-  root.lang = "es";
-  root.classList.add("translating");
-  setTimeout(() => root.classList.remove("translating"), 1500);
-})();
-</script>
-<link rel="stylesheet" href="/styles.css?v=20">
-<script src="/script.js?v=20" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Griffin IT Consulting</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080d15">
+  <link rel="icon" href="/assets/griffin.png">
+  <link rel="stylesheet" href="/styles.css?v=22">
+  <script src="/script.js?v=11" defer></script>
 </head>
-<body>
-<a class="skip-link" href="#main" data-es="Saltar al contenido">Skip to content</a>
-<header class="site-header" id="header">
-<div class="wrap nav-wrap">
-<a class="brand" href="/" aria-label="Griffin IT Consulting, home" data-es-aria-label="Griffin IT Consulting, inicio"><span>Griffin</span><span class="brand-sub">IT Consulting</span></a>
-<nav id="nav" aria-label="Main navigation" data-es-aria-label="Navegación principal">
-<a href="/services.html" data-es="Servicios y precios">Services and prices</a>
-<a href="/#approach" data-es="Método">Method</a>
-<a href="/#portafolio" data-es="Proyectos">Projects</a>
-<a href="/#sobre-mi" data-es="Sobre mí">About</a>
-<a class="mobile-contact" href="/contact.html" data-es="Contacto">Contact</a>
-</nav>
-<div class="nav-actions">
-<button class="lang-toggle" id="langToggle" type="button" lang="es" aria-label="Español: cambiar a español" hidden><svg aria-hidden="true" fill="none" height="18" width="18" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button>
-<a class="nav-contact" href="/contact.html" data-es="Contacto">Contact</a>
-<button class="menu-toggle" id="menuToggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu" hidden><span></span><span></span><span></span></button>
-</div>
-</div>
-</header>
-<main class="wrap message-page" id="main">
-<img src="/assets/griffin.png" width="84" height="82" alt="">
-<h1 data-es="No encontramos esa página">We can’t find that page</h1>
-<p class="lead" data-es="Cambió de ubicación o ya no está disponible.">It has moved or is no longer available.</p>
-<div class="actions"><a class="btn primary" href="/" data-es="Volver al inicio">Back to home</a><a class="link" href="/services.html" data-es="Ver servicios y precios">See services and prices</a></div>
-</main>
+<body class="notfound">
+  <main>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Cambiar a español" lang="es" hidden><span>Español</span></button>
+    <img src="/assets/griffin.png" width="112" height="109" alt="">
+    <p class="eyebrow">404</p>
+    <h1 data-es="Página no encontrada">Page not found</h1>
+    <p data-es="Esta página cambió de ubicación o ya no está disponible.">This page has moved or is no longer available.</p>
+    <div class="actions">
+      <a class="btn primary" href="/" data-es="Volver al inicio">Back to home</a>
+      <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
+    </div>
+  </main>
 </body>
 </html>

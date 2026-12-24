@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://griffin-it-consulting.github.io/"><img src="assets/emblem-320.webp" alt="Griffin IT Consulting" width="60"></a>
+<a href="https://griffin-it-consulting.github.io/"><img src="assets/readme/banner.png" alt="Griffin IT Consulting. Cloud architecture for critical business decisions." width="100%"></a>
 
 # Griffin IT Consulting
 
@@ -30,7 +30,7 @@ The [sample decision brief](https://griffin-it-consulting.github.io/assets/repor
 
 ## Profile and website
 
-The [site](https://griffin-it-consulting.github.io/#portafolio) shows the seven projects. The [nine repositories](https://github.com/griffin-it-consulting?tab=repositories) also include the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
+The [directory of all nine repositories](https://griffin-it-consulting.github.io/#repositories) includes the seven projects, the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
 
 ## Education and certifications
 
@@ -48,7 +48,7 @@ From the repository root, start the server with Python 3 and open [localhost:808
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-GitHub Pages serves the root of `main`. The site uses HTML, CSS and JavaScript without a build step. Every page contains both languages and opens in the browser's language, `assets/projects/` holds diagrams and screenshots, and `assets/reports/` contains the sample reports. Inter and UnifrakturMaguntia are served locally.
+GitHub Pages serves the root of `main`. The site uses HTML, CSS and JavaScript without a build step. `index.html` contains both languages, `assets/projects/` holds diagrams and screenshots, and `assets/reports/` contains the sample reports. Inter and UnifrakturMaguntia are served locally.
 
 ## Contact
 

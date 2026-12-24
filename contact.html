@@ -1,150 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-es="Contacto | Griffin IT Consulting">Contact | Griffin IT Consulting</title>
-<meta name="description" content="Send a project inquiry or request a meeting with Griffin IT Consulting." data-es-content="Envía una consulta de proyecto o propone una reunión con Griffin IT Consulting.">
-<meta name="author" content="Emanuel González Michea">
-<meta name="theme-color" content="#12182b">
-<link rel="canonical" href="https://griffin-it-consulting.github.io/contact.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Griffin IT Consulting">
-<meta property="og:title" content="Contact | Griffin IT Consulting" data-es-content="Contacto | Griffin IT Consulting">
-<meta property="og:description" content="Send a project inquiry or request a meeting with Griffin IT Consulting." data-es-content="Envía una consulta de proyecto o propone una reunión con Griffin IT Consulting.">
-<meta property="og:url" content="https://griffin-it-consulting.github.io/contact.html">
-<meta property="og:image" content="https://griffin-it-consulting.github.io/assets/og.png?v=20">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Griffin IT Consulting. Approve your AWS changes knowing what they cost.">
-<meta property="og:locale" content="en_US" data-es-content="es_CL">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/griffin.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="assets/UnifrakturMaguntia-Book.ttf" crossorigin>
-<script>
-// Choose the language before the first paint: link, earlier choice, then browser.
-(() => {
-  const root = document.documentElement;
-  let language = new URLSearchParams(location.search).get("lang");
-  try {
-    if (language === "es" || language === "en") localStorage.setItem("griffin-language", language);
-    else language = localStorage.getItem("griffin-language");
-  } catch {}
-  language ||= (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
-  if (language !== "es") return;
-  root.lang = "es";
-  root.classList.add("translating");
-  setTimeout(() => root.classList.remove("translating"), 1500);
-})();
-</script>
-<link rel="stylesheet" href="styles.css?v=20">
-<script src="script.js?v=20" defer></script>
-<script src="contact-settings.js?v=1" defer></script>
-<script src="contact.js?v=20" defer></script>
+<head><script defer="" src="contact-settings.js?v=1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Send a project inquiry or request a meeting with Griffin IT Consulting." name="description"/>
+<title>Contact | Griffin IT Consulting</title>
+<link href="assets/griffin.png" rel="icon"/>
+<link href="contact.css?v=22" rel="stylesheet"/>
+<script defer="" src="contact.js?v=1"></script>
 </head>
 <body>
-<a class="skip-link" href="#main" data-es="Saltar al contenido">Skip to content</a>
-<header class="site-header" id="header">
-<div class="wrap nav-wrap">
-<a class="brand" href="./" aria-label="Griffin IT Consulting, home" data-es-aria-label="Griffin IT Consulting, inicio"><span>Griffin</span><span class="brand-sub">IT Consulting</span></a>
-<nav id="nav" aria-label="Main navigation" data-es-aria-label="Navegación principal">
-<a href="services.html" data-es="Servicios y precios">Services and prices</a>
-<a href="./#approach" data-es="Método">Method</a>
-<a href="./#portafolio" data-es="Proyectos">Projects</a>
-<a href="./#sobre-mi" data-es="Sobre mí">About</a>
-<a class="mobile-contact" href="contact.html" data-es="Contacto">Contact</a>
-</nav>
-<div class="nav-actions">
-<button class="lang-toggle" id="langToggle" type="button" lang="es" aria-label="Español: cambiar a español" hidden><svg aria-hidden="true" fill="none" height="18" width="18" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>Español</span></button>
-<a class="nav-contact" href="contact.html" aria-current="page" data-es="Contacto">Contact</a>
-<button class="menu-toggle" id="menuToggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu" hidden><span></span><span></span><span></span></button>
-</div>
-</div>
+<header class="contact-header">
+<a class="brand" href="./"><img alt="" height="38" src="assets/griffin.png" width="38"/> <span>Griffin IT Consulting™</span></a>
+<button id="language" type="button">Español</button>
 </header>
-<main id="main">
-<div class="wrap page-head">
-<h1 data-es="Conversemos sobre tu proyecto">Let’s discuss your project</h1>
-<p class="lead" data-es="Cuéntame qué necesitas decidir o propón un horario para reunirnos. Te responderé por correo con una propuesta de alcance.">Tell me what you need to decide, or propose a time to meet. I’ll reply by email with a proposed scope.</p>
+<main>
+<a class="back" data-en="← Back to portfolio" data-es="← Volver al portafolio" href="./">← Back to portfolio</a>
+<p class="kicker" data-en="PROJECT ENQUIRIES" data-es="CONSULTAS DE PROYECTO">PROJECT ENQUIRIES</p>
+<h1 data-en="Let’s discuss your project." data-es="Conversemos sobre tu proyecto.">Let’s discuss your project.</h1>
+<p class="intro" data-en="Share your goals or propose a meeting using the inquiry form." data-es="Comparte tus objetivos o propone una reunión mediante el formulario.">Share your goals or propose a meeting using the inquiry form.</p>
+<div class="layout">
+<form action="https://formsubmit.co/emanuelgm1998@gmail.com" id="inquiry-form" method="POST"><input name="_next" type="hidden" value="https://griffin-it-consulting.github.io/contact-thanks.html"/><input name="_template" type="hidden" value="table"/><input name="_subject" type="hidden" value="Griffin IT Consulting | New inquiry"/>
+<div class="mode">
+<label><input checked="" name="mode" type="radio" value="project"/> <span data-en="Project inquiry" data-es="Consulta de proyecto">Project inquiry</span></label>
+<label><input name="mode" type="radio" value="meeting"/> <span data-en="Meeting request" data-es="Solicitud de reunión">Meeting request</span></label>
 </div>
-<div class="wrap form-layout">
-<form action="https://formsubmit.co/emanuelgm1998@gmail.com" id="inquiry-form" method="POST">
-<input name="_next" type="hidden" value="https://griffin-it-consulting.github.io/contact-thanks.html">
-<input name="_template" type="hidden" value="table">
-<input name="_subject" type="hidden" value="Griffin IT Consulting | New inquiry">
-<fieldset class="mode" aria-label="Type of request" data-es-aria-label="Tipo de solicitud">
-<label><input type="radio" name="mode" value="project" checked><span data-es="Consulta de proyecto">Project inquiry</span></label>
-<label><input type="radio" name="mode" value="meeting"><span data-es="Solicitud de reunión">Meeting request</span></label>
-</fieldset>
 <div class="fields">
-<label><span data-es="Tu nombre">Your name</span><input name="name" autocomplete="name" maxlength="100" required></label>
-<label><span data-es="Correo de trabajo">Work email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-<label><span data-es="Empresa (opcional)">Company (optional)</span><input name="company" autocomplete="organization" maxlength="120"></label>
-<label><span data-es="Servicio de interés">Service of interest</span><select name="service" required>
-<option value="" data-es="Elige un servicio">Choose a service</option>
-<option value="Cloud costs" data-es="Costos cloud">Cloud costs</option>
-<option value="AWS Terraform">AWS Terraform</option>
-<option value="GitHub Actions">GitHub Actions</option>
-<option value="ECS Fargate">ECS Fargate</option>
-<option value="Serverless SaaS">Serverless SaaS</option>
-<option value="Cloud security" data-es="Seguridad cloud">Cloud security</option>
-<option value="Business automation" data-es="Automatización empresarial">Business automation</option>
-<option value="Other" data-es="Algo más amplio o aún no sé">Something broader or not sure</option>
-</select></label>
-<label><span data-es="Paquete (opcional)">Package (optional)</span><select name="package">
-<option value="" data-es="Aún no sé">Not sure yet</option>
-<option value="Starter" data-es="Inicial">Starter</option>
-<option value="Standard" data-es="Estándar">Standard</option>
-<option value="Advanced" data-es="Avanzado">Advanced</option>
-</select></label>
-<label><span data-es="Presupuesto (opcional)">Budget (optional)</span><select name="budget">
-<option value="" data-es="Prefiero conversarlo">Prefer to discuss</option>
-<option>USD 49–149</option><option>USD 150–399</option><option>USD 400+</option>
-</select></label>
-<label><span data-es="Fecha objetivo (opcional)">Target date (optional)</span><input name="target" type="date"></label>
+<label><span data-en="Your name" data-es="Tu nombre">Your name</span><input autocomplete="name" maxlength="100" name="name" required=""/></label>
+<label><span data-en="Company" data-es="Empresa">Company</span><input autocomplete="organization" maxlength="120" name="company"/></label>
+<label><span data-en="Work email" data-es="Correo de trabajo">Work email</span><input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label>
+<label><span data-en="Service of interest" data-es="Servicio de interés">Service of interest</span>
+<select name="service" required="">
+<option data-en="Choose a service" data-es="Elige un servicio" value="">Choose a service</option>
+<option>AWS Terraform</option><option data-en="Cloud costs" data-es="Costos cloud" value="Cloud costs">Cloud costs</option>
+<option>GitHub Actions</option><option>ECS Fargate</option><option>Serverless SaaS</option>
+<option data-en="Cloud security" data-es="Seguridad cloud" value="Cloud security">Cloud security</option>
+<option data-en="Business automation" data-es="Automatización empresarial" value="Business automation">Business automation</option>
+<option data-en="Other / not sure" data-es="Otro / aún no sé" value="Other">Other / not sure</option>
+</select>
+</label>
+<label><span data-en="Budget (optional)" data-es="Presupuesto (opcional)">Budget (optional)</span>
+<select name="budget"><option data-en="Prefer to discuss" data-es="Prefiero conversarlo" value="">Prefer to discuss</option><option>USD 49–149</option><option>USD 150–399</option><option>USD 400+</option></select>
+</label>
+<label><span data-en="Target date (optional)" data-es="Fecha objetivo (opcional)">Target date (optional)</span><input name="target" type="date"/></label>
 </div>
-<fieldset id="meeting-fields" hidden>
-<legend data-es="Horario propuesto">Proposed meeting time</legend>
+<fieldset hidden="" id="meeting-fields">
+<legend data-en="Proposed meeting time" data-es="Horario propuesto">Proposed meeting time</legend>
 <div class="fields">
-<label><span data-es="Fecha">Date</span><input name="meetingDate" type="date"></label>
-<label><span data-es="Hora">Time</span><input name="meetingTime" type="time"></label>
-<label><span data-es="Zona horaria">Time zone</span><input name="zone" maxlength="80" placeholder="America/Santiago"></label>
+<label><span data-en="Preferred date" data-es="Fecha preferida">Preferred date</span><input name="meetingDate" type="date"/></label>
+<label><span data-en="Preferred time" data-es="Hora preferida">Preferred time</span><input name="meetingTime" type="time"/></label>
+<label><span data-en="Time zone" data-es="Zona horaria">Time zone</span><input maxlength="80" name="zone" placeholder="America/Santiago"/></label>
 </div>
-<p data-es="Confirmaré el horario por correo.">I’ll confirm the time by email.</p>
+<p data-en="Your proposed time will be confirmed by email." data-es="El horario propuesto se confirmará por correo.">Your proposed time will be confirmed by email.</p>
 </fieldset>
-<label><span data-es="¿Qué necesitas decidir?">What do you need to decide?</span><textarea name="goals" maxlength="2000" rows="5" required placeholder="Describe the change, the decision and the outcome you need." data-es-placeholder="Describe el cambio, la decisión y el resultado que necesitas."></textarea></label>
-<div>
-<p class="privacy"><span data-es="FormSubmit entrega este formulario en mi correo. No incluyas credenciales ni información sensible.">FormSubmit delivers this form to my email. Leave out credentials and sensitive information.</span> <a class="link" href="https://formsubmit.co/privacy.pdf" rel="noopener" target="_blank" data-es="Política de privacidad de FormSubmit">FormSubmit privacy policy</a></p>
-</div>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required><span data-es="Acepto enviar estos datos a Griffin mediante FormSubmit.">I agree to send these details to Griffin through FormSubmit.</span></label>
-<div class="actions"><button class="btn primary" type="submit" data-es="Enviar consulta">Send inquiry</button><button class="btn quiet" id="copy-draft" type="button" data-es="Copiar como borrador">Copy as email draft</button></div>
+<label class="message"><span data-en="Project goals" data-es="Objetivos del proyecto">Project goals</span><textarea maxlength="2000" name="goals" placeholder="Describe the decision or outcome you need." required="" rows="5"></textarea></label>
+<p class="privacy" data-en="Your inquiry is delivered through FormSubmit. Please exclude credentials and sensitive information." data-es="Tu consulta se entrega mediante FormSubmit. No incluyas credenciales ni información sensible.">Your inquiry is delivered through FormSubmit. Please exclude credentials and sensitive information.</p><label class="consent"><input name="consent" required="" type="checkbox" value="yes"/><span data-en="I agree to send these details to Griffin via FormSubmit." data-es="Acepto enviar estos datos a Griffin mediante FormSubmit.">I agree to send these details to Griffin via FormSubmit.</span></label><a class="privacy-link" data-en="FormSubmit privacy policy" data-es="Privacidad de FormSubmit" href="https://formsubmit.co/privacy.pdf" rel="noopener" target="_blank">FormSubmit privacy policy</a>
+<button class="submit" data-en="Send inquiry ↗" data-es="Enviar consulta ↗" type="submit">Send inquiry ↗</button>
+<button class="copy" data-en="Copy draft" data-es="Copiar borrador" id="copy-draft" type="button">Copy draft</button>
 <p id="status" role="status"></p>
 </form>
-<aside class="side">
-<h2 style="font-size:1.35rem;letter-spacing:-.02em" data-es="¿Prefieres el correo?">Prefer email?</h2>
-<a class="link" href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
-<a class="btn quiet" id="booking-link" href="#" rel="noopener" target="_blank" hidden data-es="Reservar un horario">Book a time</a>
-<p data-es="Confirmamos el alcance, los plazos y las condiciones de pago antes de comenzar. Consultar no tiene costo.">We confirm scope, timing and payment terms before work begins. Sending an inquiry is free.</p>
-<a class="link" href="services.html" data-es="Ver servicios y precios">See services and prices</a>
-<a class="link" href="assets/reports/review-en.html" data-es-href="assets/reports/review-es.html" data-es="Leer un informe de ejemplo">Read a sample report</a>
+<aside>
+<a data-en="Book an available time ↗" data-es="Reservar horario disponible ↗" hidden="" href="#" id="booking-link" rel="noopener" target="_blank">Book an available time ↗</a><h2 data-en="Direct contact" data-es="Contacto directo">Direct contact</h2>
+<a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
+<p data-en="Scope, timing and payment terms are confirmed before work begins." data-es="El alcance, los plazos y las condiciones de pago se confirman antes de comenzar.">Scope, timing and payment terms are confirmed before work begins.</p>
+<a data-en="View services and pricing →" data-es="Ver servicios y precios →" href="services.html">View services and pricing →</a>
+<a data-en="See a sample report →" data-es="Ver informe de ejemplo →" href="assets/reports/review-en.html" id="sample-link">See a sample report →</a>
 </aside>
 </div>
 </main>
-<footer class="site-footer">
-<div class="wrap">
-<div class="foot-grid">
-<p data-es="Consultoría independiente AWS · Chile">Independent AWS consulting · Chile</p>
-<ul>
-<li><a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a></li>
-<li><a href="contact.html" data-es="Formulario de consulta">Project inquiry form</a></li>
-<li><a href="https://github.com/griffin-it-consulting" rel="noopener">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/emanuel-gonzalez-michea/" rel="noopener">LinkedIn</a></li>
-<li><a href="https://www.credly.com/users/emanuel-gonzalez.f52e9a04" rel="noopener">Credly</a></li>
-</ul>
-</div>
-<p class="legal" data-es="© 2026 Griffin IT Consulting™. Todos los derechos reservados.">© 2026 Griffin IT Consulting™. All rights reserved.</p>
-</div>
-<div class="wordmark" aria-hidden="true">Griffin</div>
-</footer>
+<footer>© 2026 Griffin IT Consulting™</footer>
 </body>
 </html>

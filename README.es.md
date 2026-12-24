@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://griffin-it-consulting.github.io/?lang=es"><img src="assets/emblem-320.webp" alt="Griffin IT Consulting" width="60"></a>
+<a href="https://griffin-it-consulting.github.io/?lang=es"><img src="assets/readme/banner.es.png" alt="Griffin IT Consulting. Arquitectura cloud para decisiones empresariales críticas." width="100%"></a>
 
 # Griffin IT Consulting
 
@@ -30,7 +30,7 @@ El [informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/r
 
 ## Perfil y sitio web
 
-El [sitio](https://griffin-it-consulting.github.io/?lang=es#portafolio) muestra los siete proyectos. Los [nueve repositorios](https://github.com/griffin-it-consulting?tab=repositories) incluyen también el [perfil técnico](https://github.com/griffin-it-consulting/griffin-it-consulting) y el [código de Griffin IT Consulting](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
+El [directorio de los nueve repositorios](https://griffin-it-consulting.github.io/#repositories) reúne los siete proyectos, el [perfil técnico](https://github.com/griffin-it-consulting/griffin-it-consulting) y el [código de Griffin IT Consulting](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
 
 ## Formación y certificaciones
 
@@ -48,11 +48,11 @@ Desde la raíz del repositorio, ejecuta el servidor con Python 3 y abre [localho
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-GitHub Pages publica la raíz de `main`. El sitio usa HTML, CSS y JavaScript sin compilación. Cada página incluye ambos idiomas y se abre en el del navegador, `assets/projects/` contiene los diagramas y las capturas, y `assets/reports/` reúne los informes. Las tipografías Inter y UnifrakturMaguntia se sirven localmente.
+GitHub Pages publica la raíz de `main`. El sitio usa HTML, CSS y JavaScript sin compilación. `index.html` incluye ambos idiomas, `assets/projects/` contiene los diagramas y las capturas, y `assets/reports/` reúne los informes. Las tipografías Inter y UnifrakturMaguntia se sirven localmente.
 
 ## Contacto
 
-Puedes usar el [formulario de consulta](https://griffin-it-consulting.github.io/contact.html?lang=es), que FormSubmit entrega por correo, o escribir a [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
+Usa el [formulario de consulta](https://griffin-it-consulting.github.io/contact.html?lang=es), que FormSubmit entrega por correo, o escribe a [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
 
 ## Uso
 
