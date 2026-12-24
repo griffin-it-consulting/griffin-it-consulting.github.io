@@ -542,3 +542,20 @@ footer a { display: block; width: fit-content; padding-block: 5px; }
 .degree h3 { font-size: 1.1rem; }
 
 .hero-offer{color:var(--gold);font-weight:650;font-size:clamp(.95rem,1.4vw,1.15rem);margin-top:20px}
+
+.name-credentials{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 18px}
+.name-credentials a{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--light)}
+.name-credentials img{width:30px;height:30px;object-fit:contain}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.featured-card{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.featured-card strong{color:var(--ink);font-size:1.1rem}
+.featured-card span{color:var(--slate)}
+.featured-card small{color:var(--gold);margin-top:8px}
+.featured-card:hover{border-color:var(--gold)}
+.project-explorer>summary{color:var(--gold);cursor:pointer;padding:12px 0;font-weight:600}
+.project-explorer[open]>summary{margin-bottom:20px}
+@media(max-width:720px){.featured-grid{grid-template-columns:1fr}.featured-card{padding:16px}}
+
+.training-summary{margin-top:10px;font-size:.95rem}
+.footer-email{display:inline-flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere}
+.footer-email img{width:28px;height:28px;flex:none;object-fit:contain}

@@ -160,6 +160,8 @@
     function openCase() {
       const index = tabs.findIndex(tab => "#" + tab.getAttribute("aria-controls") === location.hash);
       if (index < 0) return;
+      const explorer = byId("project-explorer");
+      if (explorer) explorer.open = true;
       selectProject(index);
       const control = compact.matches ? picker : tabs[index];
       control.focus({ preventScroll: true });
