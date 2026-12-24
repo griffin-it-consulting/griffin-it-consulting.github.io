@@ -1,14 +1,46 @@
 <!doctype html><html lang="en"><head><meta name="description" content="Compare fixed-price AWS reviews for Terraform, cloud costs, GitHub Actions, Fargate, SaaS, security and Python workflows. Written reports from USD 49."><link rel="canonical" href="https://griffin-it-consulting.github.io/services.html"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AWS engineering reviews | Griffin IT Consulting</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#102940;font:17px/1.6 system-ui}header,footer{background:#0a2239;color:white}
-main,header div,footer div{max-width:1120px;padding:40px 5%;margin:auto}small,summary{font-weight:700;color:#126456}header small{color:#fac579;letter-spacing:2px}h1{font-size:clamp(38px,6vw,68px);line-height:1.07;letter-spacing:-.045em;margin:36px 0 18px}header p{max-width:620px;color:#dae5ed}a{color:#125c66;text-underline-offset:4px}header a,footer a{color:#fff}nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}nav a{font-size:15px}article{background:white;border-radius:14px;padding:clamp(18px,4vw,40px);margin:0 0 28px;border:1px solid #d5e1e6}h2{font-size:30px;line-height:1.2;margin:14px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:22px 0}
-aside{background:#eef4f6;padding:18px;display:flex;flex-direction:column;border-radius:10px;font-size:15px}
-aside b{font-size:28px}
-aside p{flex:1}
-aside a{background:#103553;color:white;text-decoration:none;text-align:center;border-radius:6px;padding:10px;margin-top:12px}
-aside:first-child a{background:#126456}summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
+:root{color-scheme:dark;--night:#080d15;--paper:#0c1420;--panel:#111c2e;--line:#293649;--gold:#e6bd77;--ink:#f4f6f9;--muted:#b7c4d5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+header,footer{background:var(--paper);border-block:1px solid var(--line)}
+header{background:radial-gradient(ellipse at 85% 10%,#26334a 0%,#101b2c 38%,#0c1420 75%)}
+main,header .header-inner,footer .footer-inner{max-width:1120px;padding:40px 5%;margin:auto}
+header .header-inner{padding-block:30px 54px}
+.brand-lockup{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.brand-lockup a{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand-lockup img{display:block;object-fit:contain}
+.brand-name{font-weight:650;letter-spacing:-.025em;color:var(--ink)}
+.brand-divider{height:34px;width:1px;background:#45536a;margin-inline:5px}
+.brand-lockup .aws-mark{width:56px;height:35px}
+.brand-caption{font-size:13px;color:var(--muted)}
+small,summary{font-weight:700;color:var(--gold)}header small{color:var(--gold);letter-spacing:2px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.07;letter-spacing:-.045em;margin:24px 0 18px}
+header p{max-width:620px;color:var(--muted)}a{color:var(--gold);text-underline-offset:4px}
+a:hover{color:#ffdfa2}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header .back-link{display:inline-block;margin-top:12px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+nav a{font-size:15px;padding:7px 13px;border:1px solid var(--line);border-radius:20px;text-decoration:none;background:var(--paper)}
+article{background:var(--paper);border-radius:14px;padding:clamp(18px,4vw,40px);margin:0 0 28px;border:1px solid var(--line);scroll-margin-top:20px}
+h2{font-size:clamp(25px,3vw,30px);line-height:1.2;margin:14px 0;letter-spacing:-.03em}
+p{color:var(--muted)}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:22px 0}
+aside{background:var(--panel);padding:18px;display:flex;flex-direction:column;border-radius:10px;font-size:15px;border:1px solid var(--line)}
+aside b{font-size:28px;color:var(--ink)}aside p{flex:1}
+aside a{background:#243750;color:var(--ink);text-decoration:none;text-align:center;border-radius:6px;padding:10px;margin-top:12px;border:1px solid #3b506d}
+aside:first-child a{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:650}
+aside a:hover{background:#354d6c;color:white}aside:first-child a:hover{background:#f5d598;color:var(--night)}
+summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
+@media(max-width:520px){.brand-lockup{gap:8px}.brand-caption{display:none}main,header .header-inner,footer .footer-inner{padding-inline:5%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><div><small>GRIFFIN IT CONSULTING</small><a style="display:block;margin-top:12px" href="./">← Back to portfolio</a><h1>AWS engineering reviews</h1>
+<header><div class="header-inner">
+<div class="brand-lockup">
+  <a href="./" aria-label="Griffin IT Consulting home"><img src="assets/griffin.png" width="48" height="48" alt=""><span class="brand-name">Griffin IT Consulting</span></a>
+  <span class="brand-divider" aria-hidden="true"></span>
+  <a href="https://aws.amazon.com/" target="_blank" rel="noopener" aria-label="Amazon Web Services"><img class="aws-mark" src="assets/aws-logo.svg" alt="AWS"></a>
+  <span class="brand-caption">Independent AWS consulting</span>
+</div>
+<a class="back-link" href="./">← Back to portfolio</a><h1>AWS engineering reviews</h1>
 <p>Decide what to change, what to test and what can wait. Get a written assessment based on redacted files, without sharing account access.</p><a href="#services">Compare seven services from USD 49 ↓</a></div></header>
 <main id="services">
 <nav><a href="#secure-cloud-foundation">AWS Terraform</a><a href="#intelligent-finops">AWS costs</a><a href="#devsecops-platform">GitHub Actions</a><a href="#container-platform">ECS Fargate</a><a href="#serverless-saas-platform">Serverless SaaS</a><a href="#cloud-security-platform">AWS security</a><a href="#ai-business-automation">Python workflows</a></nav>
@@ -103,7 +135,7 @@ aside:first-child a{background:#126456}summary{cursor:pointer}details{margin-bot
 <details><summary>Inputs and technical evidence</summary>
 <p>For each item in your package, prepare one lead workflow with up to five steps, approval rules and synthetic records. Share only sanitized files after we confirm scope.</p>
 <p>Versioned steps and local checkpoints support restart tests. Messaging is simulated. No live CRM integration or AI inference is demonstrated.</p><a href="https://github.com/griffin-it-consulting/aws-ai-business-automation">View independent reference project ↗</a></details><a href="#services">All services ↑</a></article></main>
-<footer><div>
+<footer><div class="footer-inner">
 <h2>How to get started</h2>
 <p>Select a package to open an email inquiry. Describe your decision without attaching sensitive files. Your request creates no charge. Delivery begins once scope, payment terms and complete inputs are confirmed.</p>
 <p>All packages include the core written assessment. Each revision covers one round of feedback within scope. Services exclude deployments, live testing, software licensing and guaranteed savings. Reference projects are independent engineering work. If we met on Upwork, please keep communication and contracting on Upwork.</p></div></footer></body></html>
