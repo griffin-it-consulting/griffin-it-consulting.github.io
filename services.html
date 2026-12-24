@@ -32,6 +32,17 @@ aside a:hover{background:#354d6c;color:white}aside:first-child a:hover{backgroun
 summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 @media(max-width:520px){.brand-lockup{gap:8px}.brand-caption{display:none}main,header .header-inner,footer .footer-inner{padding-inline:5%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@font-face{font-family:GriffinFraktur;src:url("assets/UnifrakturMaguntia-Book.ttf") format("truetype");font-display:swap}
+.footer-signature{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+.footer-brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.footer-brand img{width:48px;height:48px;object-fit:contain}
+.footer-wordmark{display:inline-flex;align-items:baseline;gap:8px;position:relative}
+.footer-wordmark .griffin-name{font:38px/1 GriffinFraktur,Georgia,serif}
+.footer-wordmark .consulting-name{font:600 17px/1 system-ui,sans-serif}
+.footer-wordmark sup{font:12px/1 system-ui,sans-serif;color:var(--gold);align-self:flex-start;margin-left:-5px}
+.footer-note{font-size:13px;color:var(--muted)}
+.footer-action{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600}
 </style></head><body>
 <header><div class="header-inner">
 <div class="brand-lockup">
@@ -138,4 +149,13 @@ summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
 <footer><div class="footer-inner">
 <h2>How to get started</h2>
 <p>Select a package to open an email inquiry. Describe your decision without attaching sensitive files. Your request creates no charge. Delivery begins once scope, payment terms and complete inputs are confirmed.</p>
-<p>All packages include the core written assessment. Each revision covers one round of feedback within scope. Services exclude deployments, live testing, software licensing and guaranteed savings. Reference projects are independent engineering work. If we met on Upwork, please keep communication and contracting on Upwork.</p></div></footer></body></html>
+<p>All packages include the core written assessment. Each revision covers one round of feedback within scope. Services exclude deployments, live testing, software licensing and guaranteed savings. Reference projects are independent engineering work. If we met on Upwork, please keep communication and contracting on Upwork.</p>
+<div class="footer-signature">
+  <a class="footer-brand" href="./" aria-label="Griffin IT Consulting home">
+    <img src="assets/griffin.png" alt="" width="48" height="48">
+    <span class="footer-wordmark"><span class="griffin-name">Griffin</span><span class="consulting-name">IT Consulting</span><sup>™</sup></span>
+  </a>
+  <span class="footer-note">Independent cloud consulting · Chile · Remote engagements</span>
+  <a class="footer-action" href="mailto:emanuelgm1998@gmail.com?subject=Griffin%20IT%20Consulting%20inquiry">Contact Griffin ↗</a>
+</div>
+</div></footer></body></html>
