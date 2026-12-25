@@ -1,131 +1,39 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta content="Compare fixed-price AWS reviews for Terraform, cloud costs, GitHub Actions, Fargate, SaaS, security and Python workflows. Written reports from USD 49." name="description"/><link href="https://griffin-it-consulting.github.io/services.html" rel="canonical"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AWS Consulting Services &amp; Pricing | Griffin IT Consulting</title>
-<style>
-:root{color-scheme:dark;--night:#080d15;--paper:#0c1420;--panel:#111c2e;--line:#293649;--gold:#e6bd77;--ink:#f4f6f9;--muted:#b7c4d5}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-header,footer{background:var(--paper);border-block:1px solid var(--line)}
-header{background:radial-gradient(ellipse at 85% 10%,#26334a 0%,#101b2c 38%,#0c1420 75%)}
-main,header .header-inner,footer .footer-inner{max-width:1120px;padding:40px 5%;margin:auto}
-header .header-inner{padding-block:30px 54px}
-.brand-lockup{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
-.brand-lockup a{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.brand-lockup img{display:block;object-fit:contain}
-.brand-name{font-weight:650;letter-spacing:-.025em;color:var(--ink)}
-.brand-divider{height:34px;width:1px;background:#45536a;margin-inline:5px}
-.brand-lockup .aws-mark{width:28px;height:18px}
-.brand-caption{font-size:13px;color:var(--muted)}
-small,summary{font-weight:700;color:var(--gold)}header small{color:var(--gold);letter-spacing:2px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.07;letter-spacing:-.045em;margin:24px 0 18px}
-header p{max-width:620px;color:var(--muted)}a{color:var(--gold);text-underline-offset:4px}
-a:hover{color:#ffdfa2}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-header .back-link{display:inline-block;margin-top:12px}
-nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-nav a{font-size:15px;padding:7px 13px;border:1px solid var(--line);border-radius:20px;text-decoration:none;background:var(--paper)}
-article{background:var(--paper);border-radius:14px;padding:clamp(18px,4vw,40px);margin:0 0 28px;border:1px solid var(--line);scroll-margin-top:20px}
-h2{font-size:clamp(25px,3vw,30px);line-height:1.2;margin:14px 0;letter-spacing:-.03em}
-p{color:var(--muted)}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:22px 0}
-aside{background:var(--panel);padding:18px;display:flex;flex-direction:column;border-radius:10px;font-size:15px;border:1px solid var(--line)}
-aside b{font-size:28px;color:var(--ink)}aside p{flex:1}
-aside a{background:#243750;color:var(--ink);text-decoration:none;text-align:center;border-radius:6px;padding:10px;margin-top:12px;border:1px solid #3b506d}
-aside:first-child a{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:650}
-aside a:hover{background:#354d6c;color:white}aside:first-child a:hover{background:#f5d598;color:var(--night)}
-summary{cursor:pointer}details{margin-bottom:15px}article>p{max-width:70ch}
-@media(max-width:520px){.brand-lockup{gap:8px}.brand-caption{display:none}main,header .header-inner,footer .footer-inner{padding-inline:5%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-@font-face{font-family:GriffinFraktur;src:url("assets/UnifrakturMaguntia-Book.ttf") format("truetype");font-display:swap}
-.footer-signature{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
-.footer-brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-.footer-brand img{width:28px;height:28px;object-fit:contain}
-.footer-wordmark{display:inline-flex;align-items:baseline;gap:8px;position:relative}
-.footer-wordmark .griffin-name{font:38px/1 GriffinFraktur,Georgia,serif}
-.footer-wordmark .consulting-name{font:600 17px/1 system-ui,sans-serif}
-.footer-wordmark sup{font:12px/1 system-ui,sans-serif;color:var(--gold);align-self:flex-start;margin-left:-5px}
-.footer-note{font-size:13px;color:var(--muted)}
-.footer-action{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600}
-
-/* Service catalogue and package presentation */
-header .header-inner{padding-block:28px 48px}
-header h1{max-width:820px}
-.hero-label,.section-kicker{font-size:.74rem;font-weight:750;letter-spacing:.17em;color:var(--gold)}
-.hero-label{margin-top:30px}
-.hero-actions,.hero-facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hero-actions{margin-top:24px}
-.hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:650;font-size:.95rem}
-.primary-action{background:var(--gold);color:var(--night)}
-.primary-action:hover{background:#f5d598;color:var(--night)}
-.secondary-action{border:1px solid #465671;color:var(--ink)}
-.hero-facts{margin-top:27px;gap:8px 20px;color:var(--muted);font-size:.84rem}
-.hero-facts>span{border-left:2px solid #806b46;padding-left:9px}
-.directory{margin-bottom:36px}
-.directory h2{margin:8px 0}
-.directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin:20px 0 0}
-.directory-card{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 32px 16px 16px;background:var(--paper);border:1px solid var(--line);border-radius:9px;text-decoration:none;line-height:1.4}
-.directory-card:hover{border-color:var(--gold);background:var(--panel)}
-.directory-card strong{color:var(--ink);font-size:1rem}
-.directory-card span:not(.directory-number){color:var(--muted);font-size:.82rem}
-.directory-number{color:var(--gold);font-size:.7rem;letter-spacing:.12em;font-weight:700}
-.directory-card b{position:absolute;right:13px;top:14px;color:var(--gold)}
-article{box-shadow:0 8px 24px #0002}
-article>small{letter-spacing:.13em;font-size:.72rem}
-article h2{max-width:760px}
-article>p{margin-bottom:22px}
-article section{gap:14px}
-aside{padding:20px;gap:5px}
-aside small{letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
-aside b{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em}
-aside:nth-child(2){border-color:#806b46;background:#172338}
-aside:first-child a{background:#243750;color:var(--ink);border-color:#3b506d;font-weight:600}
-aside:nth-child(2) a{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:700}
-aside:first-child a:hover{background:#354d6c;color:white}
-aside:nth-child(2) a:hover{background:#f5d598;color:var(--night)}
-details{border-top:1px solid var(--line);padding-top:14px}
-summary{font-size:.92rem}
-footer p{max-width:75ch}
-@media(max-width:600px){main,header .header-inner,footer .footer-inner{padding-inline:5%}article section{grid-template-columns:1fr}aside{padding:16px}.hero-facts{gap:8px 14px}}
-</style><style>#language-toggle{margin-left:auto;border:1px solid #52627a;color:#f4f6f9;background:#172338;padding:8px 14px;border-radius:20px;cursor:pointer;font:600 14px system-ui}#language-toggle:hover{border-color:#e6bd77}#language-toggle:focus-visible{outline:2px solid #e6bd77;outline-offset:3px}</style><style>.footer-action .contact-griffin{width:28px;height:28px;object-fit:contain;flex:none}.footer-signature{justify-content:space-between}/* Purchase guide and FAQ */
-.featured-service{border-color:#94764a!important;background:#172338!important}
-.recommended{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.purchase-guide,.faq{display:block;margin:36px 0;padding:clamp(18px,4vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:14px}
-.purchase-guide ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-left:24px;margin-bottom:0}
-.purchase-guide li::marker{color:var(--gold);font-weight:700}
-.purchase-guide li p,.faq details p{font-size:.94rem;margin-top:6px}
-.faq details{margin-bottom:0;padding:14px 0;border-top:1px solid var(--line)}
-@media(max-width:640px){.purchase-guide ol{grid-template-columns:1fr}}</style><style>/* Visual repairs */
-.hero-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
-.hero-actions a{text-align:center}
-aside{position:relative}
-aside a{font-weight:600}
-aside b{order:1}aside .plan-fit{order:2}aside p{order:3}aside p~span{order:4}aside>a{order:5}
-aside .recommended{position:absolute;top:20px;right:20px}
-@media(max-width:760px){.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.hero-actions{grid-template-columns:1fr}}
-@media(max-width:600px){aside .recommended{top:16px;right:16px}}
-.plan-fit{color:var(--muted);font-size:.84rem;line-height:1.4;margin:2px 0 8px}.training-summary{margin-top:10px}</style></head><body>
+<meta content="#080d15" name="theme-color"/><link href="assets/griffin.png" rel="icon"/>
+<link href="services.css?v=1" rel="stylesheet"/></head><body>
 <header><div class="header-inner">
 <div class="brand-lockup">
-<a aria-label="Griffin IT Consulting home" href="./"><img alt="" height="48" src="assets/griffin.png" width="48"/><span class="brand-name">Griffin IT Consulting</span></a>
+<a aria-label="Griffin IT Consulting home" href="./"><img alt="" height="48" src="assets/griffin.png" width="48"/><span class="brand-name">Griffin <span>IT Consulting</span></span></a>
+<a aria-label="AWS Certified Developer – Associate, Credly" class="aws-seal" href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" rel="noopener" target="_blank"><img alt="" height="56" src="assets/certifications/aws-developer-associate.png" width="56"/><span class="seal-text"><b>AWS Certified</b><span>Developer – Associate</span></span></a>
 <span class="brand-caption">Independent AWS consulting</span>
+<div class="wide bar-links"><a href="#service-directory"><span data-en="Services" data-es="Servicios">Services</span></a><a href="#purchase-title"><span data-en="How to buy" data-es="Cómo contratar">How to buy</span></a><a href="#faq-title"><span data-en="Questions" data-es="Preguntas">Questions</span></a><a href="#contact"><span data-en="Get started" data-es="Cómo empezar">Get started</span></a></div>
 <button aria-label="Switch to Spanish" aria-pressed="false" id="language-toggle" type="button">Español</button></div>
 <a class="back-link" href="./"><span data-en="← Back to portfolio" data-es="← Volver al portafolio">← Back to portfolio</span></a>
 <div class="hero-label"><span data-en="AWS CONSULTING SERVICES" data-es="SERVICIOS DE CONSULTORÍA AWS">AWS CONSULTING SERVICES</span></div>
 <h1><span data-en="Clear decisions for your AWS projects." data-es="Decisiones claras para tus proyectos AWS.">Clear decisions for your AWS projects.</span></h1>
 <p><span data-en="Explore focused, fixed-price reviews with written recommendations for your engineering team. Start with sanitized files and choose the scope that fits your project." data-es="Explora revisiones de precio fijo con recomendaciones escritas para tu equipo de ingeniería. Comparte archivos anonimizados y elige el alcance adecuado.">Explore focused, fixed-price reviews with written recommendations for your engineering team. Start with sanitized files and choose the scope that fits your project.</span></p>
 <div class="hero-actions"><a class="primary-action" href="#service-directory"><span data-en="Explore services ↓" data-es="Explorar servicios ↓">Explore services ↓</span></a><a class="secondary-action" href="#contact"><span data-en="How to get started" data-es="Cómo empezar">How to get started</span></a><a class="secondary-action" data-en-href="assets/reports/review-en.html" data-es-href="assets/reports/review-es.html" href="assets/reports/review-en.html"><span data-en="See a sample report" data-es="Ver informe de ejemplo">See a sample report</span></a><a class="secondary-action" href="https://github.com/griffin-it-consulting" rel="noopener" target="_blank"><span data-en="GitHub profile" data-es="Perfil de GitHub">GitHub profile</span></a><a class="primary-action" data-en-href="contact.html" data-es-href="contact.html?lang=es" href="contact.html"><span data-en="Project inquiry form" data-es="Formulario de consulta">Project inquiry form</span></a><a class="secondary-action" data-en-href="contact.html?mode=meeting" data-es-href="contact.html?mode=meeting&amp;lang=es" href="contact.html?mode=meeting"><span data-en="Request a meeting" data-es="Solicitar reunión">Request a meeting</span></a></div>
-<div class="hero-facts"><span><span data-en="7 service areas" data-es="7 áreas de servicio">7 service areas</span></span><span><span data-en="Packages from USD 49" data-es="Paquetes desde USD 49">Packages from USD 49</span></span><span><span data-en="Written deliverables" data-es="Entregables escritos">Written deliverables</span></span></div></div></header>
+<div class="hero-facts"><span><span data-en="7 service areas" data-es="7 áreas de servicio">7 service areas</span></span><span><span data-en="Packages from USD 49" data-es="Paquetes desde USD 49">Packages from USD 49</span></span><span><span data-en="Written deliverables" data-es="Entregables escritos">Written deliverables</span></span></div>
+<dl class="wide brief">
+<div><dt data-en="Service areas" data-es="Áreas de servicio">Service areas</dt><dd>7</dd></div>
+<div><dt data-en="Packages from" data-es="Paquetes desde">Packages from</dt><dd>USD 49</dd></div>
+<div><dt data-en="Delivery" data-es="Entrega">Delivery</dt><dd data-en="2 to 7 days" data-es="2 a 7 días">2 to 7 days</dd></div>
+<div><dt data-en="Deliverable" data-es="Entregable">Deliverable</dt><dd data-en="Written assessment" data-es="Evaluación escrita">Written assessment</dd></div>
+<div><dt data-en="AWS account access" data-es="Acceso a tu cuenta AWS">AWS account access</dt><dd data-en="Not required" data-es="No se requiere">Not required</dd></div>
+</dl></div></header>
 <main id="services">
 <div class="directory" id="service-directory">
 <div class="section-kicker"><span data-en="SERVICE DIRECTORY" data-es="DIRECTORIO DE SERVICIOS">SERVICE DIRECTORY</span></div>
 <h2><span data-en="Choose your review" data-es="Elige tu revisión">Choose your review</span></h2>
 <p><span data-en="Explore each service and compare its Starter, Standard and Advanced packages." data-es="Explora cada servicio y compara sus paquetes Inicial, Estándar y Avanzado.">Explore each service and compare its Starter, Standard and Advanced packages.</span></p>
-<nav aria-label="Service directory" class="directory-grid"><a class="directory-card featured-service" href="#intelligent-finops"><span class="directory-number">01</span><strong><span data-en="Cloud costs" data-es="Costos cloud">Cloud costs</span></strong><span><span data-en="Cost analysis and planning" data-es="Análisis y planificación de costos">Cost analysis and planning</span></span><b aria-hidden="true">↗</b></a><a class="directory-card" href="#secure-cloud-foundation"><span class="directory-number">02</span><strong><span data-en="AWS Terraform" data-es="AWS Terraform">AWS Terraform</span></strong><span><span data-en="Infrastructure change review" data-es="Revisión de cambios de infraestructura">Infrastructure change review</span></span><b aria-hidden="true">↗</b></a>
-<a class="directory-card" href="#devsecops-platform"><span class="directory-number">03</span><strong><span data-en="GitHub Actions" data-es="GitHub Actions">GitHub Actions</span></strong><span><span data-en="Delivery workflow review" data-es="Revisión de flujos de entrega">Delivery workflow review</span></span><b aria-hidden="true">↗</b></a>
-<a class="directory-card" href="#container-platform"><span class="directory-number">04</span><strong><span data-en="ECS Fargate" data-es="ECS Fargate">ECS Fargate</span></strong><span><span data-en="Capacity and scaling review" data-es="Revisión de capacidad y escalado">Capacity and scaling review</span></span><b aria-hidden="true">↗</b></a>
-<a class="directory-card" href="#serverless-saas-platform"><span class="directory-number">05</span><strong><span data-en="Serverless SaaS" data-es="Serverless SaaS">Serverless SaaS</span></strong><span><span data-en="Architecture and workflow review" data-es="Revisión de arquitectura y flujos">Architecture and workflow review</span></span><b aria-hidden="true">↗</b></a>
-<a class="directory-card" href="#cloud-security-platform"><span class="directory-number">06</span><strong><span data-en="Cloud security" data-es="Seguridad cloud">Cloud security</span></strong><span><span data-en="Findings prioritization" data-es="Priorización de hallazgos">Findings prioritization</span></span><b aria-hidden="true">↗</b></a>
-<a class="directory-card" href="#ai-business-automation"><span class="directory-number">07</span><strong><span data-en="Business automation" data-es="Automatización empresarial">Business automation</span></strong><span><span data-en="Python workflow review" data-es="Revisión de flujos Python">Python workflow review</span></span><b aria-hidden="true">↗</b></a></nav>
+<nav aria-label="Service directory" class="directory-grid"><a class="directory-card featured-service" href="#intelligent-finops"><span class="directory-number">01</span><strong><span data-en="Cloud costs" data-es="Costos cloud">Cloud costs</span></strong><span><span data-en="Cost analysis and planning" data-es="Análisis y planificación de costos">Cost analysis and planning</span></span><em class="wide">USD 49</em><b aria-hidden="true">↗</b></a><a class="directory-card" href="#secure-cloud-foundation"><span class="directory-number">02</span><strong><span data-en="AWS Terraform" data-es="AWS Terraform">AWS Terraform</span></strong><span><span data-en="Infrastructure change review" data-es="Revisión de cambios de infraestructura">Infrastructure change review</span></span><em class="wide">USD 59</em><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#devsecops-platform"><span class="directory-number">03</span><strong><span data-en="GitHub Actions" data-es="GitHub Actions">GitHub Actions</span></strong><span><span data-en="Delivery workflow review" data-es="Revisión de flujos de entrega">Delivery workflow review</span></span><em class="wide">USD 59</em><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#container-platform"><span class="directory-number">04</span><strong><span data-en="ECS Fargate" data-es="ECS Fargate">ECS Fargate</span></strong><span><span data-en="Capacity and scaling review" data-es="Revisión de capacidad y escalado">Capacity and scaling review</span></span><em class="wide">USD 69</em><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#serverless-saas-platform"><span class="directory-number">05</span><strong><span data-en="Serverless SaaS" data-es="Serverless SaaS">Serverless SaaS</span></strong><span><span data-en="Architecture and workflow review" data-es="Revisión de arquitectura y flujos">Architecture and workflow review</span></span><em class="wide">USD 79</em><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#cloud-security-platform"><span class="directory-number">06</span><strong><span data-en="Cloud security" data-es="Seguridad cloud">Cloud security</span></strong><span><span data-en="Findings prioritization" data-es="Priorización de hallazgos">Findings prioritization</span></span><em class="wide">USD 79</em><b aria-hidden="true">↗</b></a>
+<a class="directory-card" href="#ai-business-automation"><span class="directory-number">07</span><strong><span data-en="Business automation" data-es="Automatización empresarial">Business automation</span></strong><span><span data-en="Python workflow review" data-es="Revisión de flujos Python">Python workflow review</span></span><em class="wide">USD 69</em><b aria-hidden="true">↗</b></a></nav>
 </div>
 <article id="intelligent-finops"><small>01 / AWS COSTS</small>
 <h2><span data-en="Which AWS charges deserve a closer look this month?" data-es="¿Qué cargos de AWS conviene revisar este mes?">Which AWS charges deserve a closer look this month?</span></h2>
@@ -237,4 +145,4 @@ aside .recommended{position:absolute;top:20px;right:20px}
 <span class="footer-note">© 2026 Griffin IT Consulting™ · All rights reserved.</span>
 <a class="footer-action" data-en-href="mailto:emanuelgm1998@gmail.com?subject=Griffin%20IT%20Consulting%20%7C%20Project%20inquiry&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0A%0AI%20would%20like%20to%20discuss%20an%20AWS%20consulting%20engagement.%0A%0ACompany%20%2F%20name%3A%0AService%20of%20interest%3A%0AProject%20objective%3A%0ATarget%20date%3A%0APreferred%20next%20step%3A%0A%0AThank%20you%2C%0A" data-es-href="mailto:emanuelgm1998@gmail.com?subject=Griffin%20IT%20Consulting%20%7C%20Project%20inquiry&amp;body=Hola%20Griffin%20IT%20Consulting%2C%0A%0AQuisiera%20consultar%20disponibilidad%20para%20el%20servicio%20y%20paquete%20indicados%20en%20el%20asunto.%0AMi%20objetivo%20o%20decisi%C3%B3n%3A%0AFecha%20objetivo%3A%0A%0AGracias." href="mailto:emanuelgm1998@gmail.com?subject=Griffin%20IT%20Consulting%20%7C%20Project%20inquiry&amp;body=Hello%20Griffin%20IT%20Consulting%2C%0A%0AI%20would%20like%20to%20discuss%20an%20AWS%20consulting%20engagement.%0A%0ACompany%20%2F%20name%3A%0AService%20of%20interest%3A%0AProject%20objective%3A%0ATarget%20date%3A%0APreferred%20next%20step%3A%0A%0AThank%20you%2C%0A"><img alt="" class="contact-griffin" height="28" src="assets/griffin.png" width="28"/><span data-en="Contact Griffin by email ↗" data-es="Contactar a Griffin por correo ↗">Contact Griffin by email ↗</span></a>
 </div>
-</div></footer><script defer="True" src="services-language.js"></script></body></html>
+</div></footer><script defer="True" src="services-language.js?v=2"></script></body></html>
