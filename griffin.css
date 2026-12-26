@@ -30,10 +30,10 @@ header{background:#080d14;border-bottom:1px solid #232b35}
 nav{gap:32px;font-size:.89rem;color:#d7dde6;font-weight:500}
 nav a{gap:5px}
 nav svg,#certificaciones svg{width:13px;height:13px;color:var(--muted)}
-.languages{font-size:10px;color:#aab6c6;font-weight:550}
-.languages svg{width:12px;height:12px}
+.languages{font-size:12px;color:#b6c1d0;font-weight:550}
+.languages svg{width:15px;height:15px;margin-right:2px}
 .languages span{color:#667387;width:0;display:flex;justify-content:center;pointer-events:none}
-.languages button{height:42px;min-width:24px;justify-content:center}
+.languages button{height:42px;min-width:29px;justify-content:center}
 .languages button[aria-pressed=true]{color:var(--gold)}
 .button{border:1px solid;border-radius:8px;font-size:.93rem;font-weight:630;justify-content:center;padding:0 22px;height:50px;gap:13px}
 .button svg{width:18px}
@@ -114,7 +114,7 @@ form a{margin:auto}
 @media(max-width:1050px){
   :root{--pad:5vw}
   .bar,nav{gap:16px}
-  .aws-mark img{width:21px}
+  .aws-mark img{width:26px}
   summary{gap:13px;grid-template-columns:25px minmax(170px,23%) 1fr auto 20px}
   summary .price{margin-right:2px}
   #certificaciones{flex-wrap:wrap;justify-content:flex-start;column-gap:30px}
@@ -144,7 +144,7 @@ form a{margin:auto}
   .brand img{width:32px;height:auto}
   .identity{gap:8px}
   .aws-mark{padding-left:8px}
-  .aws-mark img{width:18px}
+  .aws-mark img{width:23px}
   .bar{gap:0 14px;padding-top:10px}
   .outline{padding:0 9px;height:34px}
   .outline span,.languages svg{display:none}
