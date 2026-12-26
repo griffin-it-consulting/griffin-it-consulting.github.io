@@ -6,6 +6,7 @@
   const fields = form.elements;
   const languageButtons = document.querySelectorAll("[data-lang]");
   const labels = [...document.querySelectorAll("[data-es]")].map(el => [el, el.textContent]);
+  const evidenceLinks = [...document.querySelectorAll("[data-es-url]")].map(el => [el, el.href]);
   const requested = params.get("lang");
   const initial = ["es","en"].includes(requested) ? requested : navigator.language.startsWith("es") ? "es" : "en";
 
@@ -14,6 +15,7 @@
     document.documentElement.lang = lang;
     document.title = "Emanuel G.Michea | " + (es ? "Consultoría AWS" : "AWS Consulting") + " · Griffin IT Consulting";
     for (const [el,en] of labels) el.textContent = es ? el.dataset.es : en;
+    for (const [el,en] of evidenceLinks) el.href = es ? el.dataset.esUrl : en;
     for (const btn of languageButtons) btn.setAttribute("aria-pressed",btn.dataset.lang === lang);
     find("#sample-review").href = "assets/reports/review-" + lang + ".html";
     find("#close").ariaLabel = es ? "Cerrar" : "Close";

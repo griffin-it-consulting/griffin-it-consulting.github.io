@@ -79,8 +79,13 @@ h3{font-size:1.02rem;display:flex;justify-content:space-between;font-weight:600;
 h3 b{font-weight:570;color:var(--gold)}
 .plans p{margin:10px 0 15px}
 .plans small{margin-top:auto;font-size:.81rem;color:var(--muted)}
-.expanded>a,.plans a,.reach a+a{color:var(--gold);font-weight:550}
-.expanded a{margin-top:12px}
+.evidence a,.plans a,.reach a+a{color:var(--gold);font-weight:550}
+.plans a{margin-top:12px}
+.evidence,.evidence>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.evidence{justify-content:space-between;margin-bottom:18px;font-size:.85rem}
+.evidence strong{font-weight:590;color:var(--ink)}
+.evidence>div span{color:var(--muted)}
+.evidence a{gap:6px;min-height:30px}
 .expanded a:hover,.reach a:hover{text-decoration:underline;text-underline-offset:4px}
 .expanded svg,.reach svg{width:16px}
 .expanded>p{color:var(--muted);max-width:88ch}
@@ -134,6 +139,9 @@ form a{margin:auto}
   .seal{width:89%;margin:0}
   summary{grid-template-columns:26px 1fr auto 22px;gap:4px 14px;padding:17px 0}
   summary>span:not(.price){grid-area:2/2/3/-1}
+  .evidence{margin-bottom:12px}
+  .evidence>div{gap:3px 10px}
+  .evidence a{min-height:36px}
   .plans{grid-template-columns:1fr;gap:10px}
   .plans>div{padding:16px}
   .plans p{margin:5px 0}
