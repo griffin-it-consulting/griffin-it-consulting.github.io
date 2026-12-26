@@ -87,6 +87,9 @@ h3 b{font-weight:570;color:var(--gold)}
 #certificaciones strong{font-weight:540;color:var(--text)}
 #certificaciones p{margin-top:3px}
 #certificaciones img{object-fit:contain}
+.institution-badges{display:grid;grid-template-columns:minmax(0,349fr) minmax(0,50fr);gap:14px;align-items:center;width:413px;max-width:100%;margin-top:16px}
+.institution-badges a,.institution-badges img{width:100%;height:auto;border-radius:4px}
+.institution-badges a:hover{filter:brightness(1.13)}
 dialog{width:min(94%,550px);background:#101823;border-radius:15px;border:1px solid #384552;color:var(--ink);padding:clamp(20px,4vw,35px);max-height:92dvh}
 dialog::backdrop{background:#02070dcc;backdrop-filter:blur(4px)}
 body:has(dialog[open]){overflow:hidden}
@@ -109,7 +112,7 @@ form a{margin:auto}
   summary{gap:13px;grid-template-columns:25px minmax(170px,23%) 1fr auto 20px}
   summary .price{margin-right:2px}
   #certificaciones{flex-wrap:wrap;justify-content:flex-start;column-gap:30px}
-  #certificaciones div{width:100%}
+  #certificaciones>div{width:100%}
   .expanded{padding-left:0}
 }
 @media(max-width:850px){
