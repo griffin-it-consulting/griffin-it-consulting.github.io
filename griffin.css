@@ -90,7 +90,9 @@ h3 b{font-weight:570;color:var(--gold)}
 #certificaciones strong{font-weight:540;color:var(--text)}
 #certificaciones p{margin-top:3px}
 #certificaciones img{object-fit:contain}
-.institution-badges{display:grid;grid-template-columns:minmax(0,349fr) minmax(0,50fr);gap:12px;align-items:center;width:350px;max-width:100%;margin-top:16px}
+#certificaciones .credly-link{min-height:40px;gap:5px}
+#certificaciones .credly-link svg{width:10px;height:10px}
+.institution-badges{display:grid;grid-template-columns:minmax(0,349fr) minmax(0,50fr);gap:8px;align-items:center;width:230px;max-width:100%;margin-top:12px}
 .institution-badges a,.institution-badges img{width:100%;height:auto;border-radius:4px}
 .institution-badges a:hover{filter:brightness(1.13)}
 dialog{width:min(94%,550px);background:#101823;border-radius:15px;border:1px solid #384552;color:var(--ink);padding:clamp(20px,4vw,35px);max-height:92dvh}
@@ -178,7 +180,7 @@ form a{margin:auto}
   input,select,textarea{font-size:1rem}
 }
 @media(max-width:460px){
-  .institution-badges{max-width:88%}
+  .institution-badges{width:205px}
   .bar{display:grid;grid-template-columns:1fr auto;row-gap:6px}
   .languages,.outline{justify-self:end}
   nav{order:0;grid-row:2;grid-column:1;margin:0}
