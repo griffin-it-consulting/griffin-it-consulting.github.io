@@ -98,8 +98,12 @@ h3 b{font-weight:570;color:var(--gold)}
 #certificaciones p{margin-top:3px;text-wrap:balance}
 #certificaciones img{object-fit:contain}
 #certificaciones>a{flex-shrink:0}
-#certificaciones .credly-link{min-height:40px;gap:.4em}
-#certificaciones .credly-link img{width:auto;height:1em}
+#certificaciones .credly-link{min-height:40px}
+#certificaciones .credly-link img{width:35px;height:1em}
+@media(min-width:921px){
+  #certificaciones .credly-link{gap:.4em;translate:4px 0}
+  #certificaciones .credly-link img{width:auto}
+}
 .institution-badges{display:grid;grid-template-columns:minmax(0,349fr) minmax(0,50fr);gap:8px;align-items:center;width:230px;max-width:100%;margin-top:12px}
 .institution-badges a,.institution-badges img{width:100%;height:auto;border-radius:4px}
 .institution-badges a:hover{filter:brightness(1.13)}
