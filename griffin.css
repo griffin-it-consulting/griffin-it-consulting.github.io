@@ -144,7 +144,9 @@ form a{margin:auto}
   .brand img{width:32px;height:auto}
   .identity{gap:8px}
   .aws-mark{padding-left:8px}
-  .aws-mark img{width:23px}
+  .aws-mark img{width:18px}
+  .languages{gap:4px}
+  .languages button{min-width:36px;height:44px}
   .bar{gap:0 14px;padding-top:10px}
   .outline{padding:0 9px;height:34px}
   .outline span,.languages svg{display:none}
@@ -178,10 +180,10 @@ form a{margin:auto}
 }
 @media(max-width:460px){
   .institution-badges{width:205px}
-  .bar{display:grid;grid-template-columns:1fr auto;row-gap:6px}
-  .languages,.outline{justify-self:end}
-  nav{order:0;grid-row:2;grid-column:1;margin:0}
-  .outline{grid-row:2;grid-column:2}
+  .bar{display:grid;width:calc(100% - 2 * clamp(14px,4.5vw,20px));grid-template-columns:1fr auto auto;gap:4px 16px}
+  .languages{grid-column:2/4;justify-self:end}
+  nav{order:0;grid-row:2;grid-column:1/3;margin:0}
+  .outline{grid-row:2;grid-column:3;justify-self:end}
 }
 @media(max-width:440px){
   .actions{gap:9px;justify-content:space-between}
@@ -191,7 +193,8 @@ form a{margin:auto}
   .heading p{font-size:.71rem}
 }
 @media(max-width:380px){
-  .bar{gap:0 8px}
+  .bar{gap:2px 12px}
+  .brand img{width:28px}
   .brand{font-size:.88rem;gap:6px}
   .identity{gap:7px}
   .aws-mark{padding-left:7px}
