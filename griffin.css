@@ -83,8 +83,10 @@ h3 b{font-weight:570;color:var(--gold)}
 .plans a{margin-top:12px}
 .evidence,.evidence>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
 .evidence{justify-content:space-between;margin-bottom:18px;font-size:.85rem}
+.evidence .proof-links{gap:4px 18px}
+.evidence .proof-links a+a{color:var(--text)}
 .evidence strong{font-weight:590;color:var(--ink)}
-.evidence>div span{color:var(--muted)}
+.evidence>div>span{color:var(--muted)}
 .evidence a{gap:6px;min-height:30px}
 .expanded a:hover,.reach a:hover{text-decoration:underline;text-underline-offset:4px}
 .expanded svg,.reach svg{width:16px}
@@ -148,7 +150,8 @@ form a{margin:auto}
   summary>span:not(.price){grid-area:2/2/3/-1}
   .evidence{margin-bottom:12px}
   .evidence>div{gap:3px 10px}
-  .evidence a{min-height:36px}
+  .evidence a{min-height:38px}
+  .evidence .proof-links{gap:2px 16px;font-size:.8rem}
   .plans{grid-template-columns:1fr;gap:10px}
   .plans>div{padding:16px}
   .plans p{margin:5px 0}
