@@ -8,7 +8,7 @@
 
 [![Publication status](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://griffin-it-consulting.github.io/)
 
-[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Services and prices](https://griffin-it-consulting.github.io/services.html) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [Español](README.es.md)
+[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Services and prices](https://griffin-it-consulting.github.io/#services) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -30,7 +30,7 @@ The [sample decision brief](https://griffin-it-consulting.github.io/assets/repor
 
 ## Profile and website
 
-The [directory of all nine repositories](https://griffin-it-consulting.github.io/#repositories) includes the seven projects, the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
+The [repository directory](https://github.com/griffin-it-consulting?tab=repositories) includes the seven projects, the [engineering profile](https://github.com/griffin-it-consulting/griffin-it-consulting) and the [Griffin IT Consulting website source](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
 
 ## Education and certifications
 
@@ -52,7 +52,7 @@ GitHub Pages serves the root of `main`. The site uses HTML, CSS and JavaScript w
 
 ## Contact
 
-Use the [inquiry form](https://griffin-it-consulting.github.io/contact.html), which FormSubmit delivers by email, or write to [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
+Use the [inquiry form](https://griffin-it-consulting.github.io/#contacto), which FormSubmit delivers by email, or write to [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
 
 ## Usage
 
