@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=16">
+  <link rel="stylesheet" href="griffin.css?v=17">
   <script defer src="griffin.js?v=3"></script>
   <script defer src="evidence-data.js?v=1"></script>
-  <script defer src="evidence.js?v=1"></script>
+  <script defer src="evidence.js?v=2"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,7 +133,7 @@
           <h2 data-es="Servicios y precios">Services &amp; pricing</h2>
           <button id="show-evidence" aria-haspopup="dialog" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>
-            <span data-es="Ver evidencias">View evidence</span>
+            <span data-es="Proyectos y evidencias">Projects &amp; evidence</span>
           </button>
         </div>
         <p><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span data-es="Entrega en 2 a 7 días">2–7 day delivery</span><i></i><span data-es="Sin acceso a tu cuenta de AWS">No AWS access needed</span></p>
@@ -476,22 +476,32 @@
     </form>
   </dialog>
   <dialog id="gallery" aria-labelledby="gallery-title">
-    <div class="gallery-top">
-      <h2 id="gallery-title" data-es="Evidencia de pruebas">Test evidence</h2>
-      <button type="button" id="gallery-close" autofocus><span aria-hidden="true">×</span></button>
+    <div class="cinema-bar">
+      <img class="cinema-brand" src="assets/griffin.png" alt="" width="38" height="38">
+      <div class="cinema-project">
+        <label id="gallery-title" for="gallery-project"><span data-es="Proyecto">Project</span> · <span id="gallery-scope"></span></label>
+        <select id="gallery-project"></select>
+      </div>
+      <button class="cinema-action" id="gallery-magnify" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/></svg>
+      </button>
+      <button class="cinema-action" id="gallery-full" aria-pressed="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+      <button class="cinema-action" id="gallery-close" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
     </div>
-    <div class="gallery-picker">
-      <select id="gallery-project"></select>
-      <span id="gallery-scope"></span>
+    <div id="gallery-stage">
+      <button id="gallery-zoom"><img id="gallery-image" draggable="false" alt=""></button>
+      <span class="cinema-hint" data-es="Toca para ampliar · Desliza para cambiar">Tap to zoom · Swipe to navigate</span>
     </div>
-    <a id="gallery-zoom" target="_blank" rel="noopener"><img id="gallery-image" alt=""></a>
-    <div class="gallery-controls">
-      <button id="gallery-prev">←</button>
-      <p aria-live="polite" aria-atomic="true"><b id="gallery-count"></b> <span id="gallery-caption"></span></p>
-      <button id="gallery-next">→</button>
-    </div>
+    <button class="cinema-action" id="gallery-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="cinema-action" id="gallery-next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <p class="cinema-caption" aria-live="polite" aria-atomic="true"><b id="gallery-count"></b><span id="gallery-caption"></span></p>
+    <div id="gallery-strip" role="group"></div>
     <div class="gallery-links">
-      <a id="gallery-original" target="_blank" rel="noopener" data-es="Ampliar captura ↗">Full size ↗</a>
+      <a id="gallery-original" target="_blank" rel="noopener" data-es="Original ↗">Original ↗</a>
       <a id="gallery-readme" target="_blank" rel="noopener">README ↗</a>
       <a id="gallery-ci" target="_blank" rel="noopener">GitHub Actions ↗</a>
     </div>
