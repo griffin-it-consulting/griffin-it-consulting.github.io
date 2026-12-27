@@ -15,6 +15,7 @@
     document.documentElement.lang = lang;
     document.title = "Emanuel G.Michea | " + (es ? "Consultoría AWS" : "AWS Consulting") + " · Griffin IT Consulting";
     for (const [el,en] of labels) el.textContent = es ? el.dataset.es : en;
+    for (const el of document.querySelectorAll(".project p [data-es]")) formatUSD(el);
     for (const [el,en] of evidenceLinks) el.href = es ? el.dataset.esUrl : en;
     for (const btn of languageButtons) btn.setAttribute("aria-pressed",btn.dataset.lang === lang);
     find("#sample-review").href = "assets/reports/review-" + lang + ".html";
@@ -93,39 +94,63 @@
   window.addEventListener("hashchange", navigate);
   navigate();
 
-  // Fine contour lines beneath the original flat Griffin mark.
-  const canvas = find("#landscape");
-  function draw() {
-    const width = canvas.clientWidth, height = canvas.clientHeight;
-    const ratio = Math.min(devicePixelRatio, 2);
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    const ctx = canvas.getContext("2d");
-    ctx.scale(ratio,ratio);
-    const small = width < 681;
-    const scale = small ? 0.32 : Math.min(1.2,width/1330);
-    const glow = ctx.createLinearGradient(0,0,width,0);
-    glow.addColorStop(0,"#b7833f");
-    glow.addColorStop(.28,"#765b41");
-    glow.addColorStop(.63,"#d09648");
-    glow.addColorStop(.83,"#f7c570");
-    glow.addColorStop(1,"#dea552");
-    ctx.strokeStyle = glow;
-    for (let i=0;i<62;i++) {
-      const t=i/61;
-      ctx.beginPath();
-      for (let x=0;x<=width+4;x+=4) {
-        const u=x/width;
-        const ramp=Math.pow(u,2);
-        const wave= Math.sin(u*11+1-t*3.3)*28 + Math.sin(u*19+1+t*2.8)*15
-          + ramp*(132 + 77*Math.sin(12*u+1.6+t*3.5) + 22*Math.sin(26*u+1+t*3));
-        const y=height-scale*(41+wave-t*164);
-        ctx.lineTo(x,y);
+  const menu = find("#menu"), header = find("header");
+  function setMenu(state){
+    menu.setAttribute("aria-expanded",state);
+    header.classList.toggle("menu-open",state);
+    menu.querySelector("path").setAttribute("d",state?"M5 5l14 14M5 19 19 5":"M4 8h16M4 16h16");
+  }
+  menu.onclick=()=>setMenu(!header.classList.contains("menu-open"));
+  document.addEventListener("click",e=>{if(header.classList.contains("menu-open") && !menu.contains(e.target))setMenu(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&header.classList.contains("menu-open")){setMenu(false);menu.focus()}});
+  const canvas=find("#landscape");
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const d=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=w*d;canvas.height=h*d;
+    const c=canvas.getContext('2d');
+    c.scale(d,d);
+    const sm=w<=740;
+    const ink=c.createLinearGradient(0,0,w,0);
+    for(const [t,color] of [[0,'#d2b375'],[.28,'#695639'],[.54,'#caa567'],[.75,'#8b7758'],[.93,'#e9c68b'],[1,'#a88955']])ink.addColorStop(t,color);
+    c.strokeStyle=ink;
+    const points=[];
+    for(let i=0;i<43;i++){
+      const part=i/42;
+      c.beginPath();
+      for(let x=0;x<=w+3;x+=3){
+        const u=x/w;
+        const contour=18+19*Math.cos(u*11-1-part*2)+12*Math.sin(u*19+part*5)+part*28;
+        const slope=(115+part*74)*Math.exp(-Math.pow((u-.99+part*.08)/.127,2)) + (48+45*part)*Math.exp(-Math.pow((u-.66-part*.059)/.1,2));
+        const y=h-(sm ? .46 : 1)*(contour+slope*(sm ? .34 : 1)-32*part-9);
+        c.lineTo(x,y);
+        if(i%9===3 && (x/3+i*53)%97===0 && u>.46)points.push([x,y]);
       }
-      ctx.lineWidth=i%15===0 ? 1 : .65;
-      ctx.globalAlpha=(i%15===0 ? .63 : .37)*(1-t*.76);
-      ctx.stroke();
+      c.globalAlpha=i%8===0 ? .47 : .22;
+      c.lineWidth=i%8===0 ? .9 : .65;
+      c.stroke();
+    }
+    for(const [x,y] of points){
+      c.beginPath();c.arc(x,y,1.6,0,Math.PI*2);
+      c.fillStyle="#e2be83";c.shadowColor="#ffd497";c.shadowBlur=6;c.globalAlpha=.81;c.fill();
     }
   }
   new ResizeObserver(draw).observe(canvas);
+  function formatUSD(element) {
+    const value=element.textContent;
+    const parts=value.split(/(USD\s*[\d.,]*\d|\d[\d.,]*\s*USD)/g);
+    if(parts.length<2) return;
+    element.replaceChildren(...parts.map((part,i)=>{
+      if(i%2===0) return part;
+      const amount=document.createElement("span");
+      amount.className="usd";
+      amount.textContent=part;
+      return amount;
+    }));
+  }
+  const caption=document.getElementById('gallery-caption');
+  new MutationObserver(()=>{
+    if (!caption.querySelector('.usd')) formatUSD(caption);
+  }).observe(caption,{childList:true});
+
 })();
