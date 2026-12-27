@@ -103,39 +103,116 @@
   menu.onclick=()=>setMenu(!header.classList.contains("menu-open"));
   document.addEventListener("click",e=>{if(header.classList.contains("menu-open") && !menu.contains(e.target))setMenu(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&header.classList.contains("menu-open")){setMenu(false);menu.focus()}});
-  const canvas=find("#landscape");
-  function draw(){
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    const d=Math.min(2,window.devicePixelRatio||1);
-    canvas.width=w*d;canvas.height=h*d;
-    const c=canvas.getContext('2d');
-    c.scale(d,d);
-    const sm=w<=740;
-    const ink=c.createLinearGradient(0,0,w,0);
-    for(const [t,color] of [[0,'#d2b375'],[.28,'#695639'],[.54,'#caa567'],[.75,'#8b7758'],[.93,'#e9c68b'],[1,'#a88955']])ink.addColorStop(t,color);
-    c.strokeStyle=ink;
-    const points=[];
-    for(let i=0;i<43;i++){
-      const part=i/42;
-      c.beginPath();
-      for(let x=0;x<=w+3;x+=3){
-        const u=x/w;
-        const contour=18+19*Math.cos(u*11-1-part*2)+12*Math.sin(u*19+part*5)+part*28;
-        const slope=(115+part*74)*Math.exp(-Math.pow((u-.99+part*.08)/.127,2)) + (48+45*part)*Math.exp(-Math.pow((u-.66-part*.059)/.1,2));
-        const y=h-(sm ? .46 : 1)*(contour+slope*(sm ? .34 : 1)-32*part-9);
-        c.lineTo(x,y);
-        if(i%9===3 && (x/3+i*53)%97===0 && u>.46)points.push([x,y]);
-      }
-      c.globalAlpha=i%8===0 ? .47 : .22;
-      c.lineWidth=i%8===0 ? .9 : .65;
-      c.stroke();
+  // The logo is fixed. Only the two ribbons at the bottom of the hero move.
+  const canvas = find("#landscape");
+  const ctx = canvas.getContext("2d");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let width, height, gold, light, mobile, inView = true;
+  let frame = 0, last = 0, elapsed = 0;
+
+  function resizeTrail() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    mobile = width <= 740;
+    const scale = Math.min(devicePixelRatio || 1, 2, 3600 / Math.max(1, width));
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    gold = ctx.createLinearGradient(0, 0, width, 0);
+    for (const [stop, color] of [[0,"#b69966"],[.27,"#735b3e"],[.50,"#907044"],
+      [.65,"#e4be7c"],[.79,"#a5814e"],[.95,"#f2d394"],[1,"#ceaa6c"]]) {
+      gold.addColorStop(stop, color);
     }
-    for(const [x,y] of points){
-      c.beginPath();c.arc(x,y,1.6,0,Math.PI*2);
-      c.fillStyle="#e2be83";c.shadowColor="#ffd497";c.shadowBlur=6;c.globalAlpha=.81;c.fill();
+    light = ctx.createLinearGradient(0, 0, width, 0);
+    light.addColorStop(0, "#e9c991");
+    light.addColorStop(.39, "#987c55");
+    light.addColorStop(.75, "#fce1ab");
+    light.addColorStop(1, "#ffe8b9");
+    drawTrail(reduced.matches ? 0 : elapsed);
+  }
+
+  function drawTrail(time) {
+    if (!width || !height) return;
+    ctx.clearRect(0, 0, width, height);
+    // A fixed number of samples keeps the curves smooth on tablets and
+    // limits drawing work on wide screens.
+    const count = mobile ? 72 : 128;
+    const rise = mobile ? 0 : Math.min(1, width / 930);
+    const floor = mobile ? 20 : 32;
+    const { sin, cos } = Math;
+    for (let layer = 0; layer < 2; layer++) {
+      // Interpolate between two independently drifting edges. Crossings fold
+      // the ribbon into a narrow line of light without moving the whole layer.
+      const points = [];
+      const phase = time * (layer ? .32 : .44) + layer * 2.7;
+      for (let n = 0; n <= count; n++) {
+        const u = n / count;
+        const x = u * width;
+        const q = Math.min(1, Math.max(0, (u - .45) / .5));
+        const right = q * q * (3 - 2 * q) * rise;
+        const angle = u * (mobile ? 8.4 : 11.8) - phase;
+        const base = floor + right * (layer ? 65 : 91);
+        const amp = (mobile ? 12 : 18) + 33 * right;
+        const a = base + amp * (sin(angle + .48 * sin(phase * .66)) +
+          .54 * cos(1.62 * angle + phase * .48 + .8));
+        const b = base + amp * (sin(angle - 1.96 + .34 * cos(phase)) +
+          .68 * sin(1.51 * angle + phase * .61 - 1.2));
+        points.push([x, height - a, a - b]);
+      }
+      const strands = mobile ? 18 : 32;
+      const intensity = layer ? .46 : 1;
+      for (let i = 0; i <= strands; i++) {
+        const t = i / strands;
+        ctx.beginPath();
+        for (let n = 0; n <= count; n++) {
+          const point = points[n];
+          ctx.lineTo(point[0], point[1] + t * point[2]);
+        }
+        const edge = i === 0 || i === strands;
+        ctx.strokeStyle = edge ? light : gold;
+        if (edge) {
+          for (const spread of [16, 7, 3]) {
+            ctx.lineWidth = spread;
+            ctx.globalAlpha = intensity * .096 / Math.sqrt(spread);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = intensity * (edge ? .48 : .13 + .18 * (1 - t) ** 3);
+        ctx.lineWidth = edge ? .93 : .7;
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (!last) last = now;
+    const delta = now - last;
+    if (delta < 1000 / 30 - 1) return;
+    last = now;
+    elapsed += Math.min(delta, 100) / 1000;
+    drawTrail(elapsed);
+  }
+  function updatePlayback() {
+    const play = !reduced.matches && !document.hidden && inView;
+    if (play && !frame) frame = requestAnimationFrame(tick);
+    if (!play) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+      if (reduced.matches) drawTrail(0);
     }
   }
-  new ResizeObserver(draw).observe(canvas);
+  resizeTrail();
+  new ResizeObserver(resizeTrail).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updatePlayback();
+  }).observe(canvas);
+  document.addEventListener("visibilitychange", updatePlayback);
+  reduced.addEventListener("change", updatePlayback);
+  updatePlayback();
+
   function formatUSD(element) {
     const value=element.textContent;
     const parts=value.split(/(USD\s*[\d.,]*\d|\d[\d.,]*\s*USD)/g);
