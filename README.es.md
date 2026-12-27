@@ -18,15 +18,19 @@ El [informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/r
 
 ## Serie de arquitectura AWS
 
-| Proyecto | Acceso | Qué puedes evaluar |
+[Ver los siete proyectos](https://griffin-it-consulting.github.io/?lang=es#projects) · **7 proyectos** · 5 con pruebas en AWS · 2 simulaciones locales · 44 capturas
+
+| Proyecto | Resultado observado | Evidencia |
 | --- | --- | --- |
-| [Serverless SaaS Architecture](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) | Público | Diseño del aislamiento entre clientes, diagramas y contratos de infraestructura. La aplicación está pendiente de implementación. |
-| [Cloud Security & CSPM](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md) | Público | Priorización de hallazgos, cobertura de controles y simulación de respuestas en un panel local propio. |
-| [Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md) | Público | Estimaciones de costos con supuestos explícitos y propuestas de cambios en Terraform para revisión. |
-| [AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md) | Público | Flujo local de ventas con consentimiento, aprobación humana y entrega simulada en Sales Kit v0.2. |
-| [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md) | Público | Diseño de redes segmentadas, permisos y auditoría para una cuenta y región de AWS. |
-| [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) | Público | Verificaciones de integración continua y flujos reutilizables en GitHub Actions. |
-| [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) | Público | Configuración de servicios en Amazon ECS Fargate con redes privadas y control de versiones. |
+| **[Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md#probada-en-aws)** · AWS | S3 tenía activos los cuatro bloqueos de acceso público y cifrado con KMS. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation) · [CI](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/actions/runs/52077180489) |
+| **[Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#probada-en-aws)** · AWS parcial | Athena y DynamoDB coincidieron en USD 146 con datos ficticios. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [CI](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions/runs/52077176388) |
+| **[DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md#probada-en-aws)** · AWS | AWS WAF permitió la petición normal (200) y bloqueó la simulada (403). | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [CI](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163380) |
+| **[Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md#probada-en-aws)** · AWS | Dos tareas saludables en Fargate. Las rutas de salud devolvieron 200. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [CI](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) |
+| **[Cloud Security Platform](https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md#probada-en-aws)** · AWS | DynamoDB registró las 9 alertas de prueba. Ninguna llegó a la cola de errores. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-cloud-security-platform) · [CI](https://github.com/griffin-it-consulting/aws-cloud-security-platform/actions/runs/52077171863) |
+| **[Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#probada-en-local)** · Local | El simulador detectó el duplicado y rechazó una tarea de otra empresa. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188265) |
+| **[AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#probada-en-local)** · Local | Dos ejecuciones sobre SQLite conservaron un contacto y un único envío simulado. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184621) |
+
+Las 20 capturas del visor se guardan en `assets/evidence/`. Los README de cada proyecto enlazan las 44 capturas y documentan el alcance. FinOps se probó parcialmente con datos ficticios.
 
 ## Perfil y sitio web
 
@@ -48,7 +52,7 @@ Desde la raíz del repositorio, ejecuta el servidor con Python 3 y abre [localho
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-GitHub Pages publica la raíz de `main`. El sitio usa HTML, CSS y JavaScript sin compilación. `index.html` incluye ambos idiomas, `assets/projects/` contiene los diagramas y las capturas, y `assets/reports/` reúne los informes. Las tipografías Inter y UnifrakturMaguntia se sirven localmente.
+GitHub Pages publica la raíz de `main`. El sitio usa HTML, CSS y JavaScript sin compilación. `index.html` incluye ambos idiomas, `evidence-data.js` organiza las capturas por proyecto, y `assets/reports/` reúne los informes. Las tipografías Inter y UnifrakturMaguntia se sirven localmente.
 
 ## Contacto
 

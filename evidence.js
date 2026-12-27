@@ -176,6 +176,13 @@
   const translate = () => labels.forEach(update => update());
   new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
   translate();
+  for (const link of document.querySelectorAll("[data-project]")) {
+    link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(link.dataset.project);
+    };
+  }
   open.hidden = false;
   open.onclick = () => show(document.querySelector("#services details[open]")?.id || "secure-cloud-foundation");
   picker.onchange = () => show(picker.value);

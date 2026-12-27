@@ -57,12 +57,22 @@
         event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
   };
 
+  const expandProjects = find("#expand-projects");
+  const moreProjects = find("#more-projects");
+  expandProjects.hidden = false;
+  expandProjects.onclick = () => {
+    moreProjects.hidden = !moreProjects.hidden;
+    expandProjects.setAttribute("aria-expanded", !moreProjects.hidden);
+    if (moreProjects.hidden) expandProjects.scrollIntoView({block:"nearest"});
+    else moreProjects.querySelector("a").focus({preventScroll:true});
+  };
+
   // Preserve older bookmarks and links from the architecture projects.
   const aliases = {
     "case-0":"secure-cloud-foundation","case-1":"devsecops-platform",
     "case-2":"container-platform","case-3":"serverless-saas-platform",
     "case-4":"cloud-security-platform","case-5":"intelligent-finops","case-6":"ai-business-automation",
-    especialidades:"services",portafolio:"services",repositories:"services","service-directory":"services",
+    especialidades:"services",portafolio:"projects",repositories:"projects","service-directory":"services",
     "sobre-mi":"certificaciones",approach:"services",principles:"services","faq-title":"services",
     "purchase-title":"contacto",contact:"contacto"
   };
