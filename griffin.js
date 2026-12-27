@@ -107,7 +107,7 @@
   const canvas = find("#landscape");
   const ctx = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let width, height, scale, mobile, inView = true;
+  let width, height, scale, gold, light, mobile, inView = true;
   let frame = 0, last = 0, elapsed = 0;
 
   // Paint one soft grain once, then reuse it at different depths.
@@ -115,8 +115,8 @@
   grain.width = grain.height = 32;
   const brush = grain.getContext("2d");
   const glow = brush.createRadialGradient(16, 16, 0, 16, 16, 16);
-  glow.addColorStop(0, "#fffce9");
-  glow.addColorStop(.12, "#ffe487fa");
+  glow.addColorStop(0, "#fff6d5");
+  glow.addColorStop(.12, "#ffe5a1ed");
   glow.addColorStop(.22, "#ffce6c72");
   glow.addColorStop(.46, "#ffb64123");
   glow.addColorStop(1, "#ffab2900");
@@ -136,7 +136,6 @@
 
   function drawDust(time, points) {
     const count = Math.min(dust.length, Math.ceil(width / (mobile ? 9 : 7)));
-    ctx.globalCompositeOperation = "lighter";
     for (let i = 0; i < count; i++) {
       const p = dust[i];
       const age = (p.phase + time / p.life) % 1;
@@ -155,16 +154,12 @@
       if (fade <= 0) continue;
       const sparkle = (.5 + .5 * Math.sin(p.shimmer + time * 1.8)) ** 4;
       const size = p.size * (mobile ? .76 : 1) * (1 + .14 * sparkle);
-      // Flicker independently as the grains turn, keeping their footprint fixed.
-      const glint = (.5 + .5 * Math.cos(time * (1.4 + p.strand) + p.shimmer * 3)) ** 8;
-      const brightness = .78 + .18 * sparkle + .32 * glint;
-      ctx.globalAlpha = fade * Math.min(1, Math.sin(Math.PI * age) ** .68 * brightness);
+      ctx.globalAlpha = fade * Math.sin(Math.PI * age) * (.61 + .39 * sparkle);
       // Keep the luminous core on a physical pixel even for subpixel grains.
       const cx = (Math.floor(width * u * scale) + .5) / scale;
       const cy = (Math.floor(y * scale) + .5) / scale;
       ctx.drawImage(grain, cx - size / 2, cy - size / 2, size, size);
     }
-    ctx.globalCompositeOperation = "source-over";
   }
 
   function resizeTrail() {
@@ -175,27 +170,17 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    drawTrail(reduced.matches ? 0 : elapsed);
-  }
-
-  // Use the local slope to slide narrow reflections across the turning gold.
-  // Sample the two rims and the middle, reusing the finish across fine strands.
-  function goldFinish(points, t) {
-    const finish = ctx.createLinearGradient(0, 0, width, 0);
-    const last = points.length - 1;
-    for (let i = 0; i <= last; i += 2) {
-      const a = points[Math.max(0, i - 1)], b = points[Math.min(last, i + 1)];
-      const slope = (b[1] - a[1] + t * (b[2] - a[2])) / (b[0] - a[0]);
-      const tilt = Math.atan(slope) + (t - .5) * .28;
-      const warm = Math.exp(-5 * (tilt + .12) ** 2);
-      const specular = Math.exp(-95 * (tilt + .21) ** 2) + .72 * Math.exp(-48 * (tilt - .51) ** 2);
-      const r = Math.min(255, Math.round(183 + 67 * warm + 45 * specular));
-      const g = Math.round(118 + 82 * warm + 41 * specular);
-      const blue = Math.round(34 + 57 * warm + 92 * specular);
-      const opacity = mobile ? 1 : .7 + .3 * Math.min(1, i / last * 1.45);
-      finish.addColorStop(i / last, `rgba(${r},${g},${blue},${opacity})`);
+    gold = ctx.createLinearGradient(0, 0, width, 0);
+    for (const [stop, color] of [[0,"#b69966"],[.27,"#735b3e"],[.50,"#907044"],
+      [.65,"#e4be7c"],[.79,"#a5814e"],[.95,"#f2d394"],[1,"#ceaa6c"]]) {
+      gold.addColorStop(stop, color);
     }
-    return finish;
+    light = ctx.createLinearGradient(0, 0, width, 0);
+    light.addColorStop(0, "#e9c991");
+    light.addColorStop(.39, "#987c55");
+    light.addColorStop(.75, "#fce1ab");
+    light.addColorStop(1, "#ffe8b9");
+    drawTrail(reduced.matches ? 0 : elapsed);
   }
 
   // Catch the light on the existing curves. Each reflection fades beyond
@@ -210,11 +195,11 @@
       gleam.addColorStop(.5 + side * .5, "#f3ac4200");
       gleam.addColorStop(.5 + side * .29, "#ffb84625");
       gleam.addColorStop(.5 + side * .13, "#ffc55b80");
-      gleam.addColorStop(.5 + side * .045, "#ffda74eb");
+      gleam.addColorStop(.5 + side * .045, "#ffd283cb");
     }
-    gleam.addColorStop(.5, "#fff9d8");
+    gleam.addColorStop(.5, "#fff1c9");
     ctx.strokeStyle = gleam;
-    const strength = (farEdge ? .84 : 1.2) * (mobile ? .76 : 1);
+    const strength = (farEdge ? .8 : 1.2) * (mobile ? .72 : 1);
     for (const [size, opacity] of [[44,.016],[28,.026],[15,.044],[8,.07],[3,.12],[1,.40]]) {
       ctx.lineWidth = mobile ? Math.max(1, size * .65) : size;
       ctx.globalAlpha = strength * opacity;
@@ -252,20 +237,8 @@
         points.push([x, height - a, a - b]);
       }
       if (layer === 0) front = points;
-      const near = goldFinish(points, 0), far = goldFinish(points, 1);
-      const gold = goldFinish(points, .5);
-      // A transparent wash connects the individual filaments across each fold.
-      ctx.beginPath();
-      for (const [x, y] of points) ctx.lineTo(x, y);
-      for (let j = count; j >= 0; j--) {
-        const [x, y, span] = points[j];
-        ctx.lineTo(x, y + span);
-      }
-      ctx.fillStyle = gold;
-      ctx.globalAlpha = layer ? .026 : .055;
-      ctx.fill();
       const strands = mobile ? 18 : 32;
-      const intensity = (layer ? .48 : 1) * (mobile ? .84 : 1);
+      const intensity = layer ? .46 : 1;
       for (let i = 0; i <= strands; i++) {
         const t = i / strands;
         ctx.beginPath();
@@ -274,15 +247,15 @@
           ctx.lineTo(point[0], point[1] + t * point[2]);
         }
         const edge = i === 0 || i === strands;
-        ctx.strokeStyle = i === 0 ? near : i === strands ? far : gold;
+        ctx.strokeStyle = edge ? light : gold;
         if (edge) {
           for (const spread of [16, 7, 3]) {
             ctx.lineWidth = spread;
-            ctx.globalAlpha = intensity * .096 / Math.sqrt(spread);
+            ctx.globalAlpha = intensity * .118 / Math.sqrt(spread);
             ctx.stroke();
           }
         }
-        ctx.globalAlpha = intensity * (edge ? .76 : .19 + .24 * (1 - t) ** 3);
+        ctx.globalAlpha = intensity * (edge ? .53 : .13 + .18 * (1 - t) ** 3);
         ctx.lineWidth = edge ? .93 : .7;
         ctx.stroke();
         if (edge && layer === 0) gildEdge(time, i === strands);
