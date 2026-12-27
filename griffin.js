@@ -200,7 +200,7 @@
     gleam.addColorStop(.5, "#fff1c9");
     ctx.strokeStyle = gleam;
     const strength = (farEdge ? .8 : 1.2) * (mobile ? .72 : 1);
-    for (const [size, opacity] of [[44,.016],[28,.026],[15,.044],[8,.07],[3,.12],[1,.40]]) {
+    for (const [size, opacity] of [[56,.013],[39,.022],[26,.031],[15,.048],[8,.074],[3,.12],[1,.40]]) {
       ctx.lineWidth = mobile ? Math.max(1, size * .65) : size;
       ctx.globalAlpha = strength * opacity;
       ctx.stroke();
@@ -249,9 +249,10 @@
         const edge = i === 0 || i === strands;
         ctx.strokeStyle = edge ? light : gold;
         if (edge) {
-          for (const spread of [16, 7, 3]) {
+          // A faint outer glow adds depth while preserving the thin rim.
+          for (const [spread, opacity] of [[mobile ? 21 : 26,.012],[16,.028],[8,.045],[3,.068]]) {
             ctx.lineWidth = spread;
-            ctx.globalAlpha = intensity * .118 / Math.sqrt(spread);
+            ctx.globalAlpha = intensity * opacity;
             ctx.stroke();
           }
         }
