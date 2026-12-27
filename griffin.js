@@ -103,12 +103,61 @@
   menu.onclick=()=>setMenu(!header.classList.contains("menu-open"));
   document.addEventListener("click",e=>{if(header.classList.contains("menu-open") && !menu.contains(e.target))setMenu(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&header.classList.contains("menu-open")){setMenu(false);menu.focus()}});
-  // The logo is fixed. Only the two ribbons at the bottom of the hero move.
+  // Keep the logo fixed. The ribbons and their dust share one animation clock.
   const canvas = find("#landscape");
   const ctx = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let width, height, gold, light, mobile, inView = true;
   let frame = 0, last = 0, elapsed = 0;
+
+  // Paint one soft grain once, then reuse it at different depths.
+  const grain = document.createElement("canvas");
+  grain.width = grain.height = 32;
+  const brush = grain.getContext("2d");
+  const glow = brush.createRadialGradient(16, 16, 0, 16, 16, 16);
+  glow.addColorStop(0, "#fff6d5");
+  glow.addColorStop(.12, "#ffe5a1ed");
+  glow.addColorStop(.22, "#ffce6c72");
+  glow.addColorStop(.46, "#ffb64123");
+  glow.addColorStop(1, "#ffab2900");
+  brush.fillStyle = glow;
+  brush.fillRect(0, 0, 32, 32);
+
+  // Stable starting positions keep the dust still across reduced-motion redraws.
+  const dust = Array.from({length: 240}, (_, i) => {
+    const seed = n => (Math.sin((i * 8 + n) * 71.17) * 13857.1 % 1 + 1) % 1;
+    return {
+      x: seed(1), drift: .017 + .025 * seed(2), phase: seed(3),
+      life: 5 + 6 * seed(4), lift: 6 + 56 * seed(5) ** 2,
+      strand: .5 + .5 * Math.cos(Math.PI * seed(6)),
+      size: 4 + 7 * seed(7) ** 2, shimmer: seed(8) * 6.28
+    };
+  });
+
+  function drawDust(time, points) {
+    const count = Math.min(dust.length, Math.ceil(width / (mobile ? 9 : 7)));
+    for (let i = 0; i < count; i++) {
+      const p = dust[i];
+      const age = (p.phase + time / p.life) % 1;
+      const u = (p.x + time * p.drift) % 1;
+      // Interpolate along the live ribbon before adding the upward drift.
+      const index = u * (points.length - 1);
+      const n = Math.floor(index);
+      const a = points[n], b = points[n + 1];
+      const start = a[1] + p.strand * a[2];
+      const end = b[1] + p.strand * b[2];
+      const lift = age * p.lift + 4 * Math.sin(p.shimmer + time * .86);
+      const y = start + (end - start) * (index - n) - lift * (mobile ? .42 : 1);
+      // Feather the effect away below the copy and at the canvas boundaries.
+      const ceiling = mobile ? 19 : Math.max(12, 186 - Math.max(0, u - .56) * 1450);
+      const fade = Math.min(1, (y - ceiling) / 14, u * 45, (1 - u) * 45);
+      if (fade <= 0) continue;
+      const sparkle = (.5 + .5 * Math.sin(p.shimmer + time * 1.8)) ** 4;
+      const size = p.size * (mobile ? .76 : 1) * (1 + .14 * sparkle);
+      ctx.globalAlpha = fade * Math.sin(Math.PI * age) * (.56 + .44 * sparkle);
+      ctx.drawImage(grain, width * u - size / 2, y - size / 2, size, size);
+    }
+  }
 
   function resizeTrail() {
     width = canvas.clientWidth;
@@ -164,6 +213,7 @@
     const rise = mobile ? 0 : Math.min(1, width / 930);
     const floor = mobile ? 20 : 32;
     const { sin, cos } = Math;
+    let front;
     for (let layer = 0; layer < 2; layer++) {
       // Interpolate between two independently drifting edges. Crossings fold
       // the ribbon into a narrow line of light without moving the whole layer.
@@ -183,6 +233,7 @@
           .68 * sin(1.51 * angle + phase * .61 - 1.2));
         points.push([x, height - a, a - b]);
       }
+      if (layer === 0) front = points;
       const strands = mobile ? 18 : 32;
       const intensity = layer ? .46 : 1;
       for (let i = 0; i <= strands; i++) {
@@ -207,6 +258,7 @@
         if (edge && layer === 0) gildEdge(time, i === strands);
       }
     }
+    drawDust(time, front);
     ctx.globalAlpha = 1;
   }
 
