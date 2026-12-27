@@ -131,6 +131,30 @@
     drawTrail(reduced.matches ? 0 : elapsed);
   }
 
+  // Catch the light on the existing curves. Each reflection fades beyond
+  // the edge of the canvas before returning on the opposite side.
+  function gildEdge(time, farEdge) {
+    const phase = (time / 24 + (farEdge ? .32 : .68)) % 1;
+    const x = width * (1.6 * phase - .3);
+    const radius = width * (mobile ? .28 : .21);
+    if (x < -radius || x > width + radius) return;
+    const gleam = ctx.createLinearGradient(x - radius, 0, x + radius, 0);
+    for (const side of [-1, 1]) {
+      gleam.addColorStop(.5 + side * .5, "#f3ac4200");
+      gleam.addColorStop(.5 + side * .29, "#ffb84625");
+      gleam.addColorStop(.5 + side * .13, "#ffc55b80");
+      gleam.addColorStop(.5 + side * .045, "#ffd283cb");
+    }
+    gleam.addColorStop(.5, "#ffe5ad");
+    ctx.strokeStyle = gleam;
+    const strength = (farEdge ? .68 : 1) * (mobile ? .72 : 1);
+    for (const [size, opacity] of [[44,.016],[28,.026],[15,.044],[8,.07],[3,.12],[1,.40]]) {
+      ctx.lineWidth = mobile ? Math.max(1, size * .65) : size;
+      ctx.globalAlpha = strength * opacity;
+      ctx.stroke();
+    }
+  }
+
   function drawTrail(time) {
     if (!width || !height) return;
     ctx.clearRect(0, 0, width, height);
@@ -180,6 +204,7 @@
         ctx.globalAlpha = intensity * (edge ? .48 : .13 + .18 * (1 - t) ** 3);
         ctx.lineWidth = edge ? .93 : .7;
         ctx.stroke();
+        if (edge && layer === 0) gildEdge(time, i === strands);
       }
     }
     ctx.globalAlpha = 1;
