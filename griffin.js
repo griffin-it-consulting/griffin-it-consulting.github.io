@@ -107,7 +107,7 @@
   const canvas = find("#landscape");
   const ctx = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let width, height, gold, light, mobile, inView = true;
+  let width, height, scale, gold, light, mobile, inView = true;
   let frame = 0, last = 0, elapsed = 0;
 
   // Paint one soft grain once, then reuse it at different depths.
@@ -130,7 +130,7 @@
       x: seed(1), drift: .017 + .025 * seed(2), phase: seed(3),
       life: 5 + 6 * seed(4), lift: 6 + 56 * seed(5) ** 2,
       strand: .5 + .5 * Math.cos(Math.PI * seed(6)),
-      size: 4 + 7 * seed(7) ** 2, shimmer: seed(8) * 6.28
+      size: 1.6 + 2.8 * seed(7) ** 2, shimmer: seed(8) * 6.28
     };
   });
 
@@ -155,7 +155,10 @@
       const sparkle = (.5 + .5 * Math.sin(p.shimmer + time * 1.8)) ** 4;
       const size = p.size * (mobile ? .76 : 1) * (1 + .14 * sparkle);
       ctx.globalAlpha = fade * Math.sin(Math.PI * age) * (.56 + .44 * sparkle);
-      ctx.drawImage(grain, width * u - size / 2, y - size / 2, size, size);
+      // Keep the luminous core on a physical pixel even for subpixel grains.
+      const cx = (Math.floor(width * u * scale) + .5) / scale;
+      const cy = (Math.floor(y * scale) + .5) / scale;
+      ctx.drawImage(grain, cx - size / 2, cy - size / 2, size, size);
     }
   }
 
@@ -163,7 +166,7 @@
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     mobile = width <= 740;
-    const scale = Math.min(devicePixelRatio || 1, 2, 3600 / Math.max(1, width));
+    scale = Math.min(devicePixelRatio || 1, 2, 3600 / Math.max(1, width));
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
