@@ -121,6 +121,7 @@
     fullscreenLabel();
     gallery("scope").textContent = project.local
       ? label("Simulación local", "Local simulation")
+      : key === "intelligent-finops" ? label("Prueba parcial en AWS", "Partial AWS test")
       : label("Prueba en AWS", "AWS test");
     gallery("count").textContent = (index + 1) + " / " + count;
     gallery("caption").textContent = picture.alt = photo[lang()];

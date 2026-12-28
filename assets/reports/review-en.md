@@ -1,7 +1,7 @@
 # Griffin IT Consulting | Infrastructure change review
 ## Add capacity to an API during peak demand
 
-**Illustrative report.** The workload, unit rate and acceptance threshold below are fictional. This example uses no customer data or AWS account access.
+**Illustrative report.** The workload, rate and acceptance threshold are modeling assumptions. This example uses no customer data or AWS account access.
 
 ### Decision for the engineering lead
 

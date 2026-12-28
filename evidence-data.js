@@ -15,8 +15,8 @@ window.griffinEvidence = {
         "file": "04-informe.png",
         "width": 1280,
         "height": 900,
-        "es": "Informe abierto en el navegador, con datos ficticios",
-        "en": "Report opened in the browser, with fictitious data"
+        "es": "Informe de la simulación local en el navegador",
+        "en": "Local simulation report in the browser"
       },
       {
         "file": "03-pruebas.png",
@@ -36,15 +36,15 @@ window.griffinEvidence = {
         "file": "01-despliegue-y-pruebas.png",
         "width": 1305,
         "height": 755,
-        "es": "Nueve alertas ficticias en DynamoDB y cero mensajes en la cola de errores.",
-        "en": "Nine synthetic findings in DynamoDB and an empty dead-letter queue."
+        "es": "Nueve alertas de prueba en DynamoDB y cero mensajes en la cola de errores.",
+        "en": "Nine test findings in DynamoDB and an empty dead-letter queue."
       },
       {
         "file": "05-hallazgos-en-dynamodb.png",
         "width": 1305,
         "height": 755,
-        "es": "Nueve alertas ficticias en DynamoDB",
-        "en": "Nine fictitious alerts in DynamoDB"
+        "es": "Nueve alertas de prueba en DynamoDB",
+        "en": "Nine test alerts in DynamoDB"
       },
       {
         "file": "04-colas-sqs.png",
@@ -120,22 +120,22 @@ window.griffinEvidence = {
         "file": "01-despliegue-y-pruebas.png",
         "width": 1305,
         "height": 755,
-        "es": "Athena devolvió 146 USD con datos ficticios. El monitor de anomalías falló.",
-        "en": "Athena returned USD 146 from synthetic data. The anomaly monitor failed."
+        "es": "Athena calculó USD 146 en el escenario de prueba. El monitor de anomalías falló.",
+        "en": "Athena returned USD 146 for the test scenario. The anomaly monitor failed."
       },
       {
         "file": "02-panel-en-cloudfront.png",
         "width": 1305,
         "height": 755,
-        "es": "Panel en CloudFront, datos ficticios",
-        "en": "Dashboard on CloudFront, fictitious data"
+        "es": "Panel del entorno de prueba en CloudFront",
+        "en": "Test dashboard on CloudFront"
       },
       {
         "file": "04-datos-dynamodb.png",
         "width": 1305,
         "height": 755,
-        "es": "Análisis ficticio en DynamoDB",
-        "en": "Fictitious analysis in DynamoDB"
+        "es": "Resultado de la prueba en DynamoDB",
+        "en": "Test result in DynamoDB"
       }
     ]
   },

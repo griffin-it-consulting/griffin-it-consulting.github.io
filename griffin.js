@@ -13,7 +13,7 @@
   function translate(lang) {
     const es = lang === "es";
     document.documentElement.lang = lang;
-    document.title = "Emanuel G.Michea | " + (es ? "Consultoría AWS" : "AWS Consulting") + " · Griffin IT Consulting";
+    document.title = "Emanuel G. Michea | " + (es ? "Consultoría AWS" : "AWS Consulting") + " · Griffin IT Consulting";
     for (const [el,en] of labels) el.textContent = es ? el.dataset.es : en;
     for (const el of document.querySelectorAll(".project p [data-es]")) formatUSD(el);
     for (const [el,en] of evidenceLinks) el.href = es ? el.dataset.esUrl : en;
@@ -48,7 +48,8 @@
     link.onclick = event => {
       if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      contact(link.closest("details")?.id, link.dataset.plan, link.hasAttribute("data-meeting"));
+      const service = link.dataset.plan === "Follow-up" ? find("#services details[open]") : link.closest("details");
+      contact(service?.id, link.dataset.plan, link.hasAttribute("data-meeting"));
     };
   }
   find("#close").onclick = () => dialog.close();
@@ -58,15 +59,112 @@
         event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
   };
 
-  const expandProjects = find("#expand-projects");
-  const moreProjects = find("#more-projects");
-  expandProjects.hidden = false;
-  expandProjects.onclick = () => {
-    moreProjects.hidden = !moreProjects.hidden;
-    expandProjects.setAttribute("aria-expanded", !moreProjects.hidden);
-    if (moreProjects.hidden) expandProjects.scrollIntoView({block:"nearest"});
-    else moreProjects.querySelector("a").focus({preventScroll:true});
-  };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function setupProjects() {
+    const carousel = find(".project-carousel");
+    const track = find("#project-track");
+    const cards = [...track.children];
+    const play = find("#project-play");
+    const meter = find(".project-meter");
+    const status = find("#project-position");
+    let first = 0, visible = 1, direction = 1, timer, pending;
+    let playing = !reduced.matches, inView = false, hovered = false;
+
+    function labelControls() {
+      const es = document.documentElement.lang === "es";
+      const label = playing ? (es ? "Pausar carrusel" : "Pause slideshow")
+                            : (es ? "Reproducir carrusel" : "Play slideshow");
+      play.ariaLabel = play.title = label;
+      play.setAttribute("data-playing", playing);
+      const end = visible > 1 ? "–" + (first + visible) : "";
+      status.setAttribute("aria-live", playing ? "off" : "polite");
+      const prefix = visible === 1 ? (es ? "Proyecto " : "Project ") : (es ? "Proyectos " : "Projects ");
+      status.textContent = prefix + (first + 1) + end +
+        (es ? " de " : " of ") + cards.length;
+    }
+
+    function move(index) {
+      const last = cards.length - visible;
+      const target = index < 0 ? last : index > last ? 0 : index;
+      const left = cards[target].offsetLeft - cards[0].offsetLeft;
+      pending = Math.abs(left - track.scrollLeft) > 1 ? target : undefined;
+      track.scrollTo({left,
+        behavior: reduced.matches ? "instant" : "smooth"});
+    }
+
+    function sync() {
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (!step) return;
+      const count = Math.max(1, Math.round(track.clientWidth / step));
+      const start = Math.max(0, Math.min(cards.length - count, Math.round(track.scrollLeft / step)));
+      if (visible === count && first === start && status.textContent) return;
+      visible = count;
+      first = start;
+      meter.style.setProperty("--count", cards.length);
+      meter.style.setProperty("--visible", visible);
+      meter.style.setProperty("--first", first);
+      labelControls();
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing || hovered || !inView || document.hidden || find("dialog[open]")) return;
+      timer = setTimeout(() => {
+        if (first === cards.length - visible) direction = -1;
+        if (first === 0) direction = 1;
+        move(first + direction);
+        schedule();
+      }, 6500);
+    }
+    function setPlaying(value) {
+      playing = value;
+      labelControls();
+      schedule();
+    }
+    function stepBy(delta) {
+      setPlaying(false);
+      move((pending ?? first) + delta);
+    }
+    find("#project-prev").onclick = () => stepBy(-1);
+    find("#project-next").onclick = () => stepBy(1);
+    play.onclick = () => setPlaying(!playing);
+    carousel.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+      event.preventDefault();
+      if (track.contains(event.target) && event.target !== track) track.focus({preventScroll:true});
+      const current = pending ?? first;
+      const delta = {ArrowLeft:-1, ArrowRight:1, Home:-current, End:cards.length-visible-current};
+      stepBy(delta[event.key]);
+    });
+    carousel.addEventListener("focusin", event => {
+      if (event.target !== play) setPlaying(false);
+    });
+    track.addEventListener("pointerenter", event => {
+      hovered = event.pointerType === "mouse";
+      schedule();
+    });
+    track.addEventListener("pointerleave", () => { hovered = false; schedule(); });
+    track.addEventListener("pointerdown", () => setPlaying(false));
+    track.addEventListener("wheel", event => {
+      if (event.deltaX || event.shiftKey) setPlaying(false);
+    }, {passive:true});
+    track.addEventListener("scroll", sync, {passive:true});
+    track.addEventListener("scrollend", () => { pending = undefined; });
+    new ResizeObserver(sync).observe(track);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.45;
+      schedule();
+    }, {threshold:0.45}).observe(track);
+    document.addEventListener("visibilitychange", schedule);
+    const modals = new MutationObserver(schedule);
+    document.querySelectorAll("dialog").forEach(el => modals.observe(el, {attributeFilter:["open"]}));
+    reduced.addEventListener("change", () => setPlaying(false));
+    new MutationObserver(labelControls).observe(document.documentElement, {attributeFilter:["lang"]});
+    sync();
+    carousel.querySelector(".project-controls").hidden = false;
+  }
+  setupProjects();
 
   // Preserve older bookmarks and links from the architecture projects.
   const aliases = {
@@ -106,7 +204,6 @@
   // Keep the logo fixed. The ribbons and their dust share one animation clock.
   const canvas = find("#landscape");
   const ctx = canvas.getContext("2d");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let width, height, scale, gold, light, mobile, inView = true;
   let frame = 0, last = 0, elapsed = 0;
 
