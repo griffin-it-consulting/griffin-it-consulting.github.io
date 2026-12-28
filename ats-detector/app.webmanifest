@@ -1,0 +1,5 @@
+{
+  "name": "ATS Detector", "short_name": "ATS Detector", "lang": "es-CL", "description": "Compara tu CV con la oferta antes de postular.",
+  "start_url": "/ats-detector/app/", "scope": "/ats-detector/", "display": "standalone", "background_color": "#09090b", "theme_color": "#09090b",
+  "icons": [{ "src": "/ats-detector/icono-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "/ats-detector/icono-512.png", "sizes": "512x512", "type": "image/png" }]
+}

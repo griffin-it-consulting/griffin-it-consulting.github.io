@@ -1,0 +1,1 @@
+import{B as r,W as t}from"./contact-B4PqVJ-u.js";document.querySelectorAll("[data-wsp]").forEach(e=>{e.href=e.dataset.wsp==="hora"?r:t});const o=document.querySelector(".seal");new IntersectionObserver(([e])=>o.classList.toggle("on",!e.isIntersecting)).observe(document.querySelector(".hero"));
