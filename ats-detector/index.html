@@ -3,12 +3,12 @@
 <html lang="es-CL">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob: data:; font-src 'self'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#09090b" />
     <title>ATS Detector · Compara tu CV con la oferta</title>
-    <meta name="description" content="Pega una oferta de empleo, carga tu CV y ve qué te falta antes de postular. Desde el celular o el computador, sin cuenta." />
+    <meta name="description" content="Sube la foto de una oferta, carga tu CV y ve qué te falta antes de postular. Desde el celular o el computador, sin cuenta." />
     <link rel="canonical" href="https://griffin-it-consulting.github.io/ats-detector/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
@@ -19,38 +19,70 @@
     <link rel="icon" href="/ats-detector/logo.svg"  />
     <link rel="apple-touch-icon" href="/ats-detector/icono-180.png"  />
     <link rel="manifest" href="/ats-detector/app.webmanifest"  />
-    <script type="module" crossorigin src="/ats-detector/assets/index-wI64VJJw.js"></script>
-    <link rel="modulepreload" crossorigin href="/ats-detector/assets/contact-B4PqVJ-u.js">
+    <script type="module" crossorigin src="/ats-detector/assets/index-C8M7wMtr.js"></script>
+    <link rel="modulepreload" crossorigin href="/ats-detector/assets/contact-L0EHXWOL.js">
     <link rel="stylesheet" crossorigin href="/ats-detector/assets/contact-AFVVf-S3.css">
-    <link rel="stylesheet" crossorigin href="/ats-detector/assets/index-DPnIhqAh.css">
+    <link rel="stylesheet" crossorigin href="/ats-detector/assets/index-CGfk-uvX.css">
   </head>
   <body>
     <img class="seal" src="/ats-detector/assets/sello-B14s_aYe.png" alt="" width="520" height="520" />
     <header class="top">
       <a class="name" href="#inicio"><img src="/ats-detector/logo.svg" alt="" width="32" height="32"  />ATS Detector<sup>®</sup></a>
-      <a class="btn" href="./app/">Abrir la app</a>
+      <a class="btn" href="#probar">Probar</a>
     </header>
     <main id="inicio">
       <section class="hero">
         <div>
           <h1>Compara tu CV con la oferta antes de postular.</h1>
-          <p class="lead">Pega la oferta y carga tu CV. Verás qué piden, qué cumples y qué te falta.</p>
+          <p class="lead">Sube un pantallazo de la oferta y tu CV. Verás qué piden, qué cumples y qué te falta.</p>
           <div class="calls">
-            <a class="btn main" href="./app/">Probar ahora</a>
+            <a class="btn main" href="#probar">Probar gratis</a>
             <a class="wsp" data-wsp href="https://wa.me/56949965135" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><i aria-hidden="true"></i></a>
           </div>
           <p class="fine">En celular y computador. Sin cuenta, hasta 5 CV. Tu CV no sale de tu navegador.</p>
         </div>
         <div class="shots">
-          <img class="pc" src="/ats-detector/assets/pc-B2kPcPhv.png" alt="Revisión de una oferta en el computador, con el porcentaje y lo que falta" width="1280" height="800" />
-          <img class="cel" src="/ats-detector/assets/celular-Dn9dICy1.png" alt="La misma revisión en un celular" width="780" height="1688" />
+          <img class="pc" src="/ats-detector/assets/pc-B9fmi3QU.png" alt="Revisión de una oferta en el computador, con el porcentaje y lo que falta" width="1280" height="800" />
+          <img class="cel" src="/ats-detector/assets/celular-hYd9sbJH.png" alt="La misma revisión en un celular" width="780" height="1688" />
         </div>
       </section>
 
+      <section class="try" id="probar">
+        <h2>Pruébalo aquí</h2>
+        <p class="lead">Dos pasos y ves el resultado en esta misma página.</p>
+        <div class="trial">
+          <div class="box" data-drop="offer">
+            <h3><b>1</b>La oferta</h3>
+            <p>Sube uno o varios pantallazos. Leemos el texto y armamos la oferta por ti.</p>
+            <div class="picks"><button class="btn main" type="button" data-pick="offer">Subir foto</button><button class="link" type="button" data-example="offer">Usar un ejemplo</button></div>
+            <input type="file" data-file="offer" accept="image/*" multiple hidden aria-label="Fotos de la oferta" />
+            <label for="oferta">O pega el texto</label>
+            <textarea id="oferta" rows="7" maxlength="60000" placeholder="Cargo, empresa y requisitos"></textarea>
+          </div>
+          <div class="box" data-drop="cv">
+            <h3><b>2</b>Tu CV</h3>
+            <p>PDF, Word, TXT o fotos. Con PDF o Word la lectura es más exacta.</p>
+            <div class="picks"><button class="btn main" type="button" data-pick="cv">Subir CV o foto</button><button class="link" type="button" data-example="cv">Usar un ejemplo</button></div>
+            <input type="file" data-file="cv" accept=".pdf,.docx,.txt,image/*" multiple hidden aria-label="Archivo o fotos de tu CV" />
+            <p class="inuse" data-cv>Aún no has cargado un CV.</p>
+            <p class="fine" data-count>Puedes analizar hasta 5 CV. Se quedan en tu navegador.</p>
+          </div>
+        </div>
+        <div class="calls go"><button class="btn main" type="button" data-go>Analizar</button></div>
+        <div class="step" data-step role="status"></div>
+        <div data-problem role="alert"></div>
+        <div data-result tabindex="-1"></div>
+      </section>
+
+      <section class="hunt">
+        <div><h2>¿Aún no tienes una oferta?</h2><p class="lead">Busca vacantes en portales y empresas, y compáralas con tu CV.</p></div>
+        <form data-hunt><input type="search" maxlength="120" aria-label="Cargo que buscas" placeholder="Cargo que buscas" enterkeyhint="search" /><button class="btn main" type="submit">Buscar ofertas</button></form>
+      </section>
+
       <section>
-        <h2>Para qué sirve</h2>
+        <h2>Cómo funciona</h2>
         <ol class="steps">
-          <li><h3>Lee la oferta</h3><p>Separa lo imprescindible de lo deseable y lo que puede descartarte.</p></li>
+          <li><h3>Lee la oferta</h3><p>De una foto, un pantallazo o el texto. Separa lo imprescindible de lo deseable.</p></li>
           <li><h3>La compara con tu CV</h3><p>Un porcentaje de compatibilidad, con el detalle de cada requisito.</p></li>
           <li><h3>Te dice qué cambiar</h3><p>Un plan por importancia y un informe para descargar.</p></li>
         </ol>
