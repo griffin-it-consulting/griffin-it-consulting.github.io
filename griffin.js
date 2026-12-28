@@ -64,7 +64,6 @@
     const carousel = find(".project-carousel");
     const track = find("#project-track");
     const cards = [...track.children];
-    const play = find("#project-play");
     const meter = find(".project-meter");
     const status = find("#project-position");
     let first = 0, visible = 1, direction = 1, timer, pending;
@@ -72,10 +71,6 @@
 
     function labelControls() {
       const es = document.documentElement.lang === "es";
-      const label = playing ? (es ? "Pausar carrusel" : "Pause slideshow")
-                            : (es ? "Reproducir carrusel" : "Play slideshow");
-      play.ariaLabel = play.title = label;
-      play.setAttribute("data-playing", playing);
       const end = visible > 1 ? "–" + (first + visible) : "";
       status.setAttribute("aria-live", playing ? "off" : "polite");
       const prefix = visible === 1 ? (es ? "Proyecto " : "Project ") : (es ? "Proyectos " : "Projects ");
@@ -116,18 +111,18 @@
         schedule();
       }, 6500);
     }
-    function setPlaying(value) {
-      playing = value;
+    function stopAutoplay() {
+      if (!playing) return;
+      playing = false;
       labelControls();
       schedule();
     }
     function stepBy(delta) {
-      setPlaying(false);
+      stopAutoplay();
       move((pending ?? first) + delta);
     }
     find("#project-prev").onclick = () => stepBy(-1);
     find("#project-next").onclick = () => stepBy(1);
-    play.onclick = () => setPlaying(!playing);
     carousel.addEventListener("keydown", event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
@@ -137,17 +132,15 @@
       const delta = {ArrowLeft:-1, ArrowRight:1, Home:-current, End:cards.length-visible-current};
       stepBy(delta[event.key]);
     });
-    carousel.addEventListener("focusin", event => {
-      if (event.target !== play) setPlaying(false);
-    });
+    carousel.addEventListener("focusin", stopAutoplay);
     track.addEventListener("pointerenter", event => {
       hovered = event.pointerType === "mouse";
       schedule();
     });
     track.addEventListener("pointerleave", () => { hovered = false; schedule(); });
-    track.addEventListener("pointerdown", () => setPlaying(false));
+    track.addEventListener("pointerdown", stopAutoplay);
     track.addEventListener("wheel", event => {
-      if (event.deltaX || event.shiftKey) setPlaying(false);
+      if (event.deltaX || event.shiftKey) stopAutoplay();
     }, {passive:true});
     track.addEventListener("scroll", sync, {passive:true});
     track.addEventListener("scrollend", () => { pending = undefined; });
@@ -159,7 +152,7 @@
     document.addEventListener("visibilitychange", schedule);
     const modals = new MutationObserver(schedule);
     document.querySelectorAll("dialog").forEach(el => modals.observe(el, {attributeFilter:["open"]}));
-    reduced.addEventListener("change", () => setPlaying(false));
+    reduced.addEventListener("change", stopAutoplay);
     new MutationObserver(labelControls).observe(document.documentElement, {attributeFilter:["lang"]});
     sync();
     carousel.querySelector(".project-controls").hidden = false;

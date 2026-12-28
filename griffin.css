@@ -612,7 +612,7 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 @media(max-width:740px){:root{scroll-padding-top:63px}}
 
 /* Keep all projects in reading order, including when scripts are disabled. */
-.project-carousel{position:relative}
+.project-carousel{position:relative;display:flow-root;--meter-gap:22px;--arrow-offset:min(54px,var(--pad))}
 #project-track{
   --gap:16px;--columns:3;
   display:grid;grid-auto-flow:column;gap:var(--gap);
@@ -624,39 +624,41 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 .project-carousel:has(.project-controls:not([hidden])) #project-track::-webkit-scrollbar{display:none}
 .project{scroll-snap-align:start;min-width:0}
 .project p strong{display:block;color:var(--text);font-weight:560;margin-bottom:4px}
-.project-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
-.project-controls button{justify-content:center;color:#f2ce91;flex:none;border-radius:50%;width:44px;height:44px}
-.project-controls svg{width:22px;height:22px}
+.project-controls{display:flex;justify-content:center;padding-top:var(--meter-gap)}
+/* Keep a full touch target around the smaller gold arrow. */
 .project-arrow{
-  background:linear-gradient(145deg,#f6d79729,#d8a14c0a);
-  border:1px solid #ebc17e66;backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 0 #fff1d311,0 4px 14px #0002;
-  transition:background-color .2s,border-color .2s,transform .2s
+  position:absolute;top:calc((100% - var(--meter-gap) - 2px) / 2);translate:0 -50%;
+  width:44px;height:44px;justify-content:center;border-radius:50%;
+  color:#f2ce91b8;outline-offset:-3px;transition:color .2s,transform .2s
 }
-.project-arrow:hover,.project-arrow:focus-visible{background-color:#eab86721;border-color:#f0cf90bc;color:#ffe2a9}
+.project-arrow::before{
+  content:"";position:absolute;inset:5px;border-radius:50%;
+  border:1px solid #ebc17e42;background:linear-gradient(145deg,#f6d79714,#d8a14c05);
+  backdrop-filter:blur(8px);transition:background-color .2s,border-color .2s
+}
+.project-arrow svg{position:relative;width:18px;height:18px}
+.project-arrow:is(:hover,:focus-visible){color:#ffe2a9}
+.project-arrow:is(:hover,:focus-visible)::before{background-color:#eab86719;border-color:#f0cf9099}
 .project-arrow:active{transform:scale(.94)}
+#project-prev{left:calc(-1 * var(--arrow-offset))}
+#project-next{right:calc(-1 * var(--arrow-offset))}
 #project-prev svg{transform:rotate(180deg)}
-#project-play svg{width:15px;height:15px}
-#project-play:hover{background-color:#eac58015}
-#project-play[data-playing=true] .play-icon,#project-play[data-playing=false] .pause-icon{display:none}
-.project-meter{width:clamp(72px,28vw,154px);height:3px;background:#dfbc8033;border-radius:4px;overflow:hidden}
+.project-meter{width:clamp(96px,22vw,148px);height:2px;background:#dfbc8026;border-radius:4px;overflow:hidden}
 .project-meter::before{
   content:"";display:block;width:calc(100% * var(--visible) / var(--count));height:100%;
-  background:linear-gradient(90deg,#c39552,#f4d8a1);border-radius:inherit;
+  background:linear-gradient(90deg,#cfa66699,#f4d8a1bb);border-radius:inherit;
   transform:translateX(calc(100% * var(--first) / var(--visible)));transition:transform .3s ease,width .25s
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(min-width:1120px){
-  .project-arrow{position:absolute;top:calc(50% - 50px);width:46px;height:46px}
-  #project-prev{right:calc(100% + 13px)}
-  #project-next{left:calc(100% + 13px)}
-}
 @media(max-width:1030px){#project-track{--columns:2}}
 @media(max-width:670px){#project-track{--columns:1}}
 @media(max-width:740px){
-  .project-controls{justify-content:space-between;gap:5px}
-  .project-meter{width:32%}
-  .project-controls button{width:44px;height:44px}
+  .project-carousel{--meter-gap:18px}
+  .project-arrow::before{inset:8px;background-color:#0a0e1466}
+  .project-arrow svg{width:16px;height:16px}
+  .project-arrow{color:#f2ce91cc}
+  #project-track{margin-inline:max(0px,30px - var(--pad))}
+  .project p,.project h3,.project-status,.project-links{margin-inline:18px}
   input,select,textarea{font-size:16px}
 }
 @supports(padding-left:env(safe-area-inset-left)){
