@@ -19,13 +19,16 @@
   }
 
   const hd = gallery("render"), download = gallery("download");
-  const detail = gallery("detail"), inset = detail.querySelector("img");
+  const detail = gallery("detail"), inset = gallery("crop");
+  const advance = gallery("continue");
   const frame = gallery("frame"), focusBox = gallery("focus");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const exportScale = 3;
   const number = n => String(n).padStart(2, "0");
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
   const enlarged = () => stage.classList.contains("zoomed");
   const selected = () => data[picker.value].pictures[index];
+  const focusScale = ({width, detailWidth}) => Math.min(1.55, Math.max(1.16, .55 * width / detailWidth));
 
   // A single pass per selection. Keep the original image and manual zoom independent.
   let selection = 0;
@@ -53,21 +56,27 @@
     const enter = "cubic-bezier(.18,.76,.24,1)";
     const glide = "cubic-bezier(.38,0,.2,1)";
     function animate(element, frames, duration, delay = 0, easing = enter) {
-      effects.push(element.animate(frames, {duration, delay, easing, fill:"backwards"}));
+      const animation = element.animate(frames, {duration, delay, easing, fill:"backwards"});
+      effects.push(animation);
+      return animation;
     }
     if (detail.hidden) {
       // Keep the frame filled even when the focal point is near an edge.
-      const {focus, width, detailWidth} = selected();
-      const scale = Math.min(1.55, Math.max(1.16, .55 * width / detailWidth));
+      const {focus} = selected();
+      const scale = focusScale(selected());
+      renderForScreen(scale);
       const shift = (center, axis) => 100 * Math.max(1 - scale, Math.min(0, axis - scale * center));
       const target = "translate(" + shift(focus[0], .5) + "%," + shift(focus[1], .47) + "%) scale(" + scale + ")";
       const rest = "translate(0%,0%) scale(1)";
-      animate(frame, [
+      const pan = animate(frame, [
         {transform:rest, easing:glide},
         {transform:target, offset:.32},
         {transform:target, offset:.72, easing:glide},
         {transform:rest}
       ], 4350, 300, "linear");
+      pan.onfinish = () => {
+        if (current === selection) renderForScreen();
+      };
     } else {
       // Expand the exact crop from its position in the overview into the reading pane.
       const pane = inset.parentElement;
@@ -86,28 +95,41 @@
     }
   }
 
-  // Keep one high-density buffer for the current public PNG. Never change the source.
-  function render2x() {
+  // Always sample the original, including when a higher density is requested later.
+  function draw(canvas, width, height, sx, sy, sw, sh) {
     if (!picture.complete || !picture.naturalWidth) return false;
-    if (hd.dataset.src === picture.src) return true;
-    hd.width = picture.naturalWidth * 2;
-    hd.height = picture.naturalHeight * 2;
-    const context = hd.getContext("2d");
+    const key = [picture.src, width, height, sx, sy, sw, sh].join("|");
+    if (canvas.dataset.sample === key) return true;
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
     if (!context) return false;
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = "high";
-    context.drawImage(picture, 0, 0, hd.width, hd.height);
-    hd.dataset.src = picture.src;
+    context.drawImage(picture, sx, sy, sw, sh, 0, 0, width, height);
+    canvas.dataset.sample = key;
     return true;
+  }
+  function renderHD(scale) {
+    const {naturalWidth:w, naturalHeight:h} = picture;
+    return draw(hd, w * scale, h * scale, 0, 0, w, h);
+  }
+  function renderForScreen(peak = 1) {
+    const density = peak * zoom.clientWidth * devicePixelRatio / selected().width;
+    const scale = Math.min(exportScale, Math.ceil(density));
+    const ready = hd.dataset.sample && hd.width >= scale * picture.naturalWidth;
+    hd.hidden = !(density > 1.05 && (ready || renderHD(scale)));
   }
   function releaseBuffer() {
     hd.hidden = true;
-    hd.width = hd.height = 0;
-    delete hd.dataset.src;
+    for (const canvas of [hd, inset]) {
+      canvas.width = canvas.height = 0;
+      delete canvas.dataset.sample;
+    }
   }
   download.onclick = () => {
-    if (!render2x()) return;
-    const name = "griffin-aws-" + number(data[picker.value].series) + "-" + picker.value + "-" + number(index + 1) + "-2x.png";
+    if (!renderHD(exportScale)) return;
+    const name = "griffin-aws-" + number(data[picker.value].series) + "-" + picker.value + "-" + number(index + 1) + "-" + exportScale + "x.png";
     hd.toBlob(blob => {
       if (!blob) return;
       const link = document.createElement("a");
@@ -128,20 +150,21 @@
     const ratio = fit > 1 && fit < 1.07 ? 1 : fit;
     zoom.style.width = Math.floor(width * ratio) + "px";
     zoom.style.height = Math.floor(height * ratio) + "px";
-    hd.hidden = !(ratio * devicePixelRatio > 1.1 && render2x());
+    renderForScreen();
     const space = stage.clientHeight - height * ratio;
     detail.hidden = space < 156 || ratio >= .7;
     focusBox.hidden = detail.hidden || reduced.matches;
     if (!detail.hidden) {
       const pane = inset.parentElement;
       pane.style.height = Math.floor(Math.min(172, space - 62)) + "px";
-      const scale = Math.min(1.4, Math.max(.58, pane.clientWidth / detailWidth));
+      const scale = Math.min(1.4, pane.clientWidth / detailWidth);
       const w = Math.round(width * scale), h = Math.round(height * scale);
       const offset = (center,size,frame) => Math.max(frame-size, Math.min(0, Math.round(frame/2-center*size)));
       const left = offset(focus[0],w,pane.clientWidth), top = offset(focus[1],h,pane.clientHeight);
-      inset.style.width = w + "px";
-      inset.style.left = left + "px";
-      inset.style.top = top + "px";
+      // Draw only the visible crop at screen density, without a second full-size bitmap.
+      const dpr = Math.min(exportScale, Math.max(2, devicePixelRatio));
+      draw(inset, Math.round(pane.clientWidth * dpr), Math.round(pane.clientHeight * dpr),
+        -left * width / w, -top * height / h, pane.clientWidth * width / w, pane.clientHeight * height / h);
       focusBox.style.left = -100 * left / w + "%";
       focusBox.style.top = -100 * top / h + "%";
       focusBox.style.width = 100 * pane.clientWidth / w + "%";
@@ -152,7 +175,7 @@
   picture.onload = () => {
     if (!modal.open) return;
     download.disabled = false;
-    if (enlarged()) hd.hidden = !render2x();
+    if (enlarged()) renderForScreen();
     else fitImage();
   };
   function setZoom(active, point) {
@@ -168,10 +191,10 @@
     magnify.setAttribute("aria-pressed", active);
     if (active) {
       detail.hidden = focusBox.hidden = true;
-      const scale = Math.min(2, Math.max(1.15, 2 * zoom.clientWidth / width));
+      const scale = Math.min(exportScale, Math.max(1.5, 2.5 * zoom.clientWidth / width));
       zoom.style.width = Math.round(width * scale) + "px";
       zoom.style.height = Math.round(height * scale) + "px";
-      hd.hidden = !render2x();
+      renderForScreen();
       stage.scrollLeft = x * zoom.offsetWidth - stage.clientWidth / 2;
       stage.scrollTop = y * zoom.offsetHeight - stage.clientHeight / 2;
     } else {
@@ -261,16 +284,47 @@
     });
   }
 
-  function show(key, position = 0) {
+  // Use the numbered series order in the picker, independently of the home carousel.
+  function adjacentSeries(step) {
+    const count = picker.options.length;
+    return picker.options[(picker.selectedIndex + step + count) % count].value;
+  }
+  function updateNavigation(count) {
+    const first = index === 0, last = index === count - 1;
+    const before = data[adjacentSeries(-1)], after = data[adjacentSeries(1)];
+    const title = after.series === 1
+      ? label("Volver a la serie 01", "Back to series 01")
+      : label("Siguiente serie ", "Next series ") + number(after.series);
+    const destination = title + " · " + after.project;
+    prev.classList.toggle("changes-series", first);
+    next.classList.toggle("changes-series", last);
+    describe(prev, first
+      ? label("Serie anterior ", "Previous series ") + number(before.series) + " · " + before.project
+      : label("Captura anterior", "Previous screenshot"));
+    describe(next, last ? destination : label("Captura siguiente", "Next screenshot"));
+    advance.hidden = !last;
+    advance.firstElementChild.textContent = title;
+    describe(advance, destination);
+  }
+  function stepBy(step) {
+    const key = picker.value, position = index + step;
+    if (position >= 0 && position < data[key].pictures.length) {
+      show(key, position, step);
+      return;
+    }
+    const target = adjacentSeries(step);
+    show(target, step > 0 ? 0 : data[target].pictures.length - 1, step);
+  }
+
+  function show(key, position = 0, direction) {
     const project = data[key], count = project.pictures.length;
-    const direction = modal.open && strip.dataset.key === key ? Math.sign(position - index) : 0;
-    index = (position + count) % count;
+    direction ??= modal.open && strip.dataset.key === key ? Math.sign(position - index) : 0;
+    index = Math.min(count - 1, Math.max(0, position));
     const photo = project.pictures[index];
     picker.value = key;
     picker.ariaLabel = label("Proyecto", "Project");
     describe(close, label("Cerrar", "Close"));
-    describe(prev, label("Captura anterior", "Previous screenshot"));
-    describe(next, label("Captura siguiente", "Next screenshot"));
+    updateNavigation(count);
     fullscreenLabel();
     gallery("scope").textContent = project.local
       ? label("Simulación local", "Local simulation")
@@ -283,13 +337,12 @@
     gallery("count").textContent = gallery("position").textContent = positionLabel;
     gallery("original").title = "PNG · " + photo.width + " × " + photo.height;
     describe(download, label("Descargar PNG ampliado", "Download upscaled PNG") +
-      " · " + (2 * photo.width) + " × " + (2 * photo.height));
+      " · " + (exportScale * photo.width) + " × " + (exportScale * photo.height));
     releaseBuffer();
     download.disabled = true;
     gallery("caption").textContent = picture.alt = photo[lang()];
     picture.src = gallery("original").href = path(key, photo);
     if (picture.complete && picture.naturalWidth) download.disabled = false;
-    inset.src = picture.src;
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;
     gallery("ci").href = project.run;
     if (!modal.open || strip.dataset.key !== key) {
@@ -362,8 +415,12 @@
   open.hidden = false;
   open.onclick = () => show(document.querySelector("#services details[open]")?.id || "secure-cloud-foundation");
   picker.onchange = () => show(picker.value);
-  prev.onclick = () => show(picker.value, index - 1);
-  next.onclick = () => show(picker.value, index + 1);
+  prev.onclick = () => stepBy(-1);
+  next.onclick = () => stepBy(1);
+  advance.onclick = () => {
+    next.focus({preventScroll:true});
+    stepBy(1);
+  };
   modal.onkeydown = event => {
     if (event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
     if (enlarged() && event.key.startsWith("Arrow")) {

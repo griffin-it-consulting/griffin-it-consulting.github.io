@@ -68,8 +68,8 @@ window.griffinEvidence = {
         "file": "02-cortafuegos-bloquea.png",
         "width": 1305,
         "height": 755,
-        "focus": [0.405, 0.373],
-        "detailWidth": 582,
+        "focus": [0.316, 0.373],
+        "detailWidth": 786,
         "thumb": {
           "es": "Tráfico",
           "en": "Traffic"
@@ -161,8 +161,8 @@ window.griffinEvidence = {
         "file": "04-balanceador.png",
         "width": 1305,
         "height": 755,
-        "focus": [0.4, 0.36],
-        "detailWidth": 545,
+        "focus": [0.398, 0.36],
+        "detailWidth": 606,
         "thumb": {
           "es": "Balanceador",
           "en": "Balancer"
@@ -346,8 +346,8 @@ window.griffinEvidence = {
         "file": "02-consulta-repetida.png",
         "width": 1280,
         "height": 706,
-        "focus": [0.119, 0.633],
-        "detailWidth": 307,
+        "focus": [0.476, 0.266],
+        "detailWidth": 486,
         "thumb": {
           "es": "Reintento",
           "en": "Retry"
@@ -363,8 +363,8 @@ window.griffinEvidence = {
         "file": "04-informe.png",
         "width": 1280,
         "height": 900,
-        "focus": [0.39, 0.375],
-        "detailWidth": 855,
+        "focus": [0.402, 0.373],
+        "detailWidth": 890,
         "thumb": {
           "es": "Informe",
           "en": "Report"
