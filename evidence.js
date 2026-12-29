@@ -18,27 +18,104 @@
     button.setAttribute("aria-label", text);
   }
 
+  const hd = gallery("render"), download = gallery("download");
+  const detail = gallery("detail"), inset = detail.querySelector("img");
+  const number = n => String(n).padStart(2, "0");
+  const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
+  const enlarged = () => stage.classList.contains("zoomed");
+  const selected = () => data[picker.value].pictures[index];
+
+  // Keep one high-density buffer for the current public PNG. Never change the source.
+  function render2x() {
+    if (!picture.complete || !picture.naturalWidth) return false;
+    if (hd.dataset.src === picture.src) return true;
+    hd.width = picture.naturalWidth * 2;
+    hd.height = picture.naturalHeight * 2;
+    const context = hd.getContext("2d");
+    if (!context) return false;
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(picture, 0, 0, hd.width, hd.height);
+    hd.dataset.src = picture.src;
+    return true;
+  }
+  function releaseBuffer() {
+    hd.hidden = true;
+    hd.width = hd.height = 0;
+    delete hd.dataset.src;
+  }
+  download.onclick = () => {
+    if (!render2x()) return;
+    const name = "griffin-aws-" + number(data[picker.value].series) + "-" + picker.value + "-" + number(index + 1) + "-2x.png";
+    hd.toBlob(blob => {
+      if (!blob) return;
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    }, "image/png");
+  };
+
+  // Use spare portrait space for a readable detail from the same screenshot.
+  function fitImage() {
+    if (!modal.open || enlarged()) return;
+    // Each focus point is relative to the original. detailWidth is in source pixels.
+    const {width, height, focus, detailWidth} = selected();
+    const fit = Math.min(stage.clientWidth / width, stage.clientHeight / height);
+    // Avoid fractional upscaling when the screenshot already fits at native width.
+    const ratio = fit > 1 && fit < 1.07 ? 1 : fit;
+    zoom.style.width = Math.floor(width * ratio) + "px";
+    zoom.style.height = Math.floor(height * ratio) + "px";
+    hd.hidden = !(ratio * devicePixelRatio > 1.1 && render2x());
+    const space = stage.clientHeight - height * ratio;
+    detail.hidden = space < 156 || ratio >= .7;
+    if (!detail.hidden) {
+      const frame = inset.parentElement;
+      frame.style.height = Math.floor(Math.min(172, space - 62)) + "px";
+      const scale = Math.min(1.4, Math.max(.58, frame.clientWidth / detailWidth));
+      const w = Math.round(width * scale), h = Math.round(height * scale);
+      const offset = (center,size,frame) => Math.max(frame-size, Math.min(0, Math.round(frame/2-center*size)));
+      inset.style.width = w + "px";
+      inset.style.left = offset(focus[0],w,frame.clientWidth) + "px";
+      inset.style.top = offset(focus[1],h,frame.clientHeight) + "px";
+    }
+  }
+  new ResizeObserver(fitImage).observe(stage);
+  picture.onload = () => {
+    if (!modal.open) return;
+    download.disabled = false;
+    if (enlarged()) hd.hidden = !render2x();
+    else fitImage();
+  };
   function setZoom(active, point) {
-    const box = stage.getBoundingClientRect();
-    const photo = data[picker.value].pictures[index];
-    const width = Math.min(box.width, box.height * photo.width / photo.height);
-    const height = width * photo.height / photo.width;
-    stage.style.setProperty("--zoom-width", Math.max(width * 2, photo.width) + "px");
+    const {width,height,focus} = selected();
+    const box = zoom.getBoundingClientRect();
+    const x = point ? (point.clientX - box.left) / box.width : focus[0];
+    const y = point ? (point.clientY - box.top) / box.height : focus[1];
     stage.classList.toggle("zoomed", active);
-    const action = active ? label("Ajustar a la pantalla", "Fit to screen") : label("Ampliar", "Zoom in");
+    const action = active ? label("Ajustar a la pantalla", "Fit to screen") : label("Ampliar detalle", "Zoom to detail");
     describe(magnify, action);
     zoom.ariaLabel = action;
     magnify.setAttribute("aria-pressed", active);
     if (active) {
-      const x = point ? (point.clientX - box.left - box.width / 2) / width + .5 : .5;
-      const y = point ? (point.clientY - box.top - box.height / 2) / height + .5 : .5;
+      detail.hidden = true;
+      const scale = Math.min(2, Math.max(1.15, 2 * box.width / width));
+      zoom.style.width = Math.round(width * scale) + "px";
+      zoom.style.height = Math.round(height * scale) + "px";
+      hd.hidden = !render2x();
       stage.scrollLeft = x * zoom.offsetWidth - stage.clientWidth / 2;
       stage.scrollTop = y * zoom.offsetHeight - stage.clientHeight / 2;
     } else {
       stage.scrollTop = stage.scrollLeft = 0;
+      fitImage();
     }
   }
-  const enlarged = () => stage.classList.contains("zoomed");
+  detail.onclick = event => {
+    if (event.detail && dragged) return;
+    zoom.focus({preventScroll:true});
+    setZoom(true);
+  };
   magnify.onclick = () => setZoom(!enlarged());
   zoom.onclick = event => {
     if (event.detail && dragged) return;
@@ -46,13 +123,13 @@
   };
 
   // Swipe between screenshots, or pan a magnified image with the mouse.
-  zoom.onpointerdown = event => {
+  stage.onpointerdown = event => {
     if (event.button !== 0 || !event.isPrimary) return;
     dragged = false;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop};
-    zoom.setPointerCapture(event.pointerId);
+    (event.target.closest("button") || stage).setPointerCapture(event.pointerId);
   };
-  zoom.onpointermove = event => {
+  stage.onpointermove = event => {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (Math.hypot(dx, dy) > 7) dragged = true;
@@ -61,7 +138,7 @@
       stage.scrollTop = drag.top - dy;
     }
   };
-  zoom.onpointerup = event => {
+  stage.onpointerup = event => {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     drag = null;
@@ -70,7 +147,7 @@
       (dx < 0 ? next : prev).click();
     }
   };
-  zoom.onpointercancel = () => { drag = null; };
+  stage.onpointercancel = () => { drag = null; };
 
   function fullscreenLabel() {
     const active = Boolean(document.fullscreenElement);
@@ -102,7 +179,9 @@
       const thumb = new Image();
       thumb.src = path(key, photo);
       thumb.alt = "";
-      button.append(thumb);
+      const tag = document.createElement("span");
+      tag.textContent = photo.thumb[lang()];
+      button.append(thumb, tag);
       describe(button, (i + 1) + " · " + photo[lang()]);
       button.onclick = () => show(key, i);
       strip.append(button);
@@ -123,10 +202,20 @@
       ? label("Simulación local", "Local simulation")
       : key === "intelligent-finops" ? label("Prueba parcial en AWS", "Partial AWS test")
       : label("Prueba en AWS", "AWS test");
-    gallery("count").textContent = (index + 1) + " / " + count;
+    gallery("series").textContent = seriesLabel(project);
+    gallery("name").textContent = project.project;
+    gallery("heading").textContent = photo.title[lang()];
+    const positionLabel = label("Captura ", "Screenshot ") + number(index + 1) + " / " + number(count);
+    gallery("count").textContent = gallery("position").textContent = positionLabel;
+    gallery("original").title = "PNG · " + photo.width + " × " + photo.height;
+    describe(download, label("Descargar PNG ampliado", "Download upscaled PNG") +
+      " · " + (2 * photo.width) + " × " + (2 * photo.height));
+    releaseBuffer();
+    download.disabled = true;
     gallery("caption").textContent = picture.alt = photo[lang()];
     picture.src = gallery("original").href = path(key, photo);
-    stage.style.setProperty("--ambient", 'url("' + picture.src + '")');
+    if (picture.complete && picture.naturalWidth) download.disabled = false;
+    inset.src = picture.src;
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;
     gallery("ci").href = project.run;
     if (!modal.open || strip.dataset.key !== key) {
@@ -140,16 +229,19 @@
     }
     setZoom(false);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      picture.animate([{opacity:.4, transform:"scale(.99)"}, {opacity:1, transform:"none"}], {duration:215, easing:"ease-out"});
+      zoom.animate([{opacity:.45}, {opacity:1}], {duration:215, easing:"ease-out"});
     }
     history.replaceState(null, "", "#evidence-" + key + (index ? "/" + (index + 1) : ""));
   }
 
   const labels = [];
+  Object.entries(data).sort((a,b) => a[1].series - b[1].series).forEach(([key,project]) => {
+    picker.add(new Option(project.project, key));
+  });
   for (const section of document.querySelectorAll("#services details")) {
     const key = section.id, project = data[key];
     if (!project) continue;
-    picker.add(new Option(project.project, key));
+
     const preview = document.createElement("button");
     preview.className = "evidence-preview";
     preview.setAttribute("aria-haspopup", "dialog");
@@ -161,12 +253,15 @@
     const text = document.createTextNode("");
     const icon = full.querySelector("svg").cloneNode(true);
     title.append(text, icon);
+    const badge = document.createElement("small");
+    badge.className = "preview-series";
     labels.push(() => {
+      badge.textContent = seriesLabel(project);
       const count = project.pictures.length;
       text.data = label("Ver " + count + " capturas", "View " + count + " screenshots");
       preview.ariaLabel = project.project + " · " + text.data;
     });
-    preview.append(thumb, title);
+    preview.append(thumb, badge, title);
     preview.onclick = () => show(key);
     const name = document.createElement("b");
     name.className = "project-name";
@@ -176,14 +271,22 @@
   }
   const translate = () => labels.forEach(update => update());
   new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
-  translate();
   for (const link of document.querySelectorAll("[data-project]")) {
+    const project = data[link.dataset.project];
+    const series = document.createElement("span");
+    series.className = "project-series";
+    link.closest(".project").querySelector(".project-status").append(series);
+    labels.push(() => {
+      series.textContent = seriesLabel(project);
+      link.ariaLabel = label("Ver capturas", "Screenshots") + " · " + project.project + " · " + series.textContent;
+    });
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       show(link.dataset.project);
     };
   }
+  translate();
   open.hidden = false;
   open.onclick = () => show(document.querySelector("#services details[open]")?.id || "secure-cloud-foundation");
   picker.onchange = () => show(picker.value);
@@ -191,6 +294,12 @@
   next.onclick = () => show(picker.value, index + 1);
   modal.onkeydown = event => {
     if (event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (enlarged() && event.key.startsWith("Arrow")) {
+      event.preventDefault();
+      const directions = {ArrowLeft:[-90,0], ArrowRight:[90,0], ArrowUp:[0,-90], ArrowDown:[0,90]};
+      if (directions[event.key]) stage.scrollBy(...directions[event.key]);
+      return;
+    }
     if (event.key === "ArrowRight") next.click();
     if (event.key === "ArrowLeft") prev.click();
     if (event.key.toLowerCase() === "z") magnify.click();
@@ -198,6 +307,7 @@
   };
   close.onclick = () => modal.close();
   modal.onclose = () => {
+    releaseBuffer();
     if (enteredFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (!modal.open && location.hash.startsWith("#evidence-"))
       history.replaceState(null, "", location.pathname + location.search + savedHash);
