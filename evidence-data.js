@@ -64,6 +64,238 @@ window.griffinEvidence = {
         "result": {"value":"42","es":"recursos eliminados","en":"resources removed"},
         "es": "Terraform retiró los recursos de la prueba. La clave de KMS quedó pendiente de eliminación.",
         "en": "Terraform removed the test resources. The KMS key was scheduled for deletion."
+      },
+      {
+        "file": "02-red-vpc.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "VPC",
+          "en": "VPC"
+        },
+        "title": {
+          "es": "Red aislada",
+          "en": "Isolated network"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "VPC",
+          "es": "Red",
+          "en": "Network"
+        },
+        "es": "La VPC separa los recursos de esta prueba en una región.",
+        "en": "The VPC isolates the resources for this single-region test."
+      },
+      {
+        "file": "03-subredes.png",
+        "width": 1568,
+        "height": 626,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Subredes",
+          "en": "Subredes"
+        },
+        "title": {
+          "es": "Subredes",
+          "en": "Subnets"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "6",
+          "es": "subredes en dos zonas",
+          "en": "subnets in two zones"
+        },
+        "es": "Cada zona incluye una subred pública, una de aplicación y otra de datos.",
+        "en": "Each zone has a public, application and data subnet."
+      },
+      {
+        "file": "04-auditoria-cloudtrail.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "CloudTrail",
+          "en": "CloudTrail"
+        },
+        "title": {
+          "es": "Registro de actividad",
+          "en": "Activity logging"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "Trail",
+          "es": "auditoría de la cuenta",
+          "en": "account audit"
+        },
+        "es": "CloudTrail registra eventos de gestión. La captura de S3 permite comprobar la entrega.",
+        "en": "CloudTrail records management events. The S3 screenshot documents delivery."
+      },
+      {
+        "file": "06-bucket-auditoria.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "S3",
+          "en": "S3"
+        },
+        "title": {
+          "es": "Bucket de auditoría",
+          "en": "Audit bucket"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "S3",
+          "es": "destino de los registros",
+          "en": "log destination"
+        },
+        "es": "El bucket almacena los registros que entrega CloudTrail.",
+        "en": "The bucket stores log files delivered by CloudTrail."
+      },
+      {
+        "file": "07-acceso-publico-bloqueado.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Acceso",
+          "en": "Access"
+        },
+        "title": {
+          "es": "Bloqueo de acceso público",
+          "en": "Block Public Access"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "4/4",
+          "es": "bloqueos activos",
+          "en": "controls enabled"
+        },
+        "es": "La prueba verificó los cuatro ajustes de acceso público del bucket.",
+        "en": "The test checked all four public access settings on the bucket."
+      },
+      {
+        "file": "08-clave-cifrado.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "KMS",
+          "en": "KMS"
+        },
+        "title": {
+          "es": "Clave de cifrado",
+          "en": "Encryption key"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "KMS",
+          "es": "cifrado de auditoría",
+          "en": "audit encryption"
+        },
+        "es": "La configuración de la clave complementa la comprobación de rotación en CloudShell.",
+        "en": "The key configuration complements the rotation check in CloudShell."
+      },
+      {
+        "file": "09-alarma.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Alarma",
+          "en": "Alarm"
+        },
+        "title": {
+          "es": "Alarma de tráfico rechazado",
+          "en": "Rejected traffic alarm"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "REJECT",
+          "es": "sin datos suficientes",
+          "en": "insufficient data"
+        },
+        "es": "La alarma se creó sin tráfico de prueba. Queda pendiente comprobar el cambio de estado.",
+        "en": "The alarm was created without test traffic. Its state transition remains unverified."
+      },
+      {
+        "file": "11-sin-buckets.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Cierre",
+          "en": "Final"
+        },
+        "title": {
+          "es": "Revisión tras la eliminación",
+          "en": "Post-cleanup check"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "0",
+          "es": "buckets del proyecto",
+          "en": "project buckets"
+        },
+        "es": "La comprobación final no encontró buckets de esta prueba.",
+        "en": "The final check found no remaining buckets from this test."
       }
     ]
   },
@@ -132,6 +364,122 @@ window.griffinEvidence = {
         "result": {"value":"200","es":"respuesta HTTPS del servicio","en":"HTTPS response from the service"},
         "es": "El servicio aparece activo y el destino del balanceador está disponible. La solicitud desde CloudShell llegó al servicio.",
         "en": "The service is active and the load balancer target is healthy. The request from CloudShell reached the service."
+      },
+      {
+        "file": "03-servicio-ecs.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "ECS",
+          "en": "ECS"
+        },
+        "title": {
+          "es": "Servicio de contenedores",
+          "en": "Container service"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "ECS",
+          "es": "servicio de prueba",
+          "en": "test service"
+        },
+        "es": "El servicio ejecutó una tarea de Fargate durante la prueba manual.",
+        "en": "The service ran one Fargate task during the manual test."
+      },
+      {
+        "file": "05-balanceador.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "ALB",
+          "en": "ALB"
+        },
+        "title": {
+          "es": "Balanceador HTTPS",
+          "en": "HTTPS load balancer"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "ALB",
+          "es": "entrada HTTPS",
+          "en": "HTTPS endpoint"
+        },
+        "es": "La lista también muestra el balanceador de la prueba de contenedores.",
+        "en": "The list also includes the load balancer from the container test."
+      },
+      {
+        "file": "06-imagen-en-ecr.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "ECR",
+          "en": "ECR"
+        },
+        "title": {
+          "es": "Imagen publicada",
+          "en": "Published image"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "ECR",
+          "es": "registro de imágenes",
+          "en": "image registry"
+        },
+        "es": "La imagen se publicó durante la prueba manual. La entrega por OIDC sigue pendiente.",
+        "en": "The image was published during manual testing. OIDC delivery remains untested."
+      },
+      {
+        "file": "07-eliminado-y-comprobado.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Retiro",
+          "en": "Cleanup"
+        },
+        "title": {
+          "es": "Retiro de infraestructura",
+          "en": "Infrastructure cleanup"
+        },
+        "source": {
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
+        },
+        "result": {
+          "value": "43",
+          "es": "recursos eliminados",
+          "en": "resources removed"
+        },
+        "es": "Terraform eliminó los recursos del despliegue de prueba.",
+        "en": "Terraform removed the test deployment resources."
       }
     ]
   },
@@ -200,6 +548,93 @@ window.griffinEvidence = {
         "result": {"value":"ALB","es":"balanceador de aplicaciones activo","en":"active application load balancer"},
         "es": "La consola identifica el balanceador como público y muestra que está configurado para recibir tráfico de Internet.",
         "en": "The console identifies the load balancer as internet-facing and shows its active status."
+      },
+      {
+        "file": "02-servicio-ecs.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "ECS",
+          "en": "ECS"
+        },
+        "title": {
+          "es": "Servicio en ejecución",
+          "en": "Running service"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "2",
+          "es": "tareas de Fargate",
+          "en": "Fargate tasks"
+        },
+        "es": "El servicio mantuvo dos tareas durante la prueba HTTP.",
+        "en": "The service maintained two tasks during the HTTP test."
+      },
+      {
+        "file": "05-registro-ecr.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "ECR",
+          "en": "ECR"
+        },
+        "title": {
+          "es": "Registro de contenedores",
+          "en": "Container registry"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "ECR",
+          "es": "imagen de referencia",
+          "en": "reference image"
+        },
+        "es": "La lista también incluye el repositorio de la prueba DevSecOps.",
+        "en": "The list also includes the DevSecOps test repository."
+      },
+      {
+        "file": "06-eliminado-y-comprobado.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Retiro",
+          "en": "Cleanup"
+        },
+        "title": {
+          "es": "Eliminación y comprobación final",
+          "en": "Cleanup and verification"
+        },
+        "source": {
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
+        },
+        "result": {
+          "value": "50",
+          "es": "recursos eliminados",
+          "en": "resources removed"
+        },
+        "es": "Terraform retiró la infraestructura tras comprobar el servicio.",
+        "en": "Terraform removed the infrastructure after service validation."
       }
     ]
   },
@@ -316,6 +751,151 @@ window.griffinEvidence = {
         "result": {"value":"0","es":"mensajes pendientes","en":"pending messages"},
         "es": "En el momento de la captura, las tres colas de SQS mostraban cero mensajes disponibles y cero en tránsito.",
         "en": "At the time of capture, all three SQS queues showed zero available messages and zero in transit."
+      },
+      {
+        "file": "00-fallos-encontrados.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Fallos",
+          "en": "Errors"
+        },
+        "title": {
+          "es": "Errores del primer despliegue",
+          "en": "Initial deployment errors"
+        },
+        "source": {
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
+        },
+        "result": {
+          "value": "2",
+          "es": "errores corregidos",
+          "en": "issues resolved"
+        },
+        "es": "AWS rechazó una política de SNS y una regla de EventBridge. Se corrigieron antes de repetir la prueba.",
+        "en": "AWS rejected an SNS policy and an EventBridge rule. Both were corrected before the next test."
+      },
+      {
+        "file": "02-panel-en-cloudfront.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Panel",
+          "en": "Web"
+        },
+        "title": {
+          "es": "Panel antes de iniciar sesión",
+          "en": "Dashboard before sign-in"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "CDN",
+          "es": "distribución web",
+          "en": "web delivery"
+        },
+        "es": "CloudFront sirvió la aplicación. La lectura autenticada de alertas sigue pendiente.",
+        "en": "CloudFront served the application. Authenticated alert reads still need testing."
+      },
+      {
+        "file": "03-funciones-lambda.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Lambda",
+          "en": "Lambda"
+        },
+        "title": {
+          "es": "Procesamiento y lectura",
+          "en": "Processing and reads"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "AWS",
+          "es": "funciones Lambda",
+          "en": "Lambda functions"
+        },
+        "es": "Una función procesa las alertas y otra atiende las consultas de la API.",
+        "en": "One function processes findings and a separate function handles API queries."
+      },
+      {
+        "file": "06-auditoria-cloudtrail.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Auditoría",
+          "en": "Audit"
+        },
+        "title": {
+          "es": "Registro de actividad de la cuenta",
+          "en": "Account activity log"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "Trail",
+          "es": "auditoría de AWS",
+          "en": "AWS audit"
+        },
+        "es": "CloudTrail registra la actividad de la cuenta por separado de las alertas de prueba.",
+        "en": "CloudTrail records account activity separately from synthetic findings."
+      },
+      {
+        "file": "07-eliminado-y-comprobado.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Retiro",
+          "en": "Cleanup"
+        },
+        "title": {
+          "es": "Retiro de infraestructura",
+          "en": "Infrastructure cleanup"
+        },
+        "source": {
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
+        },
+        "result": {
+          "value": "82",
+          "es": "recursos eliminados",
+          "en": "resources removed"
+        },
+        "es": "Terraform retiró los recursos de la prueba con alertas ficticias.",
+        "en": "Terraform removed the resources used for the synthetic findings test."
       }
     ]
   },
@@ -384,6 +964,93 @@ window.griffinEvidence = {
         "result": {"value":"USD 146","es":"costo mensual registrado","en":"recorded monthly cost"},
         "es": "La fila de prueba en DynamoDB permite contrastar el costo mensual con el resultado de Athena.",
         "en": "The DynamoDB test record provides a monthly cost to compare with the Athena result."
+      },
+      {
+        "file": "03-buckets.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Buckets",
+          "en": "Buckets"
+        },
+        "title": {
+          "es": "Almacenamiento en S3",
+          "en": "S3 storage"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "S3",
+          "es": "datos y resultados",
+          "en": "data and results"
+        },
+        "es": "Los datos ficticios y los resultados de Athena se guardan por separado.",
+        "en": "Synthetic inputs and Athena results are stored separately."
+      },
+      {
+        "file": "05-cloudfront.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "CDN",
+          "en": "CDN"
+        },
+        "title": {
+          "es": "Distribución de CloudFront",
+          "en": "CloudFront distribution"
+        },
+        "source": {
+          "es": "AWS",
+          "en": "AWS"
+        },
+        "result": {
+          "value": "CDN",
+          "es": "panel de prueba",
+          "en": "test dashboard"
+        },
+        "es": "La distribución se probó por separado del estimador local de costos.",
+        "en": "The distribution was tested separately from the local cost estimator."
+      },
+      {
+        "file": "06-eliminado-y-comprobado.png",
+        "width": 1305,
+        "height": 755,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Retiro",
+          "en": "Cleanup"
+        },
+        "title": {
+          "es": "Eliminación de recursos",
+          "en": "Resource cleanup"
+        },
+        "source": {
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
+        },
+        "result": {
+          "value": "36",
+          "es": "recursos eliminados",
+          "en": "resources removed"
+        },
+        "es": "Se retiraron los recursos creados para las pruebas parciales de FinOps.",
+        "en": "Resources created for the partial FinOps tests were removed."
       }
     ]
   },
@@ -452,6 +1119,35 @@ window.griffinEvidence = {
         "result": {"value":"21/21","es":"pruebas superadas","en":"tests passed"},
         "es": "La ejecución local comprobó la validación de datos, la aprobación y el control de envíos duplicados.",
         "en": "The local run checked input validation, approval and duplicate delivery prevention."
+      },
+      {
+        "file": "01-pausa-y-aprobacion.png",
+        "width": 1698,
+        "height": 1016,
+        "focus": [
+          0.38,
+          0.37
+        ],
+        "detailWidth": 500,
+        "thumb": {
+          "es": "Revisión",
+          "en": "Review"
+        },
+        "title": {
+          "es": "Pausa para revisión humana",
+          "en": "Pause for human review"
+        },
+        "source": {
+          "es": "PowerShell",
+          "en": "PowerShell"
+        },
+        "result": {
+          "value": "1",
+          "es": "aprobación simulada",
+          "en": "simulated approval"
+        },
+        "es": "El flujo local espera la revisión de otra persona antes de simular el envío.",
+        "en": "The local workflow waits for a second reviewer before simulating delivery."
       }
     ]
   }

@@ -24,7 +24,8 @@
   const frame = gallery("frame"), focusBox = gallery("focus");
   const marker = gallery("marker"), highlight = gallery("highlight");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const exportScale = 3;
+  const maxZoom = 3;
+  const highResolution = (key, photo) => "assets/evidence-4k/" + key + "/" + photo.file;
   const number = n => String(n).padStart(2, "0");
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
   const enlarged = () => stage.classList.contains("zoomed");
@@ -34,10 +35,14 @@
 
   // The annotation is a separate layer. It never enters the original or the PNG export.
   function showResult(photo) {
-    const {result, region:[left,top,width,height]} = photo;
+    const {result} = photo;
     gallery("source").textContent = photo.source[lang()];
     gallery("value").textContent = result.value;
     gallery("measure").textContent = result[lang()];
+    highlight.hidden = !photo.region;
+    marker.hidden = !photo.region || highlight.getAttribute("aria-pressed") !== "true";
+    if (!photo.region) return;
+    const [left,top,width,height] = photo.region;
     marker.style.left = left + "%";
     marker.style.top = top + "%";
     marker.style.width = width + "%";
@@ -80,7 +85,7 @@
       effects.push(animation);
       return animation;
     }
-    if (detail.hidden) {
+    if (detail.hidden && selected().region) {
       // Keep the frame filled even when the focal point is near an edge.
       const {region:[x,y,w,h]} = selected();
       const scale = focusScale(selected());
@@ -97,7 +102,7 @@
       pan.onfinish = () => {
         if (current === selection) renderForScreen();
       };
-    } else {
+    } else if (!detail.hidden) {
       // Expand the exact crop from its position in the overview into the reading pane.
       const pane = inset.parentElement;
       const source = focusBox.getBoundingClientRect(), end = pane.getBoundingClientRect();
@@ -130,34 +135,32 @@
     canvas.dataset.sample = key;
     return true;
   }
-  function renderHD(scale) {
-    const {naturalWidth:w, naturalHeight:h} = picture;
-    return draw(hd, w * scale, h * scale, 0, 0, w, h);
-  }
   function renderForScreen(peak = 1) {
+    const key = picker.value;
+    if (data[key].local || !modal.open) return;
     const density = peak * zoom.clientWidth * devicePixelRatio / selected().width;
-    const scale = Math.min(exportScale, Math.ceil(density));
-    const ready = hd.dataset.sample && hd.width >= scale * picture.naturalWidth;
-    hd.hidden = !(density > 1.05 && (ready || renderHD(scale)));
-  }
-  function releaseBuffer() {
-    hd.hidden = true;
-    for (const canvas of [hd, inset]) {
-      canvas.width = canvas.height = 0;
-      delete canvas.dataset.sample;
+    if (enlarged() || density > 1.15) {
+      const src = highResolution(key, selected());
+      if (hd.getAttribute("src") !== src) hd.src = src;
     }
   }
+  hd.onload = () => {
+    hd.hidden = !modal.open || hd.getAttribute("src") !== highResolution(picker.value, selected());
+  };
+  hd.onerror = () => { hd.hidden = true; };
+  function releaseBuffer() {
+    hd.hidden = true;
+    hd.removeAttribute("src");
+    inset.width = inset.height = 0;
+    delete inset.dataset.sample;
+  }
   download.onclick = () => {
-    if (!renderHD(exportScale)) return;
-    const name = "griffin-aws-" + number(data[picker.value].series) + "-" + picker.value + "-" + number(index + 1) + "-" + exportScale + "x.png";
-    hd.toBlob(blob => {
-      if (!blob) return;
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = name;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    }, "image/png");
+    const key = picker.value, photo = selected();
+    const local = data[key].local;
+    const link = document.createElement("a");
+    link.href = local ? path(key, photo) : highResolution(key, photo);
+    link.download = key + "-" + (local ? "" : "4k-") + photo.file;
+    link.click();
   };
 
   // Use spare portrait space for a readable detail from the same screenshot.
@@ -172,7 +175,7 @@
     zoom.style.height = Math.floor(height * ratio) + "px";
     renderForScreen();
     const space = stage.clientHeight - height * ratio;
-    detail.hidden = space < 156 || ratio >= (width / height > 2.2 ? .9 : .7);
+    detail.hidden = !selected().region || space < 156 || ratio >= (width / height > 2.2 ? .9 : .7);
     focusBox.hidden = detail.hidden || reduced.matches;
     if (!detail.hidden) {
       const pane = inset.parentElement;
@@ -182,7 +185,7 @@
       const offset = (center,size,frame) => Math.max(frame-size, Math.min(0, Math.round(frame/2-center*size)));
       const left = offset(focus[0],w,pane.clientWidth), top = offset(focus[1],h,pane.clientHeight);
       // Draw only the visible crop at screen density, without a second full-size bitmap.
-      const dpr = Math.min(exportScale, Math.max(2, devicePixelRatio));
+      const dpr = Math.min(maxZoom, Math.max(2, devicePixelRatio));
       draw(inset, Math.round(pane.clientWidth * dpr), Math.round(pane.clientHeight * dpr),
         -left * width / w, -top * height / h, pane.clientWidth * width / w, pane.clientHeight * height / h);
       focusBox.style.left = -100 * left / w + "%";
@@ -194,7 +197,6 @@
   new ResizeObserver(fitImage).observe(stage);
   picture.onload = () => {
     if (!modal.open) return;
-    download.disabled = false;
     if (enlarged()) renderForScreen();
     else fitImage();
   };
@@ -211,7 +213,7 @@
     magnify.setAttribute("aria-pressed", active);
     if (active) {
       detail.hidden = focusBox.hidden = true;
-      const scale = Math.min(exportScale, Math.max(1.5, 2.5 * zoom.clientWidth / width));
+      const scale = Math.min(maxZoom, Math.max(1.5, 2.5 * zoom.clientWidth / width));
       zoom.style.width = Math.round(width * scale) + "px";
       zoom.style.height = Math.round(height * scale) + "px";
       renderForScreen();
@@ -293,6 +295,7 @@
     data[key].pictures.forEach((photo, i) => {
       const button = document.createElement("button");
       const thumb = new Image();
+      thumb.loading = "lazy";
       thumb.src = path(key, photo);
       thumb.alt = "";
       const tag = document.createElement("span");
@@ -361,14 +364,15 @@
     const positionLabel = label("Captura ", "Screenshot ") + number(index + 1) + " / " + number(count);
     gallery("count").textContent = gallery("position").textContent = positionLabel;
     gallery("original").title = "PNG · " + photo.width + " × " + photo.height;
-    describe(download, label("Descargar PNG ampliado", "Download upscaled PNG") +
-      " · " + (exportScale * photo.width) + " × " + (exportScale * photo.height));
+    download.querySelector("span").textContent = project.local ? "PNG" : "PNG 4K";
+    describe(download, project.local
+      ? label("Descargar PNG original", "Download original PNG")
+      : label("Descargar ampliación 4K", "Download 4K enlargement") +
+        " · 3840 × " + Math.round(3840 * photo.height / photo.width));
     releaseBuffer();
-    download.disabled = true;
     gallery("caption").textContent = photo[lang()];
     picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
     picture.src = gallery("original").href = path(key, photo);
-    if (picture.complete && picture.naturalWidth) download.disabled = false;
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;
     gallery("ci").href = project.run;
     if (!modal.open || strip.dataset.key !== key) {
@@ -380,6 +384,8 @@
       savedHash = location.hash.startsWith("#evidence-") ? "" : location.hash;
       modal.showModal();
     }
+    const activeThumb = strip.children[index];
+    activeThumb.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
     setZoom(false);
     revealPhoto(direction);
     history.replaceState(null, "", "#evidence-" + key + (index ? "/" + (index + 1) : ""));
@@ -429,12 +435,21 @@
     link.closest(".project").querySelector(".project-status").append(series);
     labels.push(() => {
       series.textContent = seriesLabel(project);
-      link.ariaLabel = label("Ver capturas", "Screenshots") + " · " + project.project + " · " + series.textContent;
+      const count = project.pictures.length;
+      link.querySelector("span").textContent = label(count + " capturas", count + " screenshots");
+      link.ariaLabel = link.querySelector("span").textContent + " · " + project.project + " · " + series.textContent;
     });
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       show(link.dataset.project);
+    };
+  }
+  for (const link of document.querySelectorAll(".evidence-list a")) {
+    link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(link.hash.slice("#evidence-".length));
     };
   }
   translate();
