@@ -19,8 +19,11 @@ window.griffinEvidence = {
           "es": "Protección del bucket de auditoría",
           "en": "Audit bucket protection"
         },
-        "es": "S3 muestra los cuatro bloqueos de acceso público activos y el cifrado con AWS KMS.",
-        "en": "S3 shows all four public access blocks enabled and encryption with AWS KMS."
+        "region": [1.25, 35, 29, 6.6],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"4/4","es":"bloqueos de acceso público activos","en":"public access blocks enabled"},
+        "es": "El bucket de auditoría de S3 usa una clave de AWS KMS para cifrar los registros.",
+        "en": "The S3 audit bucket uses an AWS KMS key to encrypt its logs."
       },
       {
         "file": "05-registros-entregados.png",
@@ -36,8 +39,11 @@ window.griffinEvidence = {
           "es": "Entrega de registros de CloudTrail",
           "en": "CloudTrail log delivery"
         },
-        "es": "El listado de S3 muestra los archivos de auditoría y sus fechas de entrega.",
-        "en": "The S3 listing shows the audit files and their delivery timestamps."
+        "region": [1.25, 29, 86.5, 13.2],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"S3","es":"destino de los registros","en":"log destination"},
+        "es": "Las rutas y las fechas de los archivos permiten comprobar cuándo entregó CloudTrail los registros de auditoría.",
+        "en": "The file paths and timestamps show when CloudTrail delivered the audit logs."
       },
       {
         "file": "10-eliminado.png",
@@ -53,8 +59,11 @@ window.griffinEvidence = {
           "es": "Retiro de la infraestructura",
           "en": "Infrastructure cleanup"
         },
-        "es": "Terraform eliminó 42 recursos. La clave de KMS quedó pendiente de eliminación.",
-        "en": "Terraform removed 42 resources. The KMS key was scheduled for deletion."
+        "region": [1.25, 29.4, 31, 27.1],
+        "source": {"es":"Terraform","en":"Terraform"},
+        "result": {"value":"42","es":"recursos eliminados","en":"resources removed"},
+        "es": "Terraform retiró los recursos de la prueba. La clave de KMS quedó pendiente de eliminación.",
+        "en": "Terraform removed the test resources. The KMS key was scheduled for deletion."
       }
     ]
   },
@@ -78,8 +87,11 @@ window.griffinEvidence = {
           "es": "Filtrado de solicitudes con AWS WAF",
           "en": "AWS WAF request filtering"
         },
-        "es": "La petición normal recibió HTTP 200. WAF bloqueó la petición con una cabecera Host falsa y devolvió HTTP 403.",
-        "en": "The normal request returned HTTP 200. WAF blocked the request with a spoofed Host header and returned HTTP 403."
+        "region": [2.15, 32.8, 59, 6.4],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"403","es":"respuesta de AWS WAF al bloqueo","en":"AWS WAF block response"},
+        "es": "La petición normal recibió HTTP 200. AWS WAF bloqueó la petición de prueba con una cabecera Host falsa.",
+        "en": "The normal request returned HTTP 200. AWS WAF blocked the test request with a spoofed Host header."
       },
       {
         "file": "04-cortafuegos-waf.png",
@@ -95,8 +107,11 @@ window.griffinEvidence = {
           "es": "Control de acceso web",
           "en": "Web access control"
         },
-        "es": "La consola de AWS WAF muestra la lista de control de acceso web del entorno de prueba.",
-        "en": "The AWS WAF console lists the web access control list for the test environment."
+        "region": [17.3, 41.5, 19, 13.8],
+        "source": {"es":"AWS WAF","en":"AWS WAF"},
+        "result": {"value":"1","es":"lista de control de acceso web","en":"web access control list"},
+        "es": "La consola muestra la lista de control de acceso del entorno de prueba. La captura de tráfico muestra el efecto de la regla.",
+        "en": "The console lists the web ACL for the test environment. The traffic screenshot shows the rule in action."
       },
       {
         "file": "01-despliegue.png",
@@ -112,8 +127,11 @@ window.griffinEvidence = {
           "es": "Comprobaciones del despliegue",
           "en": "Deployment checks"
         },
-        "es": "El servicio figura como activo, el destino está disponible y la consulta HTTPS desde CloudShell devolvió 200.",
-        "en": "The service was active, the target was healthy and the HTTPS request from CloudShell returned 200."
+        "region": [2.15, 35.7, 42, 15.6],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"200","es":"respuesta HTTPS del servicio","en":"HTTPS response from the service"},
+        "es": "El servicio aparece activo y el destino del balanceador está disponible. La solicitud desde CloudShell llegó al servicio.",
+        "en": "The service is active and the load balancer target is healthy. The request from CloudShell reached the service."
       }
     ]
   },
@@ -137,8 +155,11 @@ window.griffinEvidence = {
           "es": "Disponibilidad del servicio",
           "en": "Service availability"
         },
-        "es": "Los dos destinos de Fargate estaban disponibles. Las rutas /health y /ready respondieron con HTTP 200.",
-        "en": "Both Fargate targets were healthy. The /health and /ready endpoints returned HTTP 200."
+        "region": [2.1, 47.7, 43.5, 15.4],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"2/2","es":"destinos disponibles","en":"healthy targets"},
+        "es": "Las rutas /health y /ready respondieron con HTTP 200. La ruta inexistente devolvió 404.",
+        "en": "Both /health and /ready returned HTTP 200. A request for a missing path returned 404."
       },
       {
         "file": "03-tareas-saludables.png",
@@ -154,8 +175,11 @@ window.griffinEvidence = {
           "es": "Tareas en ejecución",
           "en": "Running tasks"
         },
-        "es": "Amazon ECS muestra dos tareas en ejecución y ambas superaron los controles de estado.",
-        "en": "The Amazon ECS task list shows both application tasks running."
+        "region": [41.7, 65.1, 49.6, 13.6],
+        "source": {"es":"Amazon ECS","en":"Amazon ECS"},
+        "result": {"value":"2/2","es":"tareas en buen estado","en":"healthy tasks"},
+        "es": "Las dos tareas de la aplicación estaban en ejecución y superaron los controles de estado de Amazon ECS.",
+        "en": "Both application tasks were running and passed their Amazon ECS health checks."
       },
       {
         "file": "04-balanceador.png",
@@ -171,8 +195,11 @@ window.griffinEvidence = {
           "es": "Entrada de tráfico al servicio",
           "en": "Service traffic entry point"
         },
-        "es": "El balanceador de aplicaciones aparece activo y configurado para recibir tráfico de Internet.",
-        "en": "The application load balancer is active and configured to receive internet traffic."
+        "region": [18.3, 32, 43.5, 9.4],
+        "source": {"es":"Amazon EC2","en":"Amazon EC2"},
+        "result": {"value":"ALB","es":"balanceador de aplicaciones activo","en":"active application load balancer"},
+        "es": "La consola identifica el balanceador como público y muestra que está configurado para recibir tráfico de Internet.",
+        "en": "The console identifies the load balancer as internet-facing and shows its active status."
       }
     ]
   },
@@ -196,8 +223,11 @@ window.griffinEvidence = {
           "es": "Reintentos y aislamiento entre clientes",
           "en": "Retries and tenant isolation"
         },
-        "es": "El simulador detectó el reintento duplicado y rechazó la tarea de otro cliente y la del cliente inactivo.",
-        "en": "The simulator flagged the retry as a duplicate and rejected jobs for a different tenant and an inactive tenant."
+        "region": [0.55, 26.2, 35, 17.6],
+        "source": {"es":"PowerShell","en":"PowerShell"},
+        "result": {"value":"1","es":"reintento duplicado detectado","en":"duplicate retry detected"},
+        "es": "El simulador también rechazó una tarea de otro cliente y otra de un cliente inactivo.",
+        "en": "The simulator also rejected a job belonging to a different tenant and a job from an inactive tenant."
       },
       {
         "file": "02-pruebas.png",
@@ -213,8 +243,11 @@ window.griffinEvidence = {
           "es": "Pruebas de contratos y reintentos",
           "en": "Contract and retry tests"
         },
-        "es": "Las 11 pruebas de esta ejecución local finalizaron sin errores.",
-        "en": "All 11 tests in this local run passed."
+        "region": [0.45, 61.2, 21.3, 14.8],
+        "source": {"es":"PowerShell","en":"PowerShell"},
+        "result": {"value":"11/11","es":"pruebas superadas","en":"tests passed"},
+        "es": "La ejecución local comprobó los contratos, los reintentos y el aislamiento entre clientes.",
+        "en": "The local run checked contracts, retries and tenant isolation."
       }
     ]
   },
@@ -238,8 +271,11 @@ window.griffinEvidence = {
           "es": "Recepción de alertas de seguridad",
           "en": "Security alert ingestion"
         },
-        "es": "Las nueve alertas de prueba llegaron a DynamoDB. La cola de errores quedó vacía.",
-        "en": "All nine test alerts reached DynamoDB. The dead-letter queue remained empty."
+        "region": [2.15, 42, 45.7, 8.7],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"9/9","es":"alertas guardadas en DynamoDB","en":"alerts stored in DynamoDB"},
+        "es": "EventBridge reconoció el evento de prueba y la cola de errores quedó vacía.",
+        "en": "EventBridge matched the test event and the dead-letter queue was empty."
       },
       {
         "file": "05-hallazgos-en-dynamodb.png",
@@ -255,8 +291,11 @@ window.griffinEvidence = {
           "es": "Registro de hallazgos",
           "en": "Stored findings"
         },
-        "es": "La consulta a la tabla de DynamoDB devolvió los nueve registros del ejercicio.",
-        "en": "The DynamoDB query returned all nine records from the test."
+        "region": [42.45, 57.4, 39.6, 15.1],
+        "source": {"es":"DynamoDB","en":"DynamoDB"},
+        "result": {"value":"9","es":"registros devueltos","en":"records returned"},
+        "es": "La consulta de DynamoDB devolvió tantos registros como alertas se enviaron durante la prueba.",
+        "en": "The number of records returned by DynamoDB matched the number of alerts sent in the test."
       },
       {
         "file": "04-colas-sqs.png",
@@ -272,8 +311,11 @@ window.griffinEvidence = {
           "es": "Estado de las colas de Amazon SQS",
           "en": "Amazon SQS queue status"
         },
-        "es": "Las tres colas muestran cero mensajes disponibles y cero en tránsito en el momento de la captura.",
-        "en": "All three queues showed zero available messages and zero in transit at the time of capture."
+        "region": [62.6, 31.3, 28.8, 20.5],
+        "source": {"es":"Amazon SQS","en":"Amazon SQS"},
+        "result": {"value":"0","es":"mensajes pendientes","en":"pending messages"},
+        "es": "En el momento de la captura, las tres colas de SQS mostraban cero mensajes disponibles y cero en tránsito.",
+        "en": "At the time of capture, all three SQS queues showed zero available messages and zero in transit."
       }
     ]
   },
@@ -297,8 +339,11 @@ window.griffinEvidence = {
           "es": "Conciliación de costos en AWS",
           "en": "AWS cost reconciliation"
         },
-        "es": "Athena y DynamoDB coincidieron en USD 146 en la prueba. El monitor de anomalías no se pudo crear.",
-        "en": "Athena and DynamoDB both reported USD 146 in the test. The anomaly monitor could not be created."
+        "region": [2, 48.8, 37.3, 6.3],
+        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "result": {"value":"USD 146","es":"costo de prueba conciliado","en":"reconciled test cost"},
+        "es": "Athena y DynamoDB devolvieron el mismo importe. La prueba fue parcial porque no se pudo crear el monitor de anomalías.",
+        "en": "Athena and DynamoDB returned the same amount. The test was partial because the anomaly monitor could not be created."
       },
       {
         "file": "02-panel-en-cloudfront.png",
@@ -314,8 +359,11 @@ window.griffinEvidence = {
           "es": "Proyección mensual de costos",
           "en": "Monthly cost forecast"
         },
-        "es": "El panel contrasta USD 146 de costo mensual con USD 68 de ahorro potencial en el escenario simulado.",
-        "en": "The dashboard compares a monthly cost of USD 146 with potential savings of USD 68 in the simulated scenario."
+        "region": [31.2, 36.5, 49.5, 18.6],
+        "source": {"es":"FinOps","en":"FinOps"},
+        "result": {"value":"USD 68","es":"ahorro mensual estimado","en":"estimated monthly savings"},
+        "es": "El panel calcula el ahorro potencial sobre un costo mensual simulado de USD 146.",
+        "en": "The dashboard estimates potential savings against a simulated monthly cost of USD 146."
       },
       {
         "file": "04-datos-dynamodb.png",
@@ -331,8 +379,11 @@ window.griffinEvidence = {
           "es": "Importe guardado en DynamoDB",
           "en": "Amount stored in DynamoDB"
         },
-        "es": "La fila de prueba registra USD 146 como costo mensual para comparar con el resultado de Athena.",
-        "en": "The test row records USD 146 in monthly costs for comparison with the Athena result."
+        "region": [59.8, 78.7, 28, 13.4],
+        "source": {"es":"DynamoDB","en":"DynamoDB"},
+        "result": {"value":"USD 146","es":"costo mensual registrado","en":"recorded monthly cost"},
+        "es": "La fila de prueba en DynamoDB permite contrastar el costo mensual con el resultado de Athena.",
+        "en": "The DynamoDB test record provides a monthly cost to compare with the Athena result."
       }
     ]
   },
@@ -356,8 +407,11 @@ window.griffinEvidence = {
           "es": "Control de envíos duplicados",
           "en": "Duplicate delivery prevention"
         },
-        "es": "Al procesar dos veces la misma consulta se mantuvieron un contacto y un solo envío simulado.",
-        "en": "Processing the same inquiry twice left one contact and one simulated delivery."
+        "region": [29, 19.1, 38, 15.6],
+        "source": {"es":"PowerShell","en":"PowerShell"},
+        "result": {"value":"1","es":"envío simulado tras dos intentos","en":"simulated delivery after two attempts"},
+        "es": "La segunda ejecución de la misma consulta mantuvo un único contacto y evitó duplicar el envío.",
+        "en": "Running the same inquiry a second time kept a single contact and avoided a duplicate delivery."
       },
       {
         "file": "04-informe.png",
@@ -373,8 +427,11 @@ window.griffinEvidence = {
           "es": "Seguimiento de la propuesta",
           "en": "Proposal tracking"
         },
-        "es": "El informe local muestra un contacto, una propuesta, un envío simulado y un seguimiento.",
-        "en": "The local report shows one contact, one proposal, one simulated delivery and one follow-up."
+        "region": [6.3, 30.2, 68, 16.2],
+        "source": {"es":"Informe local","en":"Local report"},
+        "result": {"value":"1","es":"propuesta en seguimiento","en":"proposal tracked"},
+        "es": "El informe de la simulación vincula un contacto con una propuesta, un envío simulado y un seguimiento.",
+        "en": "The local report links one contact to one proposal, one simulated delivery and one follow-up."
       },
       {
         "file": "03-pruebas.png",
@@ -390,8 +447,11 @@ window.griffinEvidence = {
           "es": "Validación del flujo de ventas",
           "en": "Sales workflow validation"
         },
-        "es": "Las 21 pruebas de esta ejecución local finalizaron sin errores.",
-        "en": "All 21 tests in this local run passed."
+        "region": [0.45, 72, 21, 10.8],
+        "source": {"es":"PowerShell","en":"PowerShell"},
+        "result": {"value":"21/21","es":"pruebas superadas","en":"tests passed"},
+        "es": "La ejecución local comprobó la validación de datos, la aprobación y el control de envíos duplicados.",
+        "en": "The local run checked input validation, approval and duplicate delivery prevention."
       }
     ]
   }

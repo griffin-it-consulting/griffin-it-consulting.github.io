@@ -22,13 +22,33 @@
   const detail = gallery("detail"), inset = gallery("crop");
   const advance = gallery("continue");
   const frame = gallery("frame"), focusBox = gallery("focus");
+  const marker = gallery("marker"), highlight = gallery("highlight");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const exportScale = 3;
   const number = n => String(n).padStart(2, "0");
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
   const enlarged = () => stage.classList.contains("zoomed");
   const selected = () => data[picker.value].pictures[index];
-  const focusScale = ({width, detailWidth}) => Math.min(1.55, Math.max(1.16, .55 * width / detailWidth));
+  const focusScale = ({width, detailWidth, region}) =>
+    Math.min(1.55, .96 * 100 / region[2], Math.max(1.16, .55 * width / detailWidth));
+
+  // The annotation is a separate layer. It never enters the original or the PNG export.
+  function showResult(photo) {
+    const {result, region:[left,top,width,height]} = photo;
+    gallery("source").textContent = photo.source[lang()];
+    gallery("value").textContent = result.value;
+    gallery("measure").textContent = result[lang()];
+    marker.style.left = left + "%";
+    marker.style.top = top + "%";
+    marker.style.width = width + "%";
+    marker.style.height = height + "%";
+    highlight.title = label("Resaltar resultado en la captura", "Highlight result in screenshot");
+  }
+  highlight.onclick = () => {
+    marker.hidden = !marker.hidden;
+    highlight.setAttribute("aria-pressed", !marker.hidden);
+    if (!marker.hidden && enlarged()) setZoom(false);
+  };
 
   // A single pass per selection. Keep the original image and manual zoom independent.
   let selection = 0;
@@ -62,11 +82,11 @@
     }
     if (detail.hidden) {
       // Keep the frame filled even when the focal point is near an edge.
-      const {focus} = selected();
+      const {region:[x,y,w,h]} = selected();
       const scale = focusScale(selected());
       renderForScreen(scale);
       const shift = (center, axis) => 100 * Math.max(1 - scale, Math.min(0, axis - scale * center));
-      const target = "translate(" + shift(focus[0], .5) + "%," + shift(focus[1], .47) + "%) scale(" + scale + ")";
+      const target = "translate(" + shift((x+w/2)/100, .5) + "%," + shift((y+h/2)/100, .47) + "%) scale(" + scale + ")";
       const rest = "translate(0%,0%) scale(1)";
       const pan = animate(frame, [
         {transform:rest, easing:glide},
@@ -84,14 +104,14 @@
       const dx = source.x + source.width / 2 - end.x - end.width / 2;
       const dy = source.y + source.height / 2 - end.y - end.height / 2;
       const from = "translate(" + dx + "px," + dy + "px) scale(" + source.width / end.width + ")";
-      animate(focusBox, [{opacity:0},{opacity:1, offset:.12},{opacity:1, offset:.79},{opacity:0}], 3300, 190, "linear");
       animate(pane, [{transform:from, opacity:0},{opacity:1, offset:.3},{transform:"none", opacity:1}], 780, 470, glide);
       animate(detail.firstElementChild, [{opacity:0},{opacity:1}], 350, 740);
     }
     const offset = direction ? (direction * 22) + "px,0" : "0,10px";
     animate(zoom, [{opacity:.3, transform:"translate(" + offset + ")"},{opacity:1, transform:"none"}], 390);
-    for (const [i, id] of ["heading","caption"].entries()) {
-      animate(gallery(id), [{opacity:0, transform:"translateY(7px)"},{opacity:1, transform:"none"}], 360, 50 + 65*i);
+    if (!marker.hidden) animate(marker, [{opacity:0},{opacity:1}], 380, 260);
+    for (const [i, id] of ["heading","value","measure","caption"].entries()) {
+      animate(gallery(id), [{opacity:.25, transform:"translateY(5px)"},{opacity:1, transform:"none"}], 320, 40 + 32*i);
     }
   }
 
@@ -152,7 +172,7 @@
     zoom.style.height = Math.floor(height * ratio) + "px";
     renderForScreen();
     const space = stage.clientHeight - height * ratio;
-    detail.hidden = space < 156 || ratio >= .7;
+    detail.hidden = space < 156 || ratio >= (width / height > 2.2 ? .9 : .7);
     focusBox.hidden = detail.hidden || reduced.matches;
     if (!detail.hidden) {
       const pane = inset.parentElement;
@@ -277,8 +297,10 @@
       thumb.alt = "";
       const tag = document.createElement("span");
       tag.textContent = photo.thumb[lang()];
+      tag.dataset.title = photo.title[lang()];
+      tag.dataset.number = number(i+1);
       button.append(thumb, tag);
-      describe(button, (i + 1) + " · " + photo[lang()]);
+      describe(button, number(i + 1) + " · " + photo.title[lang()]);
       button.onclick = () => show(key, i);
       strip.append(button);
     });
@@ -327,6 +349,8 @@
     describe(close, label("Cerrar", "Close"));
     updateNavigation(count);
     fullscreenLabel();
+    modal.dataset.scope = project.local ? "local" : key === "intelligent-finops" ? "partial" : "aws";
+    showResult(photo);
     gallery("scope").textContent = project.local
       ? label("Simulación local", "Local simulation")
       : key === "intelligent-finops" ? label("Prueba parcial en AWS", "Partial AWS test")
@@ -341,7 +365,8 @@
       " · " + (exportScale * photo.width) + " × " + (exportScale * photo.height));
     releaseBuffer();
     download.disabled = true;
-    gallery("caption").textContent = picture.alt = photo[lang()];
+    gallery("caption").textContent = photo[lang()];
+    picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
     picture.src = gallery("original").href = path(key, photo);
     if (picture.complete && picture.naturalWidth) download.disabled = false;
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;

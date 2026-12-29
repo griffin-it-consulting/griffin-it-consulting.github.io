@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=26">
+  <link rel="stylesheet" href="griffin.css?v=27">
   <script defer src="griffin.js?v=16"></script>
-  <script defer src="evidence-data.js?v=4"></script>
-  <script defer src="evidence.js?v=8"></script>
+  <script defer src="evidence-data.js?v=5"></script>
+  <script defer src="evidence.js?v=9"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -870,8 +870,12 @@
     <div class="cinema-bar">
       <img class="cinema-brand" src="assets/griffin.png" alt="" width="38" height="38">
       <div class="cinema-project">
-        <label id="gallery-title" for="gallery-project"><span id="gallery-scope"></span></label>
+        <label id="gallery-title" for="gallery-project">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <b id="gallery-series"></b>
+        </label>
         <select id="gallery-project"></select>
+        <span id="gallery-name" class="sr-only"></span>
       </div>
       <div class="gallery-links">
         <a id="gallery-original" target="_blank" rel="noopener" data-es="Original ↗">Original ↗</a>
@@ -897,6 +901,7 @@
         <span id="gallery-frame">
           <img id="gallery-image" draggable="false" alt="">
           <canvas id="gallery-render" aria-hidden="true" hidden></canvas>
+          <span id="gallery-marker" aria-hidden="true"></span>
           <span id="gallery-focus" aria-hidden="true"></span>
         </span>
       </button>
@@ -907,14 +912,24 @@
     </div>
     <button class="cinema-action" id="gallery-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/><path class="series-step" d="m21 5-7 7 7 7"/></svg></button>
     <button class="cinema-action" id="gallery-next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/><path class="series-step" d="m3 5 7 7-7 7"/></svg></button>
-    <div class="cinema-caption" aria-live="polite" aria-atomic="true">
-      <div class="gallery-meta">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-        <b id="gallery-series"></b><span id="gallery-name"></span>
+    <div class="cinema-caption">
+      <div class="gallery-brief" aria-live="polite" aria-atomic="true">
+        <div class="gallery-meta">
+          <span id="gallery-scope"></span><span id="gallery-source"></span>
+        </div>
+        <h2 id="gallery-heading"></h2>
+        <div class="gallery-result">
+          <strong id="gallery-value"></strong>
+          <span id="gallery-measure"></span>
+        </div>
+        <p id="gallery-caption"></p>
+        <span id="gallery-position" class="sr-only"></span>
       </div>
-      <h2 id="gallery-heading"></h2>
-      <p id="gallery-caption"></p>
-      <span id="gallery-position" class="sr-only"></span>
+      <button id="gallery-highlight" type="button" aria-pressed="true" aria-controls="gallery-marker">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="3.5"/></svg>
+        <span data-es="Resaltar resultado">Highlight result</span>
+        <i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="cinema-reel">
       <div class="reel-heading">
