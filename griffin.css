@@ -401,13 +401,19 @@ form a{margin:auto}
 .cinema-reel{grid-area:reel;padding-right:var(--edge);gap:10px}
 .reel-heading{color:#c6cdd6;gap:12px;font-size:.67rem;white-space:nowrap;min-height:20px}
 #gallery-continue{
-  position:relative;gap:6px;letter-spacing:0;font-size:.8rem;font-weight:560;
+  position:relative;gap:10px;letter-spacing:-.01em;font-size:.86rem;line-height:1.25;text-align:left;
   color:var(--gold);border-radius:4px
 }
-#gallery-continue::before{content:"";position:absolute;inset:-13px -4px -8px}
-#gallery-continue svg{width:17px;height:17px;transition:transform .2s}
+#gallery-continue small{display:block;font-size:.63rem;font-weight:580;letter-spacing:.09em;text-transform:uppercase}
+#gallery-continue strong{display:block;font-weight:570;margin-top:3px;color:var(--ink)}
+#gallery-continue::before{content:"";position:absolute;inset:-6px -4px}
+#gallery-continue svg{width:19px;height:19px;transition:transform .2s}
 #gallery-continue:is(:hover,:focus-visible){color:#ffdfa6}
+#gallery-continue:is(:hover,:focus-visible) strong{color:inherit}
 #gallery-continue:is(:hover,:focus-visible) svg{transform:translateX(3px)}
+@media(min-width:791px) and (min-height:511px){
+  .cinema-reel:has(#gallery-continue:not([hidden])){padding-block:clamp(7px,2.35vh - 7px,21px)}
+}
 #gallery-strip{gap:clamp(10px,1vw,18px)}
 #gallery-strip button{width:clamp(92px,8vw,145px);flex-direction:column;gap:6px;align-items:start;font-size:.75rem;color:#aeb7c6;letter-spacing:-.01em}
 #gallery-strip img{width:100%;aspect-ratio:2.05;object-fit:cover;object-position:left center;opacity:.62;border:1px solid #ffffff30;border-radius:6px;transition:opacity .2s,border-color .2s}
@@ -460,7 +466,13 @@ form a{margin:auto}
   .reel-heading::before{content:"";flex:1;height:1px;background:#ffffff1c}
   .reel-heading:has(#gallery-continue:not([hidden])){margin-inline:calc(var(--edge) - 50px)}
   .reel-heading:has(#gallery-continue:not([hidden]))::before{display:none}
-  #gallery-continue{font-size:.78rem}
+  #gallery-continue{font-size:.8rem;gap:7px}
+  #gallery-continue small{font-size:.59rem}
+}
+@media(max-width:355px) and (orientation:portrait){
+  .reel-heading{gap:6px;font-size:.56rem;letter-spacing:.04em}
+  #gallery-continue{font-size:.72rem;gap:5px}
+  #gallery-continue svg{width:16px}
 }
 @media(max-height:510px) and (orientation:landscape){
   #gallery[open]{--edge:12px;--rail:46px;grid-template-rows:auto minmax(105px,1fr) auto}
@@ -479,6 +491,8 @@ form a{margin:auto}
   .cinema-reel{gap:6px}
   .reel-heading{gap:7px;min-height:16px}
   #gallery-continue{font-size:.71rem;gap:4px}
+  #gallery-continue small{font-size:.55rem}
+  #gallery-continue strong{margin-top:1px}
   #gallery-continue::before{inset:-7px -3px -5px}
   .gallery-links{order:0;flex-basis:auto;margin:0 6px 0 0;border:none;gap:10px;font-size:.68rem}
 }

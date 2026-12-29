@@ -303,7 +303,8 @@
       : label("Captura anterior", "Previous screenshot"));
     describe(next, last ? destination : label("Captura siguiente", "Next screenshot"));
     advance.hidden = !last;
-    advance.firstElementChild.textContent = title;
+    gallery("continue-label").textContent = title;
+    gallery("continue-name").textContent = after.project;
     describe(advance, destination);
   }
   function stepBy(step) {
