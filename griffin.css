@@ -369,6 +369,12 @@ form a{margin:auto}
 }
 #gallery-zoom::after,.detail-window::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff21;pointer-events:none}
 #gallery-zoom:focus-visible{outline-offset:-3px}
+#gallery-stage[aria-busy=true] > button{opacity:0}
+#gallery-frame{position:relative;display:block;width:100%;height:100%;transform-origin:0 0;pointer-events:none;overflow:hidden}
+#gallery-focus{
+  position:absolute;opacity:0;border-radius:4px;
+  box-shadow:inset 0 0 0 1.5px #f4cf8e,0 0 0 100vmax #03081070;
+}
 #gallery-image,#gallery-render{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
 #gallery-render{position:absolute;inset:0;pointer-events:none}
 #gallery-stage.zoomed{overflow:auto;overscroll-behavior:contain;touch-action:auto;align-items:normal;justify-content:normal;scrollbar-width:thin;scrollbar-color:#687484 #0a0e16}
@@ -519,6 +525,23 @@ h2{font-weight:560;font-size:clamp(1.6rem,2.35vw,2.12rem);letter-spacing:-.047em
 .project:hover{transform:translateY(-2px);border-color:#b49a6b91;box-shadow:0 8px 27px #0003}
 .flow{flex:none;display:block;width:100%;height:auto;max-height:168px;border-bottom:1px solid #ffffff0d;background:radial-gradient(ellipse at 50% 64%,#d8b4740e,transparent 74%),#0e131a}
 .flow .symbol{filter:drop-shadow(0px 1px 5px #ebba6026)}
+@media(prefers-reduced-motion:no-preference){
+  .flow.tracing .signal{
+    stroke-dasharray:10 240;filter:drop-shadow(0 0 3px #ffc567);
+    animation:signal 1.8s var(--start) linear;
+  }
+  .flow.tracing .symbol{animation:node-lift .85s calc(var(--start) + var(--step,0s)) ease-in-out}
+  .flow > g:nth-last-of-type(2){--step:.54s}
+  .flow > g:last-of-type{--step:1.24s}
+  @keyframes signal{
+    0%{opacity:0;stroke-dashoffset:0}
+    20%,80%{opacity:1}
+    100%{opacity:0;stroke-dashoffset:-220}
+  }
+  @keyframes node-lift{
+    48%{translate:0 -4px;stroke:#ffedbc;filter:drop-shadow(0 0 6px #f7c776aa)}
+  }
+}
 .project-status{margin:19px 21px 0;gap:8px;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;font-weight:580;color:#adc6bd}
 .project-status i{width:6px;height:6px;background:#7ac7a5;box-shadow:0 0 0 3px #7ac7a513;border-radius:50%}
 .partial{color:#dbc08c}.partial i{background:#dfba7c;box-shadow:0 0 0 3px #dfba7c11}

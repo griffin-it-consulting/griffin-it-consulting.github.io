@@ -149,6 +149,16 @@
       inView = entry.intersectionRatio >= 0.45;
       schedule();
     }, {threshold:0.45}).observe(track);
+    // Trace each diagram once as it comes into view, including after a swipe.
+    const diagrams = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const entry of entries) {
+        const visible = entry.intersectionRatio >= .7;
+        if (visible) entry.target.style.setProperty("--start", (120 + 250 * order++) + "ms");
+        entry.target.classList.toggle("tracing", visible);
+      }
+    }, {threshold:.7});
+    for (const diagram of track.querySelectorAll(".flow")) diagrams.observe(diagram);
     document.addEventListener("visibilitychange", schedule);
     const modals = new MutationObserver(schedule);
     document.querySelectorAll("dialog").forEach(el => modals.observe(el, {attributeFilter:["open"]}));
