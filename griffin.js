@@ -8,7 +8,7 @@
   const labels = [...document.querySelectorAll("[data-es]")].map(el => [el, el.textContent]);
   const evidenceLinks = [...document.querySelectorAll("[data-es-url]")].map(el => [el, el.href]);
   const requested = params.get("lang");
-  const initial = ["es","en"].includes(requested) ? requested : navigator.language.startsWith("es") ? "es" : "en";
+  const initial = requested === "es" ? "es" : "en";
 
   function translate(lang) {
     const es = lang === "es";

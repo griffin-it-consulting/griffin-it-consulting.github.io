@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 350" fill="none">
+  <defs>
+    <linearGradient id="lid" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#49576a"/><stop offset="1" stop-color="#161e2a"/>
+    </linearGradient>
+    <linearGradient id="front">
+      <stop stop-color="#283647"/><stop offset="1" stop-color="#101824"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#5a462c"/><stop offset=".48" stop-color="#332b21"/><stop offset="1" stop-color="#18181a"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#eabd75" stop-opacity=".27"/><stop offset="1" stop-color="#dfaa6d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+    <mask id="falloff"><ellipse cx="206" cy="235" rx="235" ry="135" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="68" height="34" patternUnits="userSpaceOnUse" x="0" y="0">
+      <path d="m0 0 68 34m0-34L0 34" stroke="#c0cde0" opacity=".2"/>
+      <circle cx="34" cy="17" r="1.4" fill="#e8ce96" opacity=".48"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <g id="task" stroke-linejoin="round">
+      <path d="M0 0 104 52v29L0 29Z" fill="url(#front)" stroke="#75849a"/>
+      <path d="M104 81V52L208 0v29Z" fill="#141e2c" stroke="#67768a"/>
+      <path d="M0 0 104-52 208 0 104 52Z" fill="url(#lid)" stroke="#a5aeb9"/>
+      <path d="M18 0 104-43 190 0 104 43Z" stroke="#a8b8d2" opacity=".35"/>
+      <path d="M11 19 56 41.5" stroke-width="3" stroke-linecap="round" stroke="#72829a"/>
+      <path d="M119 60 177 31" stroke-width="3" stroke-dasharray="2 4" stroke="#485972"/>
+      <circle cx="89" cy="59" r="5" fill="#65dba5" filter="url(#glow)"/>
+      <circle cx="89" cy="59" r="2.4" fill="#95edcf"/>
+      <circle cx="80" cy="54.5" r="2.4" fill="#95edcf"/>
+    </g>
+  </defs>
+  <rect width="480" height="350" fill="url(#grid)" mask="url(#falloff)"/>
+  <path d="m63 239 140-70 140 70-140 70z" stroke="#ccb589" stroke-opacity=".36" stroke-dasharray="4 6"/>
+  <path d="m83 239 120-60 120 60-120 60z" fill="#080c13" stroke="#526174"/>
+  <use xlink:href="#task" x="99" y="205"/>
+  <use xlink:href="#task" x="99" y="159"/>
+  <ellipse cx="203" cy="142" rx="149" ry="90" fill="url(#halo)"/>
+  <g stroke="#ebca91" stroke-dasharray="3 5" opacity=".55"><path d="M99 106v53m208-53v53M203 158v53M203 53v54"/></g>
+  <g transform="translate(99 76)" stroke="#efc47d" stroke-linejoin="round">
+    <path d="M0 0 104 52v29L0 29Z" fill="#3e3223"/>
+    <path d="M104 81V52L208 0v29Z" fill="#2b251f"/>
+    <path d="M0 0 104-52 208 0 104 52Z" fill="url(#gold)"/>
+    <path d="M18 0 104-43 190 0 104 43Z" stroke-opacity=".5"/>
+    <g stroke-width="3" stroke-linecap="round">
+      <path d="M11 19 56 41.5" opacity=".65"/>
+      <path d="M119 60 177 31" stroke-dasharray="2 4" opacity=".47"/>
+      <path d="m89-7.5 30 15m0-15-30 15" stroke="#ffdfaa"/>
+    </g>
+    <g fill="#ffe1a5"><circle cx="89" cy="59" r="2.3"/><circle cx="80" cy="54.5" r="2.3"/></g>
+  </g>
+  <path d="M286 101 343 72H365" stroke="#eac589"/>
+  <circle cx="286" cy="101" r="3" fill="#ffde9c"/>
+  <path d="M286 211 339 184H365" stroke="#94a3b7"/>
+  <circle cx="286" cy="211" r="3" fill="#c1cddd"/>
+  <path d="M64 205H38m26-46H38m8 0v46" stroke="#9caec8" opacity=".44"/>
+</svg>

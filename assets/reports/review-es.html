@@ -3,71 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ejemplo de una decisión de capacidad en AWS con una comparación de costos, criterios de aceptación y un plan de reversión.">
-  <title>¿Conviene ampliar la capacidad de una API en hora punta? | Griffin IT Consulting</title>
+  <meta name="theme-color" content="#090c11">
+  <meta name="description" content="Compara tres opciones de capacidad en Amazon ECS, calcula el costo mensual y revisa los criterios para autorizar el piloto.">
+  <title>¿Conviene aumentar la capacidad de la API en hora punta? | Griffin IT Consulting</title>
   <link rel="icon" href="../griffin.png">
-  <link rel="stylesheet" href="review.css?v=4">
+  <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="review.css?v=5">
+  <link rel="alternate" hreflang="x-default" href="review-en.html">
   <link rel="alternate" hreflang="en" href="review-en.html">
   <link rel="alternate" hreflang="es" href="review-es.html">
+  <script src="review.js?v=1" defer></script>
 </head>
 <body>
-  <div class="page">
-    <header class="masthead">
-      <span class="wordmark"><img src="../griffin.png" width="42" height="41" alt="">Griffin<sup aria-hidden="true">™</sup></span>
-      <div class="masthead-right">
-        <span class="aws-seal"><img src="../aws.png" width="46" height="28" alt="Amazon Web Services (AWS)"></span>
-        <nav class="utility" aria-label="Navegación del informe">
-          <a href="../../index.html?lang=es#top">Volver al inicio</a>
-          <a href="review-en.html" lang="en" hreflang="en">English</a>
-          <a class="save" download href="review-es.pdf">Descargar PDF</a>
-        </nav>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../index.html?lang=es#top" aria-label="Griffin IT Consulting · Inicio"><img src="../griffin.png" width="38" height="38" alt="">Griffin<span> IT Consulting</span></a>
+      <nav aria-label="Idioma del informe">
+        <a href="review-en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="review-es.html" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a>
+      </nav>
+      <a class="save" download="Griffin-ECS-es.pdf" href="review-es.pdf?v=5" aria-label="Descargar PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Descargar </span>PDF</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker">Informe de ejemplo <i></i> Amazon ECS</p>
+          <h1>¿Conviene aumentar la capacidad de la API en hora punta?</h1>
+          <p class="scope">Prueba una tercera tarea en preproducción durante las cuatro horas de mayor demanda. Mantén dos tareas en producción hasta que el responsable autorice el cambio.</p>
+          <p class="outcome"><strong>+USD 6</strong> al mes por el refuerzo de cuatro horas</p>
+        </div>
+        <div class="diagram" aria-hidden="true">
+          <img src="capacity.svg" width="480" height="350" alt="">
+          <div class="peak">+1 tarea<span>4 h / día</span></div>
+          <div class="base">2 tareas<span>24 h / día</span></div>
+        </div>
       </div>
-    </header>
-    <main>
-      <header>
-        <p class="kicker">Revisión de infraestructura · Informe de muestra</p>
-        <h1>¿Conviene ampliar la capacidad de una API en hora punta?</h1>
-        <p class="scope">El responsable de ingeniería evalúa si un aumento predecible del tráfico durante cuatro horas justifica una tarea adicional de Amazon ECS. El ejemplo usa supuestos de carga, tarifa y latencia.</p>
-      </header>
-      <section class="decision" aria-labelledby="decision">
-        <h2 id="decision">Aprobar una prueba en preproducción</h2>
-        <p>Probar una tercera tarea en hora punta. Programarla añade un costo estimado de USD 6 al mes. Producción seguirá con dos tareas mientras el responsable de plataforma mide el efecto en los tiempos de respuesta.</p>
-      </section>
-      <section aria-labelledby="cost">
-        <h2 id="cost">Costo mensual de las tres opciones</h2>
-        <p>Dos tareas funcionan las 24 horas. El cálculo supone un mes de 30 días y una tarifa de ejemplo de USD 0,05 por hora de tarea.</p>
+    </div>
+    <div class="wrap body">
+      <section class="costs" aria-labelledby="cost">
+        <div class="cost-intro">
+          <div>
+            <p class="kicker">Comparación de costos</p>
+            <h2 id="cost">Costo mensual de cómputo</h2>
+          </div>
+          <div class="controls" hidden>
+            <label for="peak">Tarea adicional por día</label>
+            <input id="peak" type="range" min="1" max="24" value="4" step="1">
+            <output for="peak">4 h</output>
+            <button type="button" id="reset" aria-label="Volver a cuatro horas" title="Volver a cuatro horas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          </div>
+        </div>
+        <p class="assumptions">Este ejemplo supone un mes de 30 días y una tarifa de USD 0,05 por hora de tarea.</p>
         <figure>
           <table aria-labelledby="cost" aria-describedby="cost-note">
-            <thead>
-              <tr><th scope="col">Opción de capacidad</th><th scope="col">Horas de tarea</th><th scope="col">Cómputo (USD)</th><th scope="col">Aumento (USD)</th></tr>
-            </thead>
+            <thead><tr>
+              <th scope="col">Plan de capacidad</th>
+              <th scope="col">Horas de tarea</th>
+              <th scope="col">Costo mensual</th>
+              <th scope="col">Variación</th>
+            </tr></thead>
             <tbody>
-              <tr><th scope="row">Dos tareas continuas</th><td>1.440</td><td>72</td><td>0</td></tr>
-              <tr class="choice"><th scope="row">Tercera tarea cuatro horas al día</th><td>1.560</td><td>78</td><td>+6</td></tr>
-              <tr><th scope="row">Tres tareas continuas</th><td>2.160</td><td>108</td><td>+36</td></tr>
+          <tr>
+            <th scope="row">Dos tareas, 24/7</th>
+            <td class="hours"><span>1.440</span><small> horas de tarea</small></td>
+            <td class="compute"><span class="bar" aria-hidden="true"><i style="width:66.67%"></i></span><b>USD 72</b></td>
+            <td class="delta">Base</td>
+          </tr>
+          <tr id="scheduled" class="choice">
+            <th scope="row">Tercera tarea en hora punta</th>
+            <td class="hours"><span>1.560</span><small> horas de tarea</small></td>
+            <td class="compute"><span class="bar" aria-hidden="true"><i style="width:72.22%"></i></span><b>USD 78</b></td>
+            <td class="delta">+USD 6</td>
+          </tr>
+          <tr>
+            <th scope="row">Tres tareas, 24/7</th>
+            <td class="hours"><span>2.160</span><small> horas de tarea</small></td>
+            <td class="compute"><span class="bar" aria-hidden="true"><i style="width:100.00%"></i></span><b>USD 108</b></td>
+            <td class="delta">+USD 36</td>
+          </tr>
             </tbody>
           </table>
-          <figcaption id="cost-note">Solo cómputo. Se excluyen tráfico de red, registros, balanceo de carga, impuestos y descuentos. Para estimar un costo real, usa las tarifas de la región, el sistema operativo, la CPU y la memoria de la aplicación.</figcaption>
+          <div class="insight">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l7 7 4-4 7 8m-7 0h7v-7"/></svg>
+            <p id="difference" aria-live="polite" aria-atomic="true">Con 4 horas al día, la capacidad programada cuesta <strong>USD 30 menos al mes</strong> que mantener tres tareas continuas.</p>
+          </div>
+          <figcaption id="cost-note">La estimación excluye tráfico de red, registros, balanceo de carga, impuestos y descuentos. Para un caso real, usa las tarifas de la región, el sistema operativo, la CPU y la memoria de la aplicación.</figcaption>
         </figure>
       </section>
-      <section aria-labelledby="evidence">
-        <h2 id="evidence">Evidencia para autorizar el piloto</h2>
-        <ol class="steps">
-          <li><strong>Responsable de plataforma.</strong> Reproducir el pico en preproducción con dos tareas y después con tres, con la misma imagen, los mismos datos y la misma tasa de solicitudes. Revisar el rol del servicio y los grupos de seguridad para detectar cambios imprevistos.</li>
-          <li><strong>Criterios de aceptación.</strong> Registrar ambas pruebas. La tercera tarea debe estar disponible antes del pico, la latencia del percentil 95 debe mantenerse por debajo de 300 ms durante toda la franja y la tasa de errores debe ser igual o inferior a la de la prueba con dos tareas.</li>
-        </ol>
+      <section class="test" aria-labelledby="evidence">
+        <div>
+          <p class="kicker">Antes del piloto</p>
+          <h2 id="evidence">Cómo validar el cambio</h2>
+          <p>El responsable de plataforma reproduce el pico en preproducción con dos tareas y después con tres. Mantiene la misma imagen, los mismos datos y la misma tasa de solicitudes. Comprueba que el rol del servicio y los grupos de seguridad no hayan cambiado.</p>
+        </div>
+        <div class="criteria">
+          <h3>Criterios de aceptación</h3>
+          <ul>
+            <li>La tercera tarea está disponible antes del pico.</li>
+            <li>La latencia del percentil 95 se mantiene por debajo de <b>300 ms</b> durante todo el pico.</li>
+            <li>La tasa de errores no supera la registrada con dos tareas.</li>
+          </ul>
+        </div>
       </section>
-      <section aria-labelledby="approval">
+      <section class="approval" aria-labelledby="approval">
         <h2 id="approval">Aprobación y reversión</h2>
-        <p>El responsable del servicio revisa ambas pruebas y la comparación de costos. Si se cumplen los criterios, puede autorizar un piloto programado y contrastar el consumo facturado con la estimación. Si falla la prueba, se restauran las dos tareas y el horario anterior en preproducción. El cambio en producción requiere aprobación por separado.</p>
+        <p>El responsable del servicio revisa los registros de ambas pruebas. Si se cumplen los criterios, puede autorizar un piloto programado y comparar el consumo facturado con la estimación. Si la prueba falla, restablece las dos tareas y el horario anterior en preproducción e investiga el cuello de botella. <b>El paso a producción requiere una aprobación independiente.</b></p>
       </section>
-    </main>
-    <footer>
-      <a class="print-site" href="https://griffin-it-consulting.github.io/">griffin-it-consulting.github.io</a>
-      <div><strong>Emanuel G. Michea</strong><a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a></div>
-      <a class="source" href="../../index.html?lang=es#contacto">Solicitar una revisión</a>
-      <a class="source" href="review-es.md" download>Descargar Markdown</a>
-    </footer>
-  </div>
+      <aside>
+        <div><h2>Revisa tu servicio en AWS</h2>
+        <p>Indica el horario de mayor demanda, la capacidad actual y la latencia objetivo de un servicio ECS.</p></div>
+        <a class="cta" href="../../index.html?lang=es#container-platform">Ver planes de revisión<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap">
+    <div><strong>Emanuel G. Michea</strong> <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a></div>
+    <a class="print" href="https://griffin-it-consulting.github.io/">griffin-it-consulting.github.io</a>
+    <a class="source" download href="review-es.md?v=5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Descargar Markdown</a>
+    <a class="source" href="../../index.html?lang=es#top">Volver al inicio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </footer>
 </body>
 </html>

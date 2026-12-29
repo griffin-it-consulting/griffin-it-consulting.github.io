@@ -3,71 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An illustrative AWS capacity decision with a monthly cost comparison, acceptance criteria and a rollback path.">
-  <title>Should an API add capacity at peak hours? | Griffin IT Consulting</title>
+  <meta name="theme-color" content="#090c11">
+  <meta name="description" content="Compare three Amazon ECS capacity schedules, model monthly compute costs and review the criteria for a safe pilot.">
+  <title>Should we scale the API at peak hours? | Griffin IT Consulting</title>
   <link rel="icon" href="../griffin.png">
-  <link rel="stylesheet" href="review.css?v=4">
+  <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="review.css?v=5">
+  <link rel="alternate" hreflang="x-default" href="review-en.html">
   <link rel="alternate" hreflang="en" href="review-en.html">
   <link rel="alternate" hreflang="es" href="review-es.html">
+  <script src="review.js?v=1" defer></script>
 </head>
 <body>
-  <div class="page">
-    <header class="masthead">
-      <span class="wordmark"><img src="../griffin.png" width="42" height="41" alt="">Griffin<sup aria-hidden="true">™</sup></span>
-      <div class="masthead-right">
-        <span class="aws-seal"><img src="../aws.png" width="46" height="28" alt="Amazon Web Services (AWS)"></span>
-        <nav class="utility" aria-label="Report navigation">
-          <a href="../../index.html?lang=en#top">Back to home</a>
-          <a href="review-es.html" lang="es" hreflang="es">Español</a>
-          <a class="save" download href="review-en.pdf">Download PDF</a>
-        </nav>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="../../index.html?lang=en#top" aria-label="Griffin IT Consulting · Home"><img src="../griffin.png" width="38" height="38" alt="">Griffin<span> IT Consulting</span></a>
+      <nav aria-label="Report language">
+        <a href="review-en.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="review-es.html" lang="es" hreflang="es" aria-label="Español">ES</a>
+      </nav>
+      <a class="save" download="Griffin-ECS-en.pdf" href="review-en.pdf?v=5" aria-label="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download </span>PDF</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <p class="kicker">Sample report <i></i> Amazon ECS</p>
+          <h1>Should we scale the API at peak hours?</h1>
+          <p class="scope">Test a third task in staging during the four-hour peak. Keep production at two tasks until the service owner approves a change.</p>
+          <p class="outcome"><strong>+USD 6</strong> per month for the four-hour schedule</p>
+        </div>
+        <div class="diagram" aria-hidden="true">
+          <img src="capacity.svg" width="480" height="350" alt="">
+          <div class="peak">+1 task<span>4 h / day</span></div>
+          <div class="base">2 tasks<span>24 h / day</span></div>
+        </div>
       </div>
-    </header>
-    <main>
-      <header>
-        <p class="kicker">Infrastructure change review · Sample report</p>
-        <h1>Should an API add capacity at peak hours?</h1>
-        <p class="scope">An engineering lead is deciding whether a predictable four-hour traffic peak justifies an extra Amazon ECS task. The workload, rate and latency target are modeling assumptions.</p>
-      </header>
-      <section class="decision" aria-labelledby="decision">
-        <h2 id="decision">Approve a staging test</h2>
-        <p>Test a third task during the peak. The scheduled option adds an estimated USD 6 per month. Keep production at two tasks while the platform engineer tests the impact on response times.</p>
-      </section>
-      <section aria-labelledby="cost">
-        <h2 id="cost">Monthly cost of the three options</h2>
-        <p>Two tasks run around the clock. The model uses a 30-day month and a illustrative rate of USD 0.05 per task-hour.</p>
+    </div>
+    <div class="wrap body">
+      <section class="costs" aria-labelledby="cost">
+        <div class="cost-intro">
+          <div>
+            <p class="kicker">Cost comparison</p>
+            <h2 id="cost">Monthly compute cost</h2>
+          </div>
+          <div class="controls" hidden>
+            <label for="peak">Extra task per day</label>
+            <input id="peak" type="range" min="1" max="24" value="4" step="1">
+            <output for="peak">4 h</output>
+            <button type="button" id="reset" aria-label="Reset to four hours" title="Reset to four hours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          </div>
+        </div>
+        <p class="assumptions">This example assumes a 30-day month and a rate of USD 0.05 per task-hour.</p>
         <figure>
           <table aria-labelledby="cost" aria-describedby="cost-note">
-            <thead>
-              <tr><th scope="col">Capacity option</th><th scope="col">Task-hours</th><th scope="col">Compute (USD)</th><th scope="col">Increase (USD)</th></tr>
-            </thead>
+            <thead><tr>
+              <th scope="col">Capacity plan</th>
+              <th scope="col">Task-hours</th>
+              <th scope="col">Monthly cost</th>
+              <th scope="col">Change</th>
+            </tr></thead>
             <tbody>
-              <tr><th scope="row">Two tasks continuously</th><td>1,440</td><td>72</td><td>0</td></tr>
-              <tr class="choice"><th scope="row">Third task for four hours a day</th><td>1,560</td><td>78</td><td>+6</td></tr>
-              <tr><th scope="row">Three tasks continuously</th><td>2,160</td><td>108</td><td>+36</td></tr>
+          <tr>
+            <th scope="row">Two tasks, 24/7</th>
+            <td class="hours"><span>1,440</span><small> task-hours</small></td>
+            <td class="compute"><span class="bar" aria-hidden="true"><i style="width:66.67%"></i></span><b>USD 72</b></td>
+            <td class="delta">Baseline</td>
+          </tr>
+          <tr id="scheduled" class="choice">
+            <th scope="row">Third task during the peak</th>
+            <td class="hours"><span>1,560</span><small> task-hours</small></td>
+            <td class="compute"><span class="bar" aria-hidden="true"><i style="width:72.22%"></i></span><b>USD 78</b></td>
+            <td class="delta">+USD 6</td>
+          </tr>
+          <tr>
+            <th scope="row">Three tasks, 24/7</th>
+            <td class="hours"><span>2,160</span><small> task-hours</small></td>
+            <td class="compute"><span class="bar" aria-hidden="true"><i style="width:100.00%"></i></span><b>USD 108</b></td>
+            <td class="delta">+USD 36</td>
+          </tr>
             </tbody>
           </table>
-          <figcaption id="cost-note">Compute only. Network traffic, logging, load balancing, taxes and discounts are excluded. For a live estimate, use the applicable region, operating system, CPU and memory rates.</figcaption>
+          <div class="insight">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l7 7 4-4 7 8m-7 0h7v-7"/></svg>
+            <p id="difference" aria-live="polite" aria-atomic="true">At 4 hours a day, scheduled capacity costs <strong>USD 30 less per month</strong> than running three tasks continuously.</p>
+          </div>
+          <figcaption id="cost-note">The estimate excludes network traffic, logging, load balancing, taxes and discounts. For a real workload, use the rates for its region, operating system, CPU and memory.</figcaption>
         </figure>
       </section>
-      <section aria-labelledby="evidence">
-        <h2 id="evidence">Evidence required for a pilot</h2>
-        <ol class="steps">
-          <li><strong>Platform engineer.</strong> Replay the peak in staging with two tasks, then three. Use the same image, dataset and request rate. Check the service role and security groups for unintended changes.</li>
-          <li><strong>Acceptance criteria.</strong> Record both runs. The third task must be healthy before the peak, 95th-percentile latency must stay below 300 ms throughout the peak and the error rate must stay at or below the two-task baseline.</li>
-        </ol>
+      <section class="test" aria-labelledby="evidence">
+        <div>
+          <p class="kicker">Before the pilot</p>
+          <h2 id="evidence">How to test the change</h2>
+          <p>The platform engineer replays the same peak in staging with two tasks, then three. Keep the image, dataset and request rate identical. Check the service role and security groups for unintended changes.</p>
+        </div>
+        <div class="criteria">
+          <h3>Acceptance criteria</h3>
+          <ul>
+            <li>The third task is healthy before the peak begins.</li>
+            <li>The 95th percentile of response times stays below <b>300 ms</b> throughout the peak.</li>
+            <li>The error rate stays at or below the two-task baseline.</li>
+          </ul>
+        </div>
       </section>
-      <section aria-labelledby="approval">
+      <section class="approval" aria-labelledby="approval">
         <h2 id="approval">Approval and rollback</h2>
-        <p>The service owner reviews both runs and can authorize a scheduled pilot if all criteria are met. Compare billed usage with the estimate during the pilot. If the test fails, restore the two tasks and the previous schedule in staging. Production rollout requires separate approval.</p>
+        <p>The service owner reviews both test records. If all criteria are met, authorize a scheduled pilot and compare billed usage with the estimate. If the test fails, restore two tasks and the previous schedule in staging, then investigate the bottleneck. <b>Production rollout requires separate approval.</b></p>
       </section>
-    </main>
-    <footer>
-      <a class="print-site" href="https://griffin-it-consulting.github.io/">griffin-it-consulting.github.io</a>
-      <div><strong>Emanuel G. Michea</strong><a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a></div>
-      <a class="source" href="../../index.html?lang=en#contacto">Request a review</a>
-      <a class="source" href="review-en.md" download>Download Markdown</a>
-    </footer>
-  </div>
+      <aside>
+        <div><h2>Review your own AWS workload</h2>
+        <p>Share the peak window, current capacity and latency target for one ECS service.</p></div>
+        <a class="cta" href="../../index.html?lang=en#container-platform">View review plans<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap">
+    <div><strong>Emanuel G. Michea</strong> <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a></div>
+    <a class="print" href="https://griffin-it-consulting.github.io/">griffin-it-consulting.github.io</a>
+    <a class="source" download href="review-en.md?v=5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download Markdown</a>
+    <a class="source" href="../../index.html?lang=en#top">Back to home<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </footer>
 </body>
 </html>
