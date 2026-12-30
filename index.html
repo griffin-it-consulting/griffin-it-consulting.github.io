@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=36">
+  <link rel="stylesheet" href="griffin.css?v=37">
   <script defer src="evidence-data.js?v=10"></script>
-  <script defer src="griffin.js?v=17"></script>
-  <script defer src="evidence.js?v=20"></script>
+  <script defer src="griffin.js?v=18"></script>
+  <script defer src="evidence.js?v=21"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -96,14 +96,16 @@
   </script>
 </head>
 <body id="top">
+  <a href="#projects" class="skip-to" data-es="Saltar a los proyectos">Skip to projects</a>
   <header>
 <div class="wrap bar">
 <div class="identity">
 <a class="brand" href="#top"><img alt="" height="40" src="assets/griffin.png" width="40"/>Griffin IT Consulting</a>
 <span class="aws-mark"><img alt="Amazon Web Services (AWS)" height="19" src="assets/aws-logo.svg" width="30"/></span>
 </div>
-<nav id="primary-nav">
-<a data-es="Proyectos y evidencias" href="#projects">Projects &amp; evidence</a><a data-es="Servicios" href="#services">Services</a>
+<nav id="primary-nav" aria-label="Main">
+<a data-es="Proyectos" href="#projects">Projects</a><a data-es="Servicios" href="#services">Services</a>
+<a href="#certificaciones" data-es="Credenciales">Credentials</a>
 <a aria-label="GitHub" class="social" href="https://github.com/griffin-it-consulting" rel="noopener" target="_blank" title="GitHub"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.8-.25.8-.55v-2.12c-3.25.7-3.93-1.37-3.93-1.37-.52-1.34-1.3-1.69-1.3-1.69-1.06-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.08 0 0 .97-.31 3.18 1.19a10.9 10.9 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.73 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.13c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z" fill="currentColor" stroke="none"></path></svg><span>GitHub</span></a>
 <a aria-label="LinkedIn" class="social" href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/" rel="noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect fill="currentColor" height="20" rx="2" stroke="none" width="20" x="2" y="2"></rect><g stroke="#10151d" stroke-width="2.3"><path d="M7 11v6.5M11.5 11v6.5m0-3.7c0-4.8 6-4.8 6 0v3.7"></path><circle cx="7" cy="7" r=".4"></circle></g></svg><span>LinkedIn</span></a>
 <a class="mobile-inquiry" data-inquiry="" data-es="Contacto" href="contact.html">Contact</a></nav>
@@ -119,7 +121,7 @@
 <p class="kicker" data-es="Consultor independiente · Chile">Independent consultant · Chile</p>
 <h1>Emanuel <span>G. Michea</span></h1>
 <p class="expertise"><span data-es="Arquitectura AWS">AWS architecture</span><i></i><span data-es="Seguridad">Security</span><i></i>FinOps</p>
-<p class="lead" data-es="Te ayudo a priorizar qué corregir en AWS para reducir el riesgo de caídas, exposición de datos y sobrecostos.">I help you decide what to fix first in AWS to reduce the risk of downtime, data exposure and unexpected costs.</p>
+<p class="lead" data-es="Reviso tu infraestructura en AWS y te entrego un informe con los riesgos, los costos evitables y qué corregir primero.">I review your AWS infrastructure and deliver a report on risks, avoidable costs and what to fix first.</p>
 <div class="actions">
 <a class="button primary" data-inquiry="" href="contact.html"><span data-es="Solicitar revisión">Request a review</span><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 <a href="#projects" id="view-projects"><span data-es="Ver proyectos">View projects</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="18"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></a>
@@ -194,56 +196,6 @@
 <div class="project-links">
 <a aria-haspopup="dialog" class="open-project" data-project="secure-cloud-foundation" href="#evidence-secure-cloud-foundation"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="m4 18 5-4 3 2 5-6 4 5"></path></svg><span data-es="Ver capturas">Screenshots</span></a>
 <a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-</div>
-</article>
-<article class="project"><svg aria-label="S3 → Athena → USD 146" class="flow" role="img" viewBox="0 0 360 148">
-<defs>
-<pattern height="22" id="d1grid" patternUnits="userSpaceOnUse" width="40">
-<path d="M0 0 40 22M40 0 0 22" opacity=".085" stroke="#b9c6d2" stroke-width=".6"></path>
-<circle cx="20" cy="11" fill="#afbbcb" opacity=".19" r=".9"></circle>
-</pattern>
-<linearGradient id="d1metal" x2="0.85" y2="1"><stop stop-color="#343636"></stop><stop offset="1" stop-color="#13171d"></stop></linearGradient>
-<linearGradient id="d1edge"><stop stop-color="#867659"></stop><stop offset=".53" stop-color="#f5cd8d"></stop><stop offset="1" stop-color="#7f674a"></stop></linearGradient>
-<radialGradient id="d1aura"><stop stop-color="#d8b474" stop-opacity=".22"></stop><stop offset="1" stop-color="#d8b474" stop-opacity="0"></stop></radialGradient>
-</defs>
-<rect fill="url(#d1grid)" height="148" width="360"></rect>
-<g fill="none" opacity=".68" stroke="#917a56" stroke-width=".85">
-<path d="M-10 36 62 76 117 46 141 46 180 67 219 46 245 46 298 76 372 36" stroke-dasharray="3 4"></path>
-<path d="M-7 114 60 76 116 106 140 106 180 84 220 106 244 106 300 76 367 114" stroke-dasharray="3 4"></path>
-</g>
-<path d="M62 74H305" opacity=".82" stroke="#e5c187" stroke-width="1.15"></path>
-<path class="signal" d="M65 74H295" stroke="#ffedbc" stroke-width="2.6" stroke-linecap="round" opacity="0"/>
-<path d="m121 70 5 4-5 4m113-8 5 4-5 4" fill="none" stroke="#ffdb9b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path><g transform="translate(65 71)">
-<circle fill="url(#d1aura)" r="66"></circle>
-<path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
-<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d1metal)" stroke="url(#d1edge)" stroke-width="1"></path>
-<path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
-<path d="M0 23v7" stroke="#c1965b"></path>
-<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><ellipse cx="20" cy="9" rx="12.5" ry="4.2"></ellipse><path d="m7.5 9 3.4 22q9 6 18.2 0l3.4-22M9 17q11 6 22 0"></path><path d="M15 23q5 2 10 0"></path></g>
-<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">S3</text>
-</g><g transform="translate(180 71)">
-<circle fill="url(#d1aura)" r="66"></circle>
-<path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
-<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d1metal)" stroke="url(#d1edge)" stroke-width="1"></path>
-<path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
-<path d="M0 23v7" stroke="#c1965b"></path>
-<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><ellipse cx="17" cy="9" rx="11" ry="4"></ellipse><path d="M6 9v18q0 4 11 4M6 18q4 4 12 3m10-12v6"></path><circle cx="26" cy="24" r="7"></circle><path d="m31 29 5 5"></path></g>
-<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">Athena</text>
-</g><g transform="translate(295 71)">
-<circle fill="url(#d1aura)" r="66"></circle>
-<path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
-<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d1metal)" stroke="url(#d1edge)" stroke-width="1"></path>
-<path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
-<path d="M0 23v7" stroke="#c1965b"></path>
-<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><path d="M6 6v27h29M13 27v-6m8 6V17m8 10V13M11 14l8-4 4 1 9-6m-6 0h6v6"></path></g>
-<text class="amount" fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">USD 146</text>
-</g></svg>
-<div class="project-status partial"><i></i><span data-es="AWS · Prueba parcial">AWS · Partial test</span></div>
-<h3><a class="project-repo" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#probada-en-aws" href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#tested-in-aws" rel="noopener" target="_blank">Intelligent FinOps<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></h3>
-<p><strong data-es="Detectar diferencias de facturación">Spot billing discrepancies</strong><span data-es="En la prueba, Athena y DynamoDB coincidieron en un total de USD 146.">Athena and DynamoDB both reported USD 146 for the test scenario.</span></p>
-<div class="project-links">
-<a aria-haspopup="dialog" class="open-project" data-project="intelligent-finops" href="#evidence-intelligent-finops"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="m4 18 5-4 3 2 5-6 4 5"></path></svg><span data-es="Ver capturas">Screenshots</span></a>
-<a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 </div>
 </article>
 <article class="project"><svg aria-label="HTTPS → ALB + WAF → Fargate" class="flow" role="img" viewBox="0 0 360 148">
@@ -346,6 +298,56 @@
 <a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 </div>
 </article>
+<article class="project"><svg aria-label="JSON → Python → RAM" class="flow" role="img" viewBox="0 0 360 148">
+<defs>
+<pattern height="22" id="d5grid" patternUnits="userSpaceOnUse" width="40">
+<path d="M0 0 40 22M40 0 0 22" opacity=".085" stroke="#b9c6d2" stroke-width=".6"></path>
+<circle cx="20" cy="11" fill="#afbbcb" opacity=".19" r=".9"></circle>
+</pattern>
+<linearGradient id="d5metal" x2="0.85" y2="1"><stop stop-color="#343636"></stop><stop offset="1" stop-color="#13171d"></stop></linearGradient>
+<linearGradient id="d5edge"><stop stop-color="#867659"></stop><stop offset=".53" stop-color="#f5cd8d"></stop><stop offset="1" stop-color="#7f674a"></stop></linearGradient>
+<radialGradient id="d5aura"><stop stop-color="#d8b474" stop-opacity=".22"></stop><stop offset="1" stop-color="#d8b474" stop-opacity="0"></stop></radialGradient>
+</defs>
+<rect fill="url(#d5grid)" height="148" width="360"></rect>
+<g fill="none" opacity=".68" stroke="#917a56" stroke-width=".85">
+<path d="M-10 36 62 76 117 46 141 46 180 67 219 46 245 46 298 76 372 36" stroke-dasharray="3 4"></path>
+<path d="M-7 114 60 76 116 106 140 106 180 84 220 106 244 106 300 76 367 114" stroke-dasharray="3 4"></path>
+</g>
+<path d="M62 74H305" opacity=".82" stroke="#e5c187" stroke-width="1.15"></path>
+<path class="signal" d="M65 74H295" stroke="#ffedbc" stroke-width="2.6" stroke-linecap="round" opacity="0"/>
+<path d="m121 70 5 4-5 4m113-8 5 4-5 4" fill="none" stroke="#ffdb9b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path><g transform="translate(65 71)">
+<circle fill="url(#d5aura)" r="66"></circle>
+<path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
+<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d5metal)" stroke="url(#d5edge)" stroke-width="1"></path>
+<path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
+<path d="M0 23v7" stroke="#c1965b"></path>
+<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><path d="m12 11-9 9 9 9m16-18 9 9-9 9M24 5l-8 30"></path></g>
+<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">JSON</text>
+</g><g transform="translate(180 71)">
+<circle fill="url(#d5aura)" r="66"></circle>
+<path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
+<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d5metal)" stroke="url(#d5edge)" stroke-width="1"></path>
+<path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
+<path d="M0 23v7" stroke="#c1965b"></path>
+<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><rect height="28" rx="3" width="34" x="3" y="6"></rect><path d="M3 13h34m-27 6 5 5-5 5m9-1h9"></path></g>
+<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">Python</text>
+</g><g transform="translate(295 71)">
+<circle fill="url(#d5aura)" r="66"></circle>
+<path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
+<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d5metal)" stroke="url(#d5edge)" stroke-width="1"></path>
+<path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
+<path d="M0 23v7" stroke="#c1965b"></path>
+<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><ellipse cx="20" cy="10" rx="13" ry="5"></ellipse><path d="M7 10v20a13 5 0 0 0 26 0V10M7 20a13 5 0 0 0 26 0"></path></g>
+<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">RAM</text>
+</g></svg>
+<div class="project-status local"><i></i><span data-es="Simulación local">Local simulation</span></div>
+<h3><a class="project-repo" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#probada-en-local" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#tested-locally" rel="noopener" target="_blank">Serverless SaaS<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></h3>
+<p><strong data-es="Proteger los datos de cada cliente">Keep customer data separate</strong><span data-es="El simulador rechazó una tarea de otra empresa y detectó un intento duplicado.">The simulator rejected a job from another tenant and detected a duplicate.</span></p>
+<div class="project-links">
+<a aria-haspopup="dialog" class="open-project" data-project="serverless-saas-platform" href="#evidence-serverless-saas-platform"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="m4 18 5-4 3 2 5-6 4 5"></path></svg><span data-es="Ver capturas">Screenshots</span></a>
+<a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+</div>
+</article>
 <article class="project"><svg aria-label="SQS → Lambda → DynamoDB" class="flow" role="img" viewBox="0 0 360 148">
 <defs>
 <pattern height="22" id="d4grid" patternUnits="userSpaceOnUse" width="40">
@@ -396,17 +398,17 @@
 <a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 </div>
 </article>
-<article class="project"><svg aria-label="JSON → Python → RAM" class="flow" role="img" viewBox="0 0 360 148">
+<article class="project"><svg aria-label="S3 → Athena → USD 146" class="flow" role="img" viewBox="0 0 360 148">
 <defs>
-<pattern height="22" id="d5grid" patternUnits="userSpaceOnUse" width="40">
+<pattern height="22" id="d1grid" patternUnits="userSpaceOnUse" width="40">
 <path d="M0 0 40 22M40 0 0 22" opacity=".085" stroke="#b9c6d2" stroke-width=".6"></path>
 <circle cx="20" cy="11" fill="#afbbcb" opacity=".19" r=".9"></circle>
 </pattern>
-<linearGradient id="d5metal" x2="0.85" y2="1"><stop stop-color="#343636"></stop><stop offset="1" stop-color="#13171d"></stop></linearGradient>
-<linearGradient id="d5edge"><stop stop-color="#867659"></stop><stop offset=".53" stop-color="#f5cd8d"></stop><stop offset="1" stop-color="#7f674a"></stop></linearGradient>
-<radialGradient id="d5aura"><stop stop-color="#d8b474" stop-opacity=".22"></stop><stop offset="1" stop-color="#d8b474" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="d1metal" x2="0.85" y2="1"><stop stop-color="#343636"></stop><stop offset="1" stop-color="#13171d"></stop></linearGradient>
+<linearGradient id="d1edge"><stop stop-color="#867659"></stop><stop offset=".53" stop-color="#f5cd8d"></stop><stop offset="1" stop-color="#7f674a"></stop></linearGradient>
+<radialGradient id="d1aura"><stop stop-color="#d8b474" stop-opacity=".22"></stop><stop offset="1" stop-color="#d8b474" stop-opacity="0"></stop></radialGradient>
 </defs>
-<rect fill="url(#d5grid)" height="148" width="360"></rect>
+<rect fill="url(#d1grid)" height="148" width="360"></rect>
 <g fill="none" opacity=".68" stroke="#917a56" stroke-width=".85">
 <path d="M-10 36 62 76 117 46 141 46 180 67 219 46 245 46 298 76 372 36" stroke-dasharray="3 4"></path>
 <path d="M-7 114 60 76 116 106 140 106 180 84 220 106 244 106 300 76 367 114" stroke-dasharray="3 4"></path>
@@ -414,36 +416,36 @@
 <path d="M62 74H305" opacity=".82" stroke="#e5c187" stroke-width="1.15"></path>
 <path class="signal" d="M65 74H295" stroke="#ffedbc" stroke-width="2.6" stroke-linecap="round" opacity="0"/>
 <path d="m121 70 5 4-5 4m113-8 5 4-5 4" fill="none" stroke="#ffdb9b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path><g transform="translate(65 71)">
-<circle fill="url(#d5aura)" r="66"></circle>
+<circle fill="url(#d1aura)" r="66"></circle>
 <path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
-<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d5metal)" stroke="url(#d5edge)" stroke-width="1"></path>
+<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d1metal)" stroke="url(#d1edge)" stroke-width="1"></path>
 <path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
 <path d="M0 23v7" stroke="#c1965b"></path>
-<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><path d="m12 11-9 9 9 9m16-18 9 9-9 9M24 5l-8 30"></path></g>
-<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">JSON</text>
+<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><ellipse cx="20" cy="9" rx="12.5" ry="4.2"></ellipse><path d="m7.5 9 3.4 22q9 6 18.2 0l3.4-22M9 17q11 6 22 0"></path><path d="M15 23q5 2 10 0"></path></g>
+<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">S3</text>
 </g><g transform="translate(180 71)">
-<circle fill="url(#d5aura)" r="66"></circle>
+<circle fill="url(#d1aura)" r="66"></circle>
 <path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
-<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d5metal)" stroke="url(#d5edge)" stroke-width="1"></path>
+<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d1metal)" stroke="url(#d1edge)" stroke-width="1"></path>
 <path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
 <path d="M0 23v7" stroke="#c1965b"></path>
-<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><rect height="28" rx="3" width="34" x="3" y="6"></rect><path d="M3 13h34m-27 6 5 5-5 5m9-1h9"></path></g>
-<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">Python</text>
+<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><ellipse cx="17" cy="9" rx="11" ry="4"></ellipse><path d="M6 9v18q0 4 11 4M6 18q4 4 12 3m10-12v6"></path><circle cx="26" cy="24" r="7"></circle><path d="m31 29 5 5"></path></g>
+<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">Athena</text>
 </g><g transform="translate(295 71)">
-<circle fill="url(#d5aura)" r="66"></circle>
+<circle fill="url(#d1aura)" r="66"></circle>
 <path d="M-38 3 0 23 38 3v7L0 30l-38-20Z" fill="#16191c" stroke="#766444" stroke-width=".8"></path>
-<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d5metal)" stroke="url(#d5edge)" stroke-width="1"></path>
+<path d="M-38 3 0-17 38 3 0 23Z" fill="url(#d1metal)" stroke="url(#d1edge)" stroke-width="1"></path>
 <path d="M-31 3 0-13 31 3 0 19Z" fill="none" stroke="#f8d492" stroke-opacity=".22" stroke-width=".8"></path>
 <path d="M0 23v7" stroke="#c1965b"></path>
-<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><ellipse cx="20" cy="10" rx="13" ry="5"></ellipse><path d="M7 10v20a13 5 0 0 0 26 0V10M7 20a13 5 0 0 0 26 0"></path></g>
-<text fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">RAM</text>
+<g class="symbol" fill="#141922" stroke="#f3d79e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(-20 -34)"><path d="M6 6v27h29M13 27v-6m8 6V17m8 10V13M11 14l8-4 4 1 9-6m-6 0h6v6"></path></g>
+<text class="amount" fill="#d5d6d9" font-size="11.3" font-weight="500" text-anchor="middle" y="50">USD 146</text>
 </g></svg>
-<div class="project-status local"><i></i><span data-es="Simulación local">Local simulation</span></div>
-<h3><a class="project-repo" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#probada-en-local" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#tested-locally" rel="noopener" target="_blank">Serverless SaaS<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></h3>
-<p><strong data-es="Proteger los datos de cada cliente">Keep customer data separate</strong><span data-es="El simulador rechazó una tarea de otra empresa y detectó un intento duplicado.">The simulator rejected a job from another tenant and detected a duplicate.</span></p>
+<div class="project-status partial"><i></i><span data-es="AWS · Prueba parcial">AWS · Partial test</span></div>
+<h3><a class="project-repo" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#probada-en-aws" href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#tested-in-aws" rel="noopener" target="_blank">Intelligent FinOps<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></h3>
+<p><strong data-es="Detectar diferencias de facturación">Spot billing discrepancies</strong><span data-es="En la prueba, Athena y DynamoDB coincidieron en un total de USD 146.">Athena and DynamoDB both reported USD 146 for the test scenario.</span></p>
 <div class="project-links">
-<a aria-haspopup="dialog" class="open-project" data-project="serverless-saas-platform" href="#evidence-serverless-saas-platform"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="m4 18 5-4 3 2 5-6 4 5"></path></svg><span data-es="Ver capturas">Screenshots</span></a>
-<a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a aria-haspopup="dialog" class="open-project" data-project="intelligent-finops" href="#evidence-intelligent-finops"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="m4 18 5-4 3 2 5-6 4 5"></path></svg><span data-es="Ver capturas">Screenshots</span></a>
+<a class="project-arch" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#arquitectura" href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#architecture" rel="noopener" target="_blank"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 </div>
 </article>
 <article class="project"><svg aria-label="Python → SQLite → JSON" class="flow" role="img" viewBox="0 0 360 148">
@@ -503,7 +505,13 @@
     <span class="sr-only" data-es="Proyecto anterior">Previous project</span>
   </button>
   <div class="project-meter" aria-hidden="true"></div>
-  <span id="project-position" class="sr-only" role="status"></span>
+  <span id="project-position" role="status"></span>
+  <button type="button" id="project-play" aria-controls="project-track" aria-label="Pause carousel">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+      <path class="pause" d="M5 3h3v14H5zm7 0h3v14h-3z"/>
+      <path class="play" d="M5 3l12 7-12 7z"/>
+    </svg>
+  </button>
   <button type="button" class="project-arrow" id="project-next" aria-controls="project-track">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
     <span class="sr-only" data-es="Proyecto siguiente">Next project</span>
@@ -811,26 +819,33 @@
   </main>
   <footer class="wrap">
     <div class="reach">
+      <h2 data-es="Hablemos de tu proyecto">Let’s discuss your project</h2>
       <a href="mailto:emanuelgm1998@gmail.com"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg>emanuelgm1998@gmail.com</a>
       <a data-inquiry data-meeting href="contact.html?mode=meeting"><span data-es="Solicitar reunión">Request a meeting</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
-    <div id="certificaciones">
+    <section id="certificaciones" aria-labelledby="credentials-title">
+      <div class="credentials-heading">
+        <h2 id="credentials-title" data-es="Formación y certificaciones">Education and certifications</h2>
+        <a href="#top" data-es="Volver arriba ↑">Back to top ↑</a>
+      </div>
+      <div class="credentials-list">
       <div><strong data-es="Técnico de Nivel Superior en Administración en la Nube">Higher Technical Degree in Cloud Administration</strong>
         <p>Instituto Profesional Providencia · Chile · <span data-es="Titulado con distinción">Graduated with distinction</span></p>
         <div class="institution-badges" lang="es">
           <a href="https://www.cnachile.cl/" target="_blank" rel="noopener">
-            <img src="assets/institution/cna-advanced-badge-hd.png" width="1396" height="340" alt="CNA Chile · IPP acreditado en nivel avanzado por 4 años, hasta el 17 de diciembre de 2029">
+            <img loading="lazy" src="assets/institution/cna-advanced-badge-hd.png" width="1396" height="340" alt="CNA Chile · IPP acreditado en nivel avanzado por 4 años, hasta el 17 de diciembre de 2029">
           </a>
           <a href="https://ipp.cl/" target="_blank" rel="noopener">
-            <img src="assets/institution/ipp-great-place-to-work-2025-2026.png" width="100" height="169" alt="Instituto Profesional Providencia · Great Place to Work Chile, septiembre 2025 a septiembre 2026">
+            <img loading="lazy" src="assets/institution/ipp-great-place-to-work-2025-2026.png" width="100" height="169" alt="Instituto Profesional Providencia · Great Place to Work Chile, septiembre 2025 a septiembre 2026">
           </a>
         </div>
       </div>
-      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" target="_blank" rel="noopener"><img src="assets/certifications/aws-developer-associate.png" width="35" height="35" alt="">AWS Certified Developer – Associate</a>
-      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce" target="_blank" rel="noopener"><img src="assets/certifications/comptia-security-plus.png" width="35" height="35" alt="">CompTIA Security+ ce</a>
-      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6" target="_blank" rel="noopener"><img src="assets/certifications/amd-rocm-associate.png" width="35" height="35" alt="">AMD ROCm Certified Associate</a>
+      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" target="_blank" rel="noopener"><img loading="lazy" src="assets/certifications/aws-developer-associate.png" width="35" height="35" alt="">AWS Certified Developer – Associate</a>
+      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce" target="_blank" rel="noopener"><img loading="lazy" src="assets/certifications/comptia-security-plus.png" width="35" height="35" alt="">CompTIA Security+ ce</a>
+      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6" target="_blank" rel="noopener"><img loading="lazy" src="assets/certifications/amd-rocm-associate.png" width="35" height="35" alt="">AMD ROCm Certified Associate</a>
       <a class="credly-link" href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly" target="_blank" rel="noopener"><img src="assets/icons/credly-by-pearson.svg" width="97" height="48" alt="">Credly</a>
-    </div>
+      </div>
+    </section>
   </footer>
   <dialog aria-labelledby="contact-title">
     <div class="heading">
@@ -866,8 +881,8 @@
       </div>
       <label class="check"><input type="checkbox" name="meeting" value="yes"><span data-es="Solicitar reunión">Request a meeting</span></label>
       <label hidden id="schedule"><span data-es="Fecha, hora y zona horaria de preferencia">Preferred date, time and time zone</span><input name="availability" maxlength="120"></label>
-      <label><span data-es="¿Qué necesitas revisar?">What would you like to review?</span><textarea name="message" rows="3" required maxlength="3000"></textarea></label>
-      <p data-es="Omite los datos sensibles. Acordaremos el alcance, el plazo y el pago antes de empezar.">Please leave out sensitive information. We’ll agree on scope, timing and payment before starting.</p>
+      <label><span data-es="¿Qué necesitas revisar?">What would you like to review?</span><textarea name="message" rows="3" aria-describedby="contact-privacy" required maxlength="3000"></textarea></label>
+      <p id="contact-privacy" data-es="Omite los datos sensibles. Acordaremos el alcance, el plazo y el pago antes de empezar.">Please leave out sensitive information. We’ll agree on scope, timing and payment before starting.</p>
       <button class="button primary" type="submit"><span data-es="Enviar consulta">Send inquiry</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
       <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
     </form>
@@ -884,6 +899,10 @@
         <span id="gallery-name" class="sr-only"></span>
       </div>
       <div class="gallery-links">
+        <button type="button" id="gallery-share" class="cinema-action">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-1.8 1.7M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+        </button>
+        <span role="status" id="gallery-notice"></span>
         <a id="gallery-original" target="_blank" rel="noopener" data-es="Original ↗">Original ↗</a>
         <a id="gallery-readme" target="_blank" rel="noopener">README ↗</a>
         <a id="gallery-ci" target="_blank" rel="noopener">GitHub Actions ↗</a>
@@ -900,6 +919,13 @@
         </div>
       </div>
       <span id="gallery-scale"></span>
+      <button type="button" class="cinema-action" id="gallery-motion" aria-controls="gallery-frame" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/>
+          <path class="play" d="M7 4l13 8-13 8z"/>
+          <path class="replay" d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .8 6"/>
+        </svg>
+      </button>
       <button class="cinema-action" id="gallery-magnify" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/></svg>
       </button>
@@ -920,7 +946,7 @@
         </span>
       </button>
       <button id="gallery-detail" hidden>
-        <span data-es="Detalle al 100 %">Detail at 100%</span>
+        <span id="gallery-detail-label"></span>
         <span class="detail-window"><img id="gallery-crop" alt="" draggable="false"></span>
       </button>
     </div>
