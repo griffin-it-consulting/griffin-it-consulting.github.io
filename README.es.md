@@ -18,7 +18,7 @@ El [informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/r
 
 ## Serie de arquitectura AWS
 
-[Ver los siete proyectos](https://griffin-it-consulting.github.io/?lang=es#projects) · **7 proyectos** · 5 con pruebas en AWS · 2 simulaciones locales · 44 capturas
+[Ver los siete proyectos](https://griffin-it-consulting.github.io/?lang=es#projects) · **7 proyectos** · 5 con pruebas en AWS · 2 simulaciones locales · 42 capturas
 
 | Proyecto | Resultado observado | Evidencia |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ El [informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/r
 | **[Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#probada-en-local)** · Local | El simulador detectó el duplicado y rechazó una tarea de otra empresa. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-serverless-saas-platform) · [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188265) |
 | **[AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#probada-en-local)** · Local | Dos ejecuciones sobre SQLite conservaron un contacto y un único envío simulado. | [Capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184621) |
 
-[Ver las 44 capturas](https://griffin-it-consulting.github.io/?lang=es#evidence). Las 38 de AWS conservan su original y una ampliación de 3840 px de ancho. Las seis locales se ofrecen en su resolución original. FinOps se probó parcialmente con datos ficticios.
+[Ver las 42 capturas](https://griffin-it-consulting.github.io/?lang=es#evidence). Las 36 de AWS conservan su original y una ampliación de 3840 px de ancho. Las seis locales se ofrecen en su resolución original. FinOps se probó parcialmente con datos ficticios.
 
 ## Perfil y sitio web
 
