@@ -90,20 +90,28 @@
     const meter = find(".project-meter");
     const status = find("#project-position");
     const autoplay = find("#project-play");
+    const compact = matchMedia("(max-width: 670px)");
     let first = 0, visible = 1, direction = 1, timer, pending;
     let playing = !reduced.matches, inView = false, hovered = false;
 
     function labelControls() {
       const es = document.documentElement.lang === "es";
       const end = visible > 1 ? "–" + (first + visible) : "";
-      status.setAttribute("aria-live", playing ? "off" : "polite");
+      status.setAttribute("aria-live", playing && !compact.matches ? "off" : "polite");
       autoplay.dataset.playing = playing;
       autoplay.title = autoplay.ariaLabel = playing
         ? (es ? "Pausar carrusel" : "Pause carousel")
         : (es ? "Reanudar carrusel" : "Resume carousel");
       const prefix = visible === 1 ? (es ? "Proyecto " : "Project ") : (es ? "Proyectos " : "Projects ");
-      status.textContent = prefix + (first + 1) + end +
-        (es ? " de " : " of ") + cards.length;
+      const position = prefix + (first + 1) + end + (es ? " de " : " of ") + cards.length;
+      if (compact.matches) {
+        const pad = number => String(number).padStart(2,"0");
+        status.setAttribute("aria-label", position);
+        status.textContent = pad(first + 1) + " / " + pad(cards.length);
+      } else {
+        status.removeAttribute("aria-label");
+        status.textContent = position;
+      }
     }
 
     function move(index) {
@@ -132,7 +140,7 @@
 
     function schedule() {
       clearTimeout(timer);
-      if (!playing || hovered || !inView || document.hidden || find("dialog[open]")) return;
+      if (compact.matches || !playing || hovered || !inView || document.hidden || find("dialog[open]")) return;
       timer = setTimeout(() => {
         if (first === cards.length - visible) direction = -1;
         if (first === 0) direction = 1;
@@ -198,6 +206,10 @@
     document.addEventListener("visibilitychange", schedule);
     const modals = new MutationObserver(schedule);
     document.querySelectorAll("dialog").forEach(el => modals.observe(el, {attributeFilter:["open"]}));
+    compact.addEventListener("change", () => {
+      labelControls();
+      schedule();
+    });
     reduced.addEventListener("change", stopAutoplay);
     new MutationObserver(labelControls).observe(document.documentElement, {attributeFilter:["lang"]});
     if (filters && window.griffinEvidence) {
