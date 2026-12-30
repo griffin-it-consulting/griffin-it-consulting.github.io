@@ -69,11 +69,9 @@ window.griffinEvidence = {
         "file": "02-red-vpc.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.415, 0.237],
+        "detailWidth": 524,
+        "region": [24.75, 21.1, 36.12, 5.2],
         "thumb": {
           "es": "VPC",
           "en": "VPC"
@@ -83,8 +81,8 @@ window.griffinEvidence = {
           "en": "Isolated network"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon VPC",
+          "en": "Amazon VPC"
         },
         "result": {
           "value": "VPC",
@@ -98,11 +96,9 @@ window.griffinEvidence = {
         "file": "03-subredes.png",
         "width": 1568,
         "height": 626,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.319, 0.475],
+        "detailWidth": 923,
+        "region": [1.84, 30.16, 54.85, 34.77],
         "thumb": {
           "es": "Subredes",
           "en": "Subredes"
@@ -112,8 +108,8 @@ window.griffinEvidence = {
           "en": "Subnets"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
         },
         "result": {
           "value": "6",
@@ -127,11 +123,9 @@ window.griffinEvidence = {
         "file": "04-auditoria-cloudtrail.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.308, 0.588],
+        "detailWidth": 450,
+        "region": [20.4, 52.89, 23.24, 11.85],
         "thumb": {
           "es": "CloudTrail",
           "en": "CloudTrail"
@@ -141,8 +135,8 @@ window.griffinEvidence = {
           "en": "Activity logging"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "AWS CloudTrail",
+          "en": "AWS CloudTrail"
         },
         "result": {
           "value": "Trail",
@@ -156,11 +150,9 @@ window.griffinEvidence = {
         "file": "06-bucket-auditoria.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.306, 0.539],
+        "detailWidth": 450,
+        "region": [24.58, 51.16, 11.04, 5.49],
         "thumb": {
           "es": "S3",
           "en": "S3"
@@ -170,8 +162,8 @@ window.griffinEvidence = {
           "en": "Audit bucket"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon S3",
+          "en": "Amazon S3"
         },
         "result": {
           "value": "S3",
@@ -185,11 +177,9 @@ window.griffinEvidence = {
         "file": "07-acceso-publico-bloqueado.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.366, 0.598],
+        "detailWidth": 450,
+        "region": [27.09, 56.94, 16.72, 5.78],
         "thumb": {
           "es": "Acceso",
           "en": "Access"
@@ -199,8 +189,8 @@ window.griffinEvidence = {
           "en": "Block Public Access"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon S3",
+          "en": "Amazon S3"
         },
         "result": {
           "value": "4/4",
@@ -214,11 +204,9 @@ window.griffinEvidence = {
         "file": "08-clave-cifrado.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.687, 0.264],
+        "detailWidth": 450,
+        "region": [64.21, 22.83, 10.2, 7.23],
         "thumb": {
           "es": "KMS",
           "en": "KMS"
@@ -228,8 +216,8 @@ window.griffinEvidence = {
           "en": "Encryption key"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "AWS KMS",
+          "en": "AWS KMS"
         },
         "result": {
           "value": "KMS",
@@ -243,11 +231,9 @@ window.griffinEvidence = {
         "file": "09-alarma.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.331, 0.28],
+        "detailWidth": 460,
+        "region": [19.73, 24.28, 31.27, 7.52],
         "thumb": {
           "es": "Alarma",
           "en": "Alarm"
@@ -257,8 +243,8 @@ window.griffinEvidence = {
           "en": "Rejected traffic alarm"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon CloudWatch",
+          "en": "Amazon CloudWatch"
         },
         "result": {
           "value": "REJECT",
@@ -272,11 +258,9 @@ window.griffinEvidence = {
         "file": "11-sin-buckets.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.634, 0.481],
+        "detailWidth": 450,
+        "region": [57.86, 44.51, 13.04, 7.23],
         "thumb": {
           "es": "Cierre",
           "en": "Final"
@@ -286,8 +270,8 @@ window.griffinEvidence = {
           "en": "Post-cleanup check"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon S3",
+          "en": "Amazon S3"
         },
         "result": {
           "value": "0",
@@ -369,11 +353,9 @@ window.griffinEvidence = {
         "file": "03-servicio-ecs.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.353, 0.675],
+        "detailWidth": 561,
+        "region": [24.58, 64.75, 38.96, 5.49],
         "thumb": {
           "es": "ECS",
           "en": "ECS"
@@ -383,8 +365,8 @@ window.griffinEvidence = {
           "en": "Container service"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon ECS",
+          "en": "Amazon ECS"
         },
         "result": {
           "value": "ECS",
@@ -398,11 +380,9 @@ window.griffinEvidence = {
         "file": "05-balanceador.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.343, 0.412],
+        "detailWidth": 578,
+        "region": [20.9, 39.6, 40.3, 3.18],
         "thumb": {
           "es": "ALB",
           "en": "ALB"
@@ -412,8 +392,8 @@ window.griffinEvidence = {
           "en": "HTTPS load balancer"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Elastic Load Balancing",
+          "en": "Elastic Load Balancing"
         },
         "result": {
           "value": "ALB",
@@ -427,11 +407,9 @@ window.griffinEvidence = {
         "file": "06-imagen-en-ecr.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.365, 0.46],
+        "detailWidth": 570,
+        "region": [25.25, 40.18, 39.63, 11.56],
         "thumb": {
           "es": "ECR",
           "en": "ECR"
@@ -441,8 +419,8 @@ window.griffinEvidence = {
           "en": "Published image"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon ECR",
+          "en": "Amazon ECR"
         },
         "result": {
           "value": "ECR",
@@ -456,11 +434,9 @@ window.griffinEvidence = {
         "file": "07-eliminado-y-comprobado.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.206, 0.374],
+        "detailWidth": 578,
+        "region": [2.51, 35.55, 40.3, 3.76],
         "thumb": {
           "es": "Retiro",
           "en": "Cleanup"
@@ -553,11 +529,9 @@ window.griffinEvidence = {
         "file": "02-servicio-ecs.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.604, 0.341],
+        "detailWidth": 450,
+        "region": [53.68, 30.93, 14.55, 6.36],
         "thumb": {
           "es": "ECS",
           "en": "ECS"
@@ -567,8 +541,8 @@ window.griffinEvidence = {
           "en": "Running service"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon ECS",
+          "en": "Amazon ECS"
         },
         "result": {
           "value": "2",
@@ -582,11 +556,9 @@ window.griffinEvidence = {
         "file": "05-registro-ecr.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.298, 0.35],
+        "detailWidth": 450,
+        "region": [23.91, 29.19, 13.04, 11.56],
         "thumb": {
           "es": "ECR",
           "en": "ECR"
@@ -596,8 +568,8 @@ window.griffinEvidence = {
           "en": "Container registry"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon ECR",
+          "en": "Amazon ECR"
         },
         "result": {
           "value": "ECR",
@@ -611,11 +583,9 @@ window.griffinEvidence = {
         "file": "06-eliminado-y-comprobado.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.253, 0.361],
+        "detailWidth": 687,
+        "region": [2.51, 32.95, 48.66, 6.36],
         "thumb": {
           "es": "Retiro",
           "en": "Cleanup"
@@ -756,11 +726,9 @@ window.griffinEvidence = {
         "file": "00-fallos-encontrados.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.172, 0.331],
+        "detailWidth": 677,
+        "region": [2.51, 27.17, 47.83, 11.85],
         "thumb": {
           "es": "Fallos",
           "en": "Errors"
@@ -785,11 +753,9 @@ window.griffinEvidence = {
         "file": "02-panel-en-cloudfront.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.525, 0.851],
+        "detailWidth": 570,
+        "region": [35.28, 73.42, 39.63, 23.41],
         "thumb": {
           "es": "Panel",
           "en": "Web"
@@ -799,8 +765,8 @@ window.griffinEvidence = {
           "en": "Dashboard before sign-in"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon CloudFront",
+          "en": "Amazon CloudFront"
         },
         "result": {
           "value": "CDN",
@@ -814,11 +780,9 @@ window.griffinEvidence = {
         "file": "03-funciones-lambda.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.351, 0.423],
+        "detailWidth": 450,
+        "region": [23.58, 37.29, 24.08, 10.12],
         "thumb": {
           "es": "Lambda",
           "en": "Lambda"
@@ -828,8 +792,8 @@ window.griffinEvidence = {
           "en": "Processing and reads"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "AWS Lambda",
+          "en": "AWS Lambda"
         },
         "result": {
           "value": "AWS",
@@ -843,11 +807,9 @@ window.griffinEvidence = {
         "file": "06-auditoria-cloudtrail.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.309, 0.588],
+        "detailWidth": 450,
+        "region": [20.4, 52.89, 23.24, 11.85],
         "thumb": {
           "es": "Auditoría",
           "en": "Audit"
@@ -857,8 +819,8 @@ window.griffinEvidence = {
           "en": "Account activity log"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "AWS CloudTrail",
+          "en": "AWS CloudTrail"
         },
         "result": {
           "value": "Trail",
@@ -872,11 +834,9 @@ window.griffinEvidence = {
         "file": "07-eliminado-y-comprobado.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.239, 0.419],
+        "detailWidth": 607,
+        "region": [2.51, 32.66, 42.47, 18.5],
         "thumb": {
           "es": "Retiro",
           "en": "Cleanup"
@@ -969,11 +929,9 @@ window.griffinEvidence = {
         "file": "03-buckets.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.42, 0.52],
+        "detailWidth": 450,
+        "region": [31.1, 42.78, 23.08, 18.5],
         "thumb": {
           "es": "Buckets",
           "en": "Buckets"
@@ -983,8 +941,8 @@ window.griffinEvidence = {
           "en": "S3 storage"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon S3",
+          "en": "Amazon S3"
         },
         "result": {
           "value": "S3",
@@ -998,11 +956,9 @@ window.griffinEvidence = {
         "file": "05-cloudfront.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.47, 0.302],
+        "detailWidth": 450,
+        "region": [37.46, 27.75, 20.57, 4.91],
         "thumb": {
           "es": "CDN",
           "en": "CDN"
@@ -1012,8 +968,8 @@ window.griffinEvidence = {
           "en": "CloudFront distribution"
         },
         "source": {
-          "es": "AWS",
-          "en": "AWS"
+          "es": "Amazon CloudFront",
+          "en": "Amazon CloudFront"
         },
         "result": {
           "value": "CDN",
@@ -1027,11 +983,9 @@ window.griffinEvidence = {
         "file": "06-eliminado-y-comprobado.png",
         "width": 1305,
         "height": 755,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.249, 0.406],
+        "detailWidth": 598,
+        "region": [2.51, 30.06, 41.81, 21.1],
         "thumb": {
           "es": "Retiro",
           "en": "Cleanup"
@@ -1124,11 +1078,9 @@ window.griffinEvidence = {
         "file": "01-pausa-y-aprobacion.png",
         "width": 1698,
         "height": 1016,
-        "focus": [
-          0.38,
-          0.37
-        ],
-        "detailWidth": 500,
+        "focus": [0.47, 0.104],
+        "detailWidth": 598,
+        "region": [40.6, 8.8, 12.7, 3.2],
         "thumb": {
           "es": "Revisión",
           "en": "Review"

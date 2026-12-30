@@ -36,7 +36,7 @@
 
   // Keep coordinates in original image pixels regardless of the source density.
   let mode = "fit", scale = 1, marked = true;
-  function render(view, factor = 1) {
+  function render(view, factor = 1, point) {
     if (!modal.open) return;
     const {width, height, region, focus, detailWidth} = selected();
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -60,6 +60,7 @@
     if (view === "custom") {
       x = (stage.scrollLeft + w / 2 - frame.offsetLeft) / frame.offsetWidth;
       y = (stage.scrollTop + h / 2 - frame.offsetTop) / frame.offsetHeight;
+      if (point) [x, y] = point;
       target = scale * factor;
     }
     mode = view;
@@ -78,6 +79,13 @@
     plus.disabled = scale >= max;
     gallery("scale").textContent = Math.round(scale * 100) + "%";
   }
+  // Double-click the exact part of the screenshot to inspect, then return to fit.
+  stage.ondblclick = event => {
+    if (mode === "custom") return render("fit");
+    const bounds = frame.getBoundingClientRect();
+    const point = [(event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height];
+    if (point.every(n => n >= 0 && n <= 1)) render("custom", 2, point);
+  };
   fit.onclick = () => render("fit");
   detail.onclick = () => render("detail");
   plus.onclick = () => render("custom", 1.25);
@@ -85,6 +93,7 @@
   highlight.onclick = () => {
     marked = !marked;
     marker.hidden = !marked;
+    if (marked && mode === "custom") render("detail");
     highlight.setAttribute("aria-pressed", marked);
   };
   new ResizeObserver(() => render(mode)).observe(stage);
@@ -131,10 +140,19 @@
       thumb.alt = "";
       const tag = document.createElement("span");
       tag.textContent = photo.title[lang()];
-      thumb.style.objectPosition = photo.focus.map(x => x * 100 + "%").join(" ");
+      // Frame the same portion in the index, leaving room around the result.
+      const crop = document.createElement("div");
+      crop.className = "proof-thumb";
+      const {width, height, focus, detailWidth} = photo;
+      const visible = Math.min(width, height * 1.82, detailWidth * 1.45);
+      const offset = (size, center, extent) => Math.max(0, Math.min(size - extent, size * center - extent / 2));
+      thumb.style.width = 100 * width / visible + "%";
+      thumb.style.left = -100 * offset(width, focus[0], visible) / visible + "%";
+      thumb.style.top = -182 * offset(height, focus[1], visible / 1.82) / visible + "%";
+      crop.append(thumb);
       tag.dataset.number = number(i+1);
-      button.append(thumb, tag);
-      describe(button, number(i + 1) + " Â· " + photo.title[lang()]);
+      button.append(crop, tag);
+      describe(button, number(i + 1) + " · " + photo.title[lang()]);
       button.onclick = () => show(key, i);
       strip.append(button);
     });
@@ -151,11 +169,11 @@
     const title = after.series === 1
       ? label("Volver a la serie 01", "Back to series 01")
       : label("Siguiente serie ", "Next series ") + number(after.series);
-    const destination = title + " Â· " + after.project;
+    const destination = title + " · " + after.project;
     prev.classList.toggle("changes-series", first);
     next.classList.toggle("changes-series", last);
     describe(prev, first
-      ? label("Serie anterior ", "Previous series ") + number(before.series) + " Â· " + before.project
+      ? label("Serie anterior ", "Previous series ") + number(before.series) + " · " + before.project
       : label("Captura anterior", "Previous screenshot"));
     describe(next, last ? destination : label("Captura siguiente", "Next screenshot"));
     advance.hidden = !last;
@@ -189,9 +207,10 @@
     highlight.hidden = !photo.region;
     describe(highlight, label("Resaltar resultado", "Highlight result"));
     describe(plus, label("Acercar", "Zoom in"));
+    stage.title = label("Doble clic para ampliar o ajustar. Arrastra para mover.", "Double-click to zoom or fit. Drag to pan.");
     describe(minus, label("Alejar", "Zoom out"));
     gallery("scope").textContent = project.local
-      ? label("SimulaciÃ³n local", "Local simulation")
+      ? label("Simulación local", "Local simulation")
       : key === "intelligent-finops" ? label("Prueba parcial en AWS", "Partial AWS test")
       : label("Prueba en AWS", "AWS test");
     gallery("series").textContent = seriesLabel(project);
@@ -199,14 +218,14 @@
     gallery("heading").textContent = photo.title[lang()];
     const positionLabel = label("Captura ", "Screenshot ") + number(index + 1) + " / " + number(count);
     gallery("count").textContent = positionLabel;
-    gallery("original").title = "PNG Â· " + photo.width + " Ã— " + photo.height;
+    gallery("original").title = "PNG · " + photo.width + " × " + photo.height;
     download.querySelector("span").textContent = project.local ? "PNG" : "PNG 4K";
     describe(download, project.local
       ? label("Descargar PNG original", "Download original PNG")
-      : label("Descargar ampliaciÃ³n 4K", "Download 4K enlargement") +
-        " Â· 3840 Ã— " + Math.round(3840 * photo.height / photo.width));
+      : label("Descargar ampliación 4K", "Download 4K enlargement") +
+        " · 3840 × " + Math.round(3840 * photo.height / photo.width));
     gallery("caption").textContent = photo[lang()];
-    picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" Â· ");
+    picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
     const original = gallery("original").href = path(key, photo);
     picture.onerror = () => {
       picture.onerror = null;
@@ -255,7 +274,7 @@
       badge.textContent = seriesLabel(project);
       const count = project.pictures.length;
       text.data = label("Ver " + count + " capturas", "View " + count + " screenshots");
-      preview.ariaLabel = project.project + " Â· " + text.data;
+      preview.ariaLabel = project.project + " · " + text.data;
     });
     preview.append(thumb, badge, title);
     preview.onclick = () => show(key);
@@ -276,7 +295,7 @@
       series.textContent = seriesLabel(project);
       const count = project.pictures.length;
       link.querySelector("span").textContent = label(count + " capturas", count + " screenshots");
-      link.ariaLabel = link.querySelector("span").textContent + " Â· " + project.project + " Â· " + series.textContent;
+      link.ariaLabel = link.querySelector("span").textContent + " · " + project.project + " · " + series.textContent;
     });
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -312,6 +331,9 @@
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") event.preventDefault();
     if (event.key === "ArrowRight") next.click();
     if (event.key === "ArrowLeft") prev.click();
+    if (event.key === "+" || event.key === "=") plus.click();
+    if (event.key === "-") minus.click();
+    if (event.key === "0") fit.click();
     if (event.key.toLowerCase() === "z") render(mode === "fit" ? "detail" : "fit");
     if (event.key.toLowerCase() === "f" && !full.hidden) full.click();
   };
