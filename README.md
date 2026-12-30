@@ -32,7 +32,7 @@ The [sample decision brief](https://griffin-it-consulting.github.io/assets/repor
 
 [View all 42 screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence). Each screenshot includes the original, a 1920-pixel-wide version and a Full HD version with margins. The 36 AWS screenshots also include a 4K enlargement. FinOps was partially tested with synthetic data.
 
-**Secure Cloud Foundation** · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-despliegue-y-controles.png) · [No margins](assets/evidence-1920/secure-cloud-foundation/01-despliegue-y-controles.png)
+**Secure Cloud Foundation** · Edited CloudShell view · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-cloudshell-controles.png) · [No margins](assets/evidence-1920/secure-cloud-foundation/01-cloudshell-controles.png)
 
 ## Profile and website
 

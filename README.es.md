@@ -32,7 +32,7 @@ El [informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/r
 
 [Ver las 42 capturas](https://griffin-it-consulting.github.io/?lang=es#evidence). Cada captura incluye el original, una versión de 1920 px de ancho y una versión Full HD con márgenes. Las 36 de AWS también ofrecen una ampliación 4K. FinOps se probó parcialmente con datos ficticios.
 
-**Secure Cloud Foundation** · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-despliegue-y-controles.png) · [Sin márgenes](assets/evidence-1920/secure-cloud-foundation/01-despliegue-y-controles.png)
+**Secure Cloud Foundation** · Vista editada de CloudShell · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-cloudshell-controles.png) · [Sin márgenes](assets/evidence-1920/secure-cloud-foundation/01-cloudshell-controles.png)
 
 ## Perfil y sitio web
 

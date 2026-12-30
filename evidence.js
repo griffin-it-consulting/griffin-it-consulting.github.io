@@ -23,8 +23,9 @@
   const advance = gallery("continue");
   const frame = gallery("frame");
   const marker = gallery("marker"), highlight = gallery("highlight");
-  const wide = (key, photo) => "assets/evidence-1920/" + key + "/" + photo.file;
-  const highResolution = (key, photo) => "assets/evidence-4k/" + key + "/" + photo.file;
+  const previewFile = photo => photo.previewFile || photo.file;
+  const wide = (key, photo) => "assets/evidence-1920/" + key + "/" + previewFile(photo);
+  const highResolution = (key, photo) => "assets/evidence-4k/" + key + "/" + previewFile(photo);
   const number = n => String(n).padStart(2, "0");
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
   const enlarged = () => stage.classList.contains("zoomed");
@@ -124,10 +125,10 @@
     link.href = {
       original: path(key, photo),
       "1920": wide(key, photo),
-      "full-hd": "assets/evidence-full-hd/" + key + "/" + photo.file,
+      "full-hd": "assets/evidence-full-hd/" + key + "/" + previewFile(photo),
       "4k": highResolution(key, photo)
     }[format];
-    link.download = key + "-" + format + "-" + photo.file;
+    link.download = key + "-" + format + "-" + (format === "original" ? photo.file : previewFile(photo));
     link.click();
   };
 
@@ -326,7 +327,7 @@
       const button = document.createElement("button");
       const thumb = new Image();
       thumb.loading = "lazy";
-      thumb.src = path(key, photo);
+      thumb.src = photo.previewFile ? wide(key, photo) : path(key, photo);
       thumb.alt = "";
       const tag = document.createElement("span");
       tag.textContent = photo.thumb[lang()];
@@ -474,7 +475,7 @@
       thumb.loading = "lazy";
       thumb.decoding = "async";
       thumb.alt = "";
-      thumb.src = path(key, photo);
+      thumb.src = photo.previewFile ? wide(key, photo) : path(key, photo);
       thumb.style.objectPosition = photo.focus.map(x => x * 100 + "%").join(" ");
       tile.append(thumb);
       const remaining = project.pictures.length - i;
