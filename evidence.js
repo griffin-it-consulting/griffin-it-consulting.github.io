@@ -88,6 +88,7 @@
     if (!w || !h || (w === photo.width && h === photo.height)) return;
     const duration = Math.min(7800, 4100 + Math.max(0, photo.width * photo.region[2] / 100 - w) * 4);
     animations.push(frame.animate(focusFrames(photo, w, h), {duration, delay}));
+    animations.push(gallery("preview").animate([{opacity:0},{opacity:0}], {duration, delay}));
     animations.push(gallery("scale").animate([{opacity:0},{opacity:0}], {duration, delay}));
   }
 
@@ -123,7 +124,72 @@
     link.click();
   };
 
-  // Use the original PNG for display. The resized export is only for downloads.
+  // Keep the original as the fallback. Only the active screenshot needs a dense layer.
+  const dense = gallery("dense"), preview = gallery("preview");
+  let sampleId = 0, sampleKey = "";
+  function resetSample() {
+    sampleId++;
+    sampleKey = "";
+    preview.hidden = true;
+  }
+  function setSource(key, photo) {
+    resetSample();
+    dense.hidden = true;
+    dense.removeAttribute("src");
+    inset.style.width = photo.width + "px";
+    inset.style.height = photo.height + "px";
+    inset.src = picture.src = gallery("original").href = path(key, photo);
+  }
+
+  function updateDensity(photo, ratio) {
+    if (ratio <= 1 || data[picker.value].local) {
+      dense.hidden = true;
+      if (inset.src !== picture.src) inset.src = picture.src;
+      return;
+    }
+    const url = highResolution(picker.value, photo);
+    const ready = () => {
+      if (!modal.open || selected() !== photo || devicePixelRatio <= 1 ||
+          dense.getAttribute("src") !== url || !dense.naturalWidth) return;
+      dense.hidden = false;
+      if (inset.src !== dense.src) inset.src = dense.src;
+    };
+    dense.onload = ready;
+    if (dense.getAttribute("src") !== url) dense.src = url;
+    else if (dense.complete) ready();
+  }
+
+  // Sample once at the physical size of the fitted view. Never zoom this reduced bitmap.
+  async function sampleFit(photo) {
+    const ratio = window.devicePixelRatio || 1;
+    updateDensity(photo, ratio);
+    const w = Math.round(zoom.clientWidth * ratio), h = Math.round(zoom.clientHeight * ratio);
+    const key = [picture.src, w, h].join("|");
+    if (sampleKey === key) return;
+    resetSample();
+    if (!window.createImageBitmap || !w || !h || w >= photo.width || h >= photo.height) return;
+    const ticket = sampleId;
+    sampleKey = key;
+    let bitmap;
+    try {
+      await picture.decode();
+      if (ticket !== sampleId) return;
+      bitmap = await createImageBitmap(picture, {
+        resizeWidth:w, resizeHeight:h, resizeQuality:"high"
+      });
+      if (ticket !== sampleId || bitmap.width !== w || bitmap.height !== h) return;
+      preview.width = w;
+      preview.height = h;
+      preview.getContext("2d").drawImage(bitmap, 0, 0);
+      preview.hidden = false;
+    } catch {
+      // Unsupported resampling or interrupted decoding leaves the PNG visible.
+      if (ticket === sampleId) resetSample();
+    } finally {
+      bitmap?.close();
+    }
+  }
+  window.addEventListener("resize", () => { if (modal.open) sampleFit(selected()); });
   function fitImage() {
     if (!modal.open) return;
     const {width, height, focus} = selected();
@@ -142,6 +208,7 @@
     describe(magnify, action);
     zoom.ariaLabel = action;
     magnify.setAttribute("aria-pressed", active);
+    sampleFit(selected());
     gallery("scale").textContent = Math.round(scale * 100) + "%";
 
     // When space permits, show an unscaled portion below the full image.
@@ -156,7 +223,10 @@
       // Center short rows. For long logs retain the curated start of the line.
       const center = region && width * region[2] / 100 <= pane.clientWidth * 1.05
         ? (region[0] + region[2] / 2) / 100 : focus[0];
-      inset.style.left = offset(center, width, pane.clientWidth) + "px";
+      // Keep the start of wide terminal lines visible in narrow detail panes.
+      const left = region && region[0] < 5 && width * region[2] / 100 > pane.clientWidth
+        ? 0 : offset(center, width, pane.clientWidth);
+      inset.style.left = left + 'px';
       inset.style.top = offset(focus[1], height, pane.clientHeight) + "px";
     }
   }
@@ -321,7 +391,7 @@
         " · 3840 × " + Math.round(3840 * photo.height / photo.width));
     gallery("caption").textContent = photo[lang()];
     picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
-    inset.src = picture.src = gallery("original").href = path(key, photo);
+    setSource(key, photo);
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;
     gallery("ci").href = project.run;
     if (!modal.open || strip.dataset.key !== key) {
@@ -428,6 +498,9 @@
   close.onclick = () => modal.close();
   modal.onclose = () => {
     stopMotion();
+    resetSample();
+    dense.removeAttribute("src");
+    preview.width = preview.height = 0;
     drag = null;
     if (enteredFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (!modal.open && location.hash.startsWith("#evidence-"))
