@@ -454,7 +454,7 @@
 
   // Swipe between screenshots, or pan a magnified image with the mouse.
   stage.onpointerdown = event => {
-    if (event.button !== 0 || !event.isPrimary) return;
+    if (event.button !== 0 || !event.isPrimary || drag) return;
     for (const animation of animations) if (animation.playState === "running") animation.pause();
     dragged = false;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop};
@@ -466,7 +466,8 @@
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (Math.hypot(dx, dy) > 7) dragged = true;
-    if (!enlarged() && !reduced.matches && dragged && Math.abs(dx) > Math.abs(dy)) {
+    if (!drag.axis && dragged) drag.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
+    if (!enlarged() && !reduced.matches && drag.axis === "x") {
       const limit = Math.min(160, stage.clientWidth * .35);
       drag.offset = limit ? limit * Math.tanh(dx / limit) : 0;
       dragOffset(drag.offset);
@@ -476,6 +477,9 @@
       stage.scrollTop = drag.top - dy;
     }
   };
+  stage.addEventListener("lostpointercapture", event => {
+    if (drag?.id === event.pointerId) endDrag();
+  });
   function endDrag(snapBack = true) {
     const offset = drag?.offset;
     if (snapBack && offset) {
@@ -495,7 +499,7 @@
   stage.onpointerup = event => {
     if (drag?.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    const swipe = !enlarged() && Math.abs(dx) > Math.max(38, Math.abs(dy) * 1.3);
+    const swipe = !enlarged() && drag.axis !== "y" && Math.abs(dx) > Math.max(38, Math.abs(dy) * 1.3);
     endDrag(!swipe);
     if (swipe) {
       dragged = true;

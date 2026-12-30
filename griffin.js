@@ -8,7 +8,7 @@
   const labels = [...document.querySelectorAll("[data-es]")].map(el => [el, el.textContent]);
   const evidenceLinks = [...document.querySelectorAll("[data-es-url]")].map(el => [el, el.href]);
   const requested = params.get("lang");
-  const initial = requested === "es" || (!requested && navigator.language.startsWith("es")) ? "es" : "en";
+  const initial = (requested === "es" || (!requested && navigator.language.startsWith("es"))) ? "es" : "en";
 
   function translate(lang) {
     const es = lang === "es";
@@ -54,6 +54,20 @@
   }
   fields.plan.addEventListener("change", updateEstimate);
   fields.service.addEventListener("change", updateEstimate);
+  const smallScreen = matchMedia("(max-width: 740px)");
+  const scopeToggle = find("#scope-toggle");
+  function syncScope() {
+    scopeToggle.hidden = !smallScreen.matches;
+    const folded = smallScreen.matches && scopeToggle.getAttribute("aria-expanded") === "false";
+    find("#scope-exclusions").hidden = find("#scope-session").hidden = folded;
+  }
+  scopeToggle.onclick = () => {
+    scopeToggle.setAttribute("aria-expanded", scopeToggle.getAttribute("aria-expanded") !== "true");
+    syncScope();
+  };
+  smallScreen.addEventListener("change", syncScope);
+  syncScope();
+
   function contact(service, plan, meeting) {
     fields.service.value = service || "General";
     if (!fields.service.value) fields.service.value = "General";
@@ -62,6 +76,8 @@
     appointment();
     updateEstimate();
     dialog.showModal();
+    dialog.scrollTop = 0;
+    if (smallScreen.matches) find("#contact-title").focus({preventScroll:true});
   }
   for (const link of document.querySelectorAll("[data-inquiry]")) {
     link.onclick = event => {
@@ -261,7 +277,7 @@
     header.classList.toggle("menu-open",state);
     menu.querySelector("path").setAttribute("d",state?"M5 5l14 14M5 19 19 5":"M4 8h16M4 16h16");
   }
-  matchMedia("(max-width: 740px)").addEventListener("change", () => setMenu(false));
+  smallScreen.addEventListener("change", () => setMenu(false));
   menu.onclick = event => {
     const opening = !header.classList.contains("menu-open");
     setMenu(opening);

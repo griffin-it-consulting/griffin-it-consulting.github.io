@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=40">
+  <link rel="stylesheet" href="griffin.css?v=41">
   <script defer src="evidence-data.js?v=10"></script>
-  <script defer src="griffin.js?v=21"></script>
-  <script defer src="evidence.js?v=22"></script>
+  <script defer src="griffin.js?v=22"></script>
+  <script defer src="evidence.js?v=23"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -532,11 +532,15 @@
           <h3 data-es="Diagnóstico inicial · USD 49–79">Starter review · USD 49–79</h3>
           <p data-es="Recibes un informe con riesgos, prioridades y acciones recomendadas en 2 días. Incluye una revisión del informe.">Get a written report with risks, priorities and recommended actions in 2 days. One revision is included.</p>
         </div>
-        <div>
+        <button type="button" id="scope-toggle" aria-expanded="false" aria-controls="scope-exclusions scope-session" hidden>
+          <span data-es="Condiciones y sesión de cierre">Terms and follow-up session</span>
+          <svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg>
+        </button>
+        <div id="scope-exclusions">
           <h3 data-es="Qué queda fuera">What’s excluded</h3>
           <p data-es="El diagnóstico cubre un solo servicio. No incluye cambios en tu infraestructura, despliegues ni soporte continuo.">The review covers one service. Infrastructure changes, deployments and ongoing support are excluded.</p>
         </div>
-        <div>
+        <div id="scope-session">
           <h3 data-es="Sesión de cierre">Follow-up session</h3>
           <p data-es="Revisamos los hallazgos con tu equipo y acordamos qué corregir primero. La sesión se cotiza por separado.">We review the findings with your team and agree on what to fix first. The session is quoted separately.</p>
           <a data-inquiry data-plan="Follow-up" href="contact.html"><span data-es="Cotizar sesión de cierre">Get a session quote</span><span aria-hidden="true">→</span></a>
@@ -849,7 +853,7 @@
   </footer>
   <dialog aria-labelledby="contact-title">
     <div class="heading">
-      <h2 id="contact-title" data-es="Contacto">Contact</h2>
+      <h2 id="contact-title" tabindex="-1" data-es="Contacto">Contact</h2>
       <button type="button" id="close" aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <form action="https://formsubmit.co/emanuelgm1998@gmail.com" method="post">
@@ -857,8 +861,8 @@
       <input type="hidden" name="_subject" value="Griffin IT Consulting | Project inquiry">
       <input type="hidden" name="_template" value="table">
       <div class="pair">
-        <label><span data-es="Nombre">Name</span><input name="name" required autocomplete="name" maxlength="100"></label>
-        <label><span data-es="Correo">Email</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+        <label><span data-es="Nombre">Name</span><input name="name" required autocomplete="name" enterkeyhint="next" maxlength="100"></label>
+        <label><span data-es="Correo">Email</span><input type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254"></label>
       </div>
       <div class="pair">
         <label><span data-es="Servicio">Service</span><select name="service">
