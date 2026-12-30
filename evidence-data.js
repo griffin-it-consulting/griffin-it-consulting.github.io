@@ -7,11 +7,12 @@ window.griffinEvidence = {
     "pictures": [
       {
         "file": "01-despliegue-y-controles.png",
+        "previewFile": "01-cloudshell-controles.png",
         "originalSize": [1280, 511],
         "width": 1920,
-        "height": 766,
-        "focus": [0.149, 0.4],
-        "detailWidth": 397,
+        "height": 1024,
+        "focus": [0.181, 0.338],
+        "detailWidth": 630,
         "thumb": {
           "es": "Controles",
           "en": "Controls"
@@ -20,8 +21,8 @@ window.griffinEvidence = {
           "es": "Protección del bucket de auditoría",
           "en": "Audit bucket protection"
         },
-        "region": [1.25, 35, 29, 6.6],
-        "source": {"es":"AWS CloudShell","en":"AWS CloudShell"},
+        "region": [2, 32.5, 32.2, 2.6],
+        "source": {"es":"CloudShell · Vista editada","en":"CloudShell · Edited view"},
         "result": {"value":"4/4","es":"bloqueos de acceso público activos","en":"public access blocks enabled"},
         "es": "El bucket de auditoría de S3 usa una clave de AWS KMS para cifrar los registros.",
         "en": "The S3 audit bucket uses an AWS KMS key to encrypt its logs."
