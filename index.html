@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=34">
-  <script defer src="evidence-data.js?v=8"></script>
+  <link rel="stylesheet" href="griffin.css?v=35">
+  <script defer src="evidence-data.js?v=9"></script>
   <script defer src="griffin.js?v=17"></script>
-  <script defer src="evidence.js?v=17"></script>
+  <script defer src="evidence.js?v=18"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -887,10 +887,17 @@
         <a id="gallery-original" target="_blank" rel="noopener" data-es="Original ↗">Original ↗</a>
         <a id="gallery-readme" target="_blank" rel="noopener">README ↗</a>
         <a id="gallery-ci" target="_blank" rel="noopener">GitHub Actions ↗</a>
-        <button class="cinema-action" id="gallery-download">
+        <div class="cinema-action" id="gallery-download">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-          <span>PNG 4K</span>
-        </button>
+          <span aria-hidden="true">PNG ▾</span>
+          <select id="gallery-formats" aria-label="Download PNG">
+            <option value="" disabled selected data-es="Descargar PNG">Download PNG</option>
+            <option value="full-hd">Full HD · 1920 × 1080</option>
+            <option value="1920" data-es="1920 px · Sin márgenes">1920 px · No margins</option>
+            <option value="original">Original</option>
+            <option value="4k" id="gallery-4k" data-es="Ampliación 4K · 3840 px">4K enlargement · 3840 px</option>
+          </select>
+        </div>
       </div>
       <span id="gallery-scale"></span>
       <button class="cinema-action" id="gallery-magnify" aria-pressed="false">

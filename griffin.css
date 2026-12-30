@@ -359,9 +359,11 @@ form a{margin:auto}
 #gallery-prev.changes-series svg{transform:translateX(-2px)}
 .gallery-links{gap:18px;color:#b6c2d0;font-size:.8rem;margin-right:5px}
 .gallery-links a{min-height:38px;white-space:nowrap}
-#gallery-download{width:auto;color:var(--gold);font-size:.82rem;font-weight:540;gap:8px;border:1px solid #dcb36f4a;border-radius:8px;padding:0 13px;margin-right:6px}
+#gallery-download{position:relative;display:flex;align-items:center;width:auto;color:var(--gold);font-size:.82rem;font-weight:540;gap:8px;border:1px solid #dcb36f4a;border-radius:8px;padding:0 13px;margin-right:6px}
 #gallery-download svg{width:17px;height:17px}
-#gallery-download:disabled{opacity:.45;cursor:wait}
+#gallery-download:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+#gallery-formats{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#gallery-formats option{color:#eff3fa;background:#10151e}
 #gallery-stage{
   grid-area:stage;min-width:0;min-height:0;margin-block:clamp(12px,2.2vh,28px);
   overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
