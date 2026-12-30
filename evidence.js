@@ -464,7 +464,21 @@
       show(link.dataset.project);
     };
   }
-  for (const link of document.querySelectorAll(".evidence-list a")) {
+  const filters = document.querySelector(".evidence-filters");
+  const rows = [...document.querySelectorAll(".evidence-list a")];
+  const options = filters.querySelectorAll("button");
+  for (const button of options) {
+    const scope = button.dataset.scope;
+    const matches = rows.filter(row => scope === "all" || row.dataset.scope === scope);
+    button.querySelector("b").textContent = matches.reduce((sum, row) =>
+      sum + data[row.hash.slice("#evidence-".length)].pictures.length, 0);
+    button.onclick = () => {
+      for (const option of options) option.setAttribute("aria-pressed", option === button);
+      for (const row of rows) row.hidden = !matches.includes(row);
+    };
+  }
+  filters.hidden = false;
+  for (const link of rows) {
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
