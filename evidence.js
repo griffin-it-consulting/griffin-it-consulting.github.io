@@ -5,26 +5,50 @@
   const modal = byId("gallery");
   if (!data || !modal.showModal) return;
   const picker = gallery("project"), strip = gallery("strip"), stage = gallery("stage");
-  const picture = gallery("image");
+  const picture = gallery("image"), zoom = gallery("zoom"), magnify = gallery("magnify");
   const prev = gallery("prev"), next = gallery("next"), full = gallery("full");
   const close = gallery("close"), open = byId("show-evidence");
   const lang = () => document.documentElement.lang;
   const label = (es, en) => lang() === "es" ? es : en;
   const path = (key, photo) => "assets/evidence/" + key + "/" + photo.file;
-  let index, savedHash = "", drag, enteredFull = false;
+  let index, savedHash = "", drag, dragged, enteredFull = false;
 
   function describe(button, text) {
     button.title = text;
     button.setAttribute("aria-label", text);
   }
 
-  const download = gallery("download"), advance = gallery("continue");
-  const frame = gallery("frame"), marker = gallery("marker"), highlight = gallery("highlight");
-  const fit = gallery("fit"), detail = gallery("detail"), plus = gallery("plus"), minus = gallery("minus");
+  const download = gallery("download");
+  const detail = gallery("detail"), inset = gallery("crop");
+  const advance = gallery("continue");
+  const frame = gallery("frame");
+  const marker = gallery("marker"), highlight = gallery("highlight");
   const highResolution = (key, photo) => "assets/evidence-4k/" + key + "/" + photo.file;
   const number = n => String(n).padStart(2, "0");
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
+  const enlarged = () => stage.classList.contains("zoomed");
   const selected = () => data[picker.value].pictures[index];
+  // The annotation is a separate layer. It never enters the original or the PNG export.
+  function showResult(photo) {
+    const {result} = photo;
+    gallery("source").textContent = photo.source[lang()];
+    gallery("value").textContent = result.value;
+    gallery("measure").textContent = result[lang()];
+    highlight.hidden = !photo.region;
+    marker.hidden = !photo.region || highlight.getAttribute("aria-pressed") !== "true";
+    if (!photo.region) return;
+    const [left,top,width,height] = photo.region;
+    marker.style.left = left + "%";
+    marker.style.top = top + "%";
+    marker.style.width = width + "%";
+    marker.style.height = height + "%";
+    highlight.title = label("Resaltar resultado en la captura", "Highlight result in screenshot");
+  }
+  highlight.onclick = () => {
+    marker.hidden = !marker.hidden;
+    highlight.setAttribute("aria-pressed", !marker.hidden);
+  };
+
   download.onclick = () => {
     const key = picker.value, photo = selected();
     const local = data[key].local;
@@ -34,78 +58,94 @@
     link.click();
   };
 
-  // Keep coordinates in original image pixels regardless of the source density.
-  let mode = "fit", scale = 1, marked = true;
-  function render(view, factor = 1, point) {
+  // Use the original PNG for display. The resized export is only for downloads.
+  function fitImage() {
     if (!modal.open) return;
-    const {width, height, region, focus, detailWidth} = selected();
+    const {width, height, focus} = selected();
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    const base = Math.min(w / width, h / height);
-    const max = Math.max(4, base * 2);
-    let [x, y] = focus;
-    let target = w / (detailWidth * 1.32);
-    if (region) {
-      const [left, top, rw, rh] = region;
-      Object.assign(marker.style, {left:left+"%", top:top+"%", width:rw+"%", height:rh+"%"});
-      x = (left + rw / 2) / 100;
-      y = (top + rh / 2) / 100;
-      target = Math.min(target, w / (width * rw * .011), h / (height * rh * .012));
-    }
-    // On narrow screens, start at the relevant output instead of shrinking long log lines.
-    if (view === "detail" && target < 1 && w < 800) {
-      target = Math.min(1, h / (height * (region?.[3] || 15) * .011));
-      x = focus[0];
-    }
-    if (view === "custom") {
-      x = (stage.scrollLeft + w / 2 - frame.offsetLeft) / frame.offsetWidth;
-      y = (stage.scrollTop + h / 2 - frame.offsetTop) / frame.offsetHeight;
-      if (point) [x, y] = point;
-      target = scale * factor;
-    }
-    mode = view;
-    scale = view === "fit" ? base : Math.max(base, Math.min(max, target));
-    const fw = Math.round(width * scale), fh = Math.round(height * scale);
-    frame.style.width = fw + "px";
-    frame.style.height = fh + "px";
-    frame.style.marginTop = Math.max(0, (h - fh) / 2) + "px";
-    stage.scrollTo({left:x * fw - w / 2, top:y * fh - h / 2, behavior:"instant"});
-    stage.classList.toggle("movable", scale > base);
-    marker.hidden = !region || !marked;
-    highlight.setAttribute("aria-pressed", marked);
-    detail.setAttribute("aria-pressed", mode === "detail");
-    fit.setAttribute("aria-pressed", mode === "fit");
-    minus.disabled = scale <= base;
-    plus.disabled = scale >= max;
+    const fit = Math.min(1, w / width, h / height);
+    if (fit === 1) stage.classList.remove("zoomed");
+    const active = enlarged();
+    const scale = active ? 1 : fit;
+    const available = fit < 1;
+    zoom.style.width = Math.floor(width * scale) + "px";
+    zoom.style.height = Math.floor(height * scale) + "px";
+    magnify.disabled = zoom.disabled = !available;
+    const action = active ? label("Ajustar a la pantalla", "Fit to screen")
+      : label("Tamaño original", "Actual size") + " · 100%";
+    describe(magnify, action);
+    zoom.ariaLabel = action;
+    magnify.setAttribute("aria-pressed", active);
     gallery("scale").textContent = Math.round(scale * 100) + "%";
+
+    // When space permits, show an unscaled portion below the full image.
+    const space = h - zoom.offsetHeight;
+    detail.hidden = active || fit >= .86 || space < 165;
+    if (!detail.hidden) {
+      const pane = inset.parentElement;
+      pane.style.height = Math.min(175, space - 60) + "px";
+      const offset = (center, size, extent) =>
+        Math.min(0, Math.max(extent - size, Math.round(extent / 2 - center * size)));
+      const region = selected().region;
+      // Center short rows. For long logs retain the curated start of the line.
+      const center = region && width * region[2] / 100 <= pane.clientWidth * 1.05
+        ? (region[0] + region[2] / 2) / 100 : focus[0];
+      inset.style.left = offset(center, width, pane.clientWidth) + "px";
+      inset.style.top = offset(focus[1], height, pane.clientHeight) + "px";
+    }
   }
-  // Double-click the exact part of the screenshot to inspect, then return to fit.
-  stage.ondblclick = event => {
-    if (mode === "custom") return render("fit");
-    const bounds = frame.getBoundingClientRect();
-    const point = [(event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height];
-    if (point.every(n => n >= 0 && n <= 1)) render("custom", 2, point);
+  new ResizeObserver(fitImage).observe(stage);
+  function setZoom(active, point) {
+    const {width,height,focus} = selected();
+    const box = frame.getBoundingClientRect();
+    const x = point ? (point.clientX - box.left) / box.width : focus[0];
+    const y = point ? (point.clientY - box.top) / box.height : focus[1];
+    stage.classList.toggle("zoomed", active);
+    fitImage();
+    stage.scrollLeft = active ? Math.round(x * width - stage.clientWidth / 2) : 0;
+    stage.scrollTop = active ? Math.round(y * height - stage.clientHeight / 2) : 0;
+  }
+  detail.onclick = event => {
+    if (event.detail && dragged) return;
+    zoom.focus({preventScroll:true});
+    setZoom(true);
   };
-  fit.onclick = () => render("fit");
-  detail.onclick = () => render("detail");
-  plus.onclick = () => render("custom", 1.25);
-  minus.onclick = () => render("custom", .8);
-  highlight.onclick = () => {
-    marked = !marked;
-    marker.hidden = !marked;
-    if (marked && mode === "custom") render("detail");
-    highlight.setAttribute("aria-pressed", marked);
+  magnify.onclick = () => setZoom(!enlarged());
+  zoom.onclick = event => {
+    if (event.detail && dragged) return;
+    setZoom(!enlarged(), event.detail ? event : null);
   };
-  new ResizeObserver(() => render(mode)).observe(stage);
+
+  // Swipe between screenshots, or pan a magnified image with the mouse.
   stage.onpointerdown = event => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    stage.setPointerCapture(event.pointerId);
-    drag = [event.clientX + stage.scrollLeft, event.clientY + stage.scrollTop];
+    if (event.button !== 0 || !event.isPrimary) return;
+    dragged = false;
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop};
+    (event.target.closest("button") || stage).setPointerCapture(event.pointerId);
   };
   stage.onpointermove = event => {
-    if (drag) stage.scrollTo(drag[0] - event.clientX, drag[1] - event.clientY);
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 7) dragged = true;
+    if (enlarged() && event.pointerType === "mouse") {
+      stage.scrollLeft = drag.left - dx;
+      stage.scrollTop = drag.top - dy;
+    }
   };
-  stage.onlostpointercapture = () => { drag = null; };
+  function endDrag() {
+    drag = null;
+  }
+  stage.onpointerup = event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    endDrag();
+    if (!enlarged() && Math.abs(dx) > Math.max(38, Math.abs(dy) * 1.3)) {
+      dragged = true;
+      (dx < 0 ? next : prev).click();
+    }
+  };
+  stage.onpointercancel = endDrag;
 
   function fullscreenLabel() {
     const active = Boolean(document.fullscreenElement);
@@ -139,19 +179,10 @@
       thumb.src = path(key, photo);
       thumb.alt = "";
       const tag = document.createElement("span");
-      tag.textContent = photo.title[lang()];
-      // Frame the same portion in the index, leaving room around the result.
-      const crop = document.createElement("div");
-      crop.className = "proof-thumb";
-      const {width, height, focus, detailWidth} = photo;
-      const visible = Math.min(width, height * 1.82, detailWidth * 1.45);
-      const offset = (size, center, extent) => Math.max(0, Math.min(size - extent, size * center - extent / 2));
-      thumb.style.width = 100 * width / visible + "%";
-      thumb.style.left = -100 * offset(width, focus[0], visible) / visible + "%";
-      thumb.style.top = -182 * offset(height, focus[1], visible / 1.82) / visible + "%";
-      crop.append(thumb);
+      tag.textContent = photo.thumb[lang()];
+      tag.dataset.title = photo.title[lang()];
       tag.dataset.number = number(i+1);
-      button.append(crop, tag);
+      button.append(thumb, tag);
       describe(button, number(i + 1) + " · " + photo.title[lang()]);
       button.onclick = () => show(key, i);
       strip.append(button);
@@ -201,14 +232,7 @@
     updateNavigation(count);
     fullscreenLabel();
     modal.dataset.scope = project.local ? "local" : key === "intelligent-finops" ? "partial" : "aws";
-    gallery("source").textContent = photo.source[lang()];
-    gallery("value").textContent = photo.result.value;
-    gallery("measure").textContent = photo.result[lang()];
-    highlight.hidden = !photo.region;
-    describe(highlight, label("Resaltar resultado", "Highlight result"));
-    describe(plus, label("Acercar", "Zoom in"));
-    stage.title = label("Doble clic para ampliar o ajustar. Arrastra para mover.", "Double-click to zoom or fit. Drag to pan.");
-    describe(minus, label("Alejar", "Zoom out"));
+    showResult(photo);
     gallery("scope").textContent = project.local
       ? label("Simulación local", "Local simulation")
       : key === "intelligent-finops" ? label("Prueba parcial en AWS", "Partial AWS test")
@@ -217,7 +241,7 @@
     gallery("name").textContent = project.project;
     gallery("heading").textContent = photo.title[lang()];
     const positionLabel = label("Captura ", "Screenshot ") + number(index + 1) + " / " + number(count);
-    gallery("count").textContent = positionLabel;
+    gallery("count").textContent = gallery("position").textContent = positionLabel;
     gallery("original").title = "PNG · " + photo.width + " × " + photo.height;
     download.querySelector("span").textContent = project.local ? "PNG" : "PNG 4K";
     describe(download, project.local
@@ -226,12 +250,7 @@
         " · 3840 × " + Math.round(3840 * photo.height / photo.width));
     gallery("caption").textContent = photo[lang()];
     picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
-    const original = gallery("original").href = path(key, photo);
-    picture.onerror = () => {
-      picture.onerror = null;
-      picture.src = original;
-    };
-    picture.src = project.local ? original : highResolution(key, photo);
+    inset.src = picture.src = gallery("original").href = path(key, photo);
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;
     gallery("ci").href = project.run;
     if (!modal.open || strip.dataset.key !== key) {
@@ -245,7 +264,7 @@
     }
     const activeThumb = strip.children[index];
     activeThumb.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
-    render(photo.region ? "detail" : "fit");
+    setZoom(false);
     history.replaceState(null, "", "#evidence-" + key + (index ? "/" + (index + 1) : ""));
   }
 
@@ -322,7 +341,7 @@
   };
   modal.onkeydown = event => {
     if (event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.shiftKey && event.key.startsWith("Arrow")) {
+    if (enlarged() && event.key.startsWith("Arrow")) {
       event.preventDefault();
       const directions = {ArrowLeft:[-90,0], ArrowRight:[90,0], ArrowUp:[0,-90], ArrowDown:[0,90]};
       if (directions[event.key]) stage.scrollBy(...directions[event.key]);
@@ -331,10 +350,7 @@
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") event.preventDefault();
     if (event.key === "ArrowRight") next.click();
     if (event.key === "ArrowLeft") prev.click();
-    if (event.key === "+" || event.key === "=") plus.click();
-    if (event.key === "-") minus.click();
-    if (event.key === "0") fit.click();
-    if (event.key.toLowerCase() === "z") render(mode === "fit" ? "detail" : "fit");
+    if (event.key.toLowerCase() === "z") magnify.click();
     if (event.key.toLowerCase() === "f" && !full.hidden) full.click();
   };
   close.onclick = () => modal.close();
