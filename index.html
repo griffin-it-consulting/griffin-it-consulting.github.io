@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=37">
+  <link rel="stylesheet" href="griffin.css?v=38">
   <script defer src="evidence-data.js?v=10"></script>
-  <script defer src="griffin.js?v=18"></script>
-  <script defer src="evidence.js?v=21"></script>
+  <script defer src="griffin.js?v=19"></script>
+  <script defer src="evidence.js?v=22"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -905,7 +905,7 @@
         <span role="status" id="gallery-notice"></span>
         <a id="gallery-original" target="_blank" rel="noopener" data-es="Original ↗">Original ↗</a>
         <a id="gallery-readme" target="_blank" rel="noopener">README ↗</a>
-        <a id="gallery-ci" target="_blank" rel="noopener">GitHub Actions ↗</a>
+        <a id="gallery-ci" aria-label="GitHub Actions" target="_blank" rel="noopener"><span>GitHub </span>Actions ↗</a>
         <div class="cinema-action" id="gallery-download">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
           <span aria-hidden="true">PNG ▾</span>
@@ -918,6 +918,7 @@
           </select>
         </div>
       </div>
+      <button type="button" id="gallery-fit" data-es="Ajustar">Fit</button>
       <span id="gallery-scale"></span>
       <button type="button" class="cinema-action" id="gallery-motion" aria-controls="gallery-frame" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -939,8 +940,8 @@
     <div id="gallery-stage">
       <button id="gallery-zoom" aria-describedby="gallery-caption">
         <span id="gallery-frame">
-          <img id="gallery-image" draggable="false" alt="">
-          <img id="gallery-dense" alt="" aria-hidden="true" draggable="false" hidden>
+          <img fetchpriority="high" id="gallery-image" draggable="false" alt="">
+          <img decoding="async" id="gallery-dense" alt="" aria-hidden="true" draggable="false" hidden>
           <canvas id="gallery-preview" aria-hidden="true" hidden></canvas>
           <span id="gallery-marker" aria-hidden="true"></span>
         </span>

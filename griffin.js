@@ -8,7 +8,7 @@
   const labels = [...document.querySelectorAll("[data-es]")].map(el => [el, el.textContent]);
   const evidenceLinks = [...document.querySelectorAll("[data-es-url]")].map(el => [el, el.href]);
   const requested = params.get("lang");
-  const initial = requested === "es" ? "es" : "en";
+  const initial = requested === "es" || (!requested && navigator.language.startsWith("es")) ? "es" : "en";
 
   function translate(lang) {
     const es = lang === "es";
@@ -257,7 +257,14 @@
     menu.querySelector("path").setAttribute("d",state?"M5 5l14 14M5 19 19 5":"M4 8h16M4 16h16");
   }
   matchMedia("(max-width: 740px)").addEventListener("change", () => setMenu(false));
-  menu.onclick=()=>setMenu(!header.classList.contains("menu-open"));
+  menu.onclick = event => {
+    const opening = !header.classList.contains("menu-open");
+    setMenu(opening);
+    if (opening && event.detail === 0) find("#primary-nav a").focus();
+  };
+  window.addEventListener("scroll", () => {
+    if (header.classList.contains("menu-open")) setMenu(false);
+  }, {passive:true});
   document.addEventListener("click",e=>{if(header.classList.contains("menu-open") && !menu.contains(e.target))setMenu(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&header.classList.contains("menu-open")){setMenu(false);menu.focus()}});
   // Close the mobile menu when focus moves into the page.

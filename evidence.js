@@ -37,6 +37,7 @@
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
   const enlarged = () => stage.classList.contains("zoomed");
   const selected = () => data[picker.value].pictures[index];
+  const phone = matchMedia("(max-width: 790px), (max-height: 510px) and (pointer: coarse)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let generation = 0, outgoing, idleLoad;
   const glide = "cubic-bezier(.33,0,.18,1)";
@@ -79,10 +80,20 @@
   const share = gallery("share"), notice = gallery("notice");
   let noticeTimer;
   share.onclick = async () => {
-    const url = location.href;
+    const link = new URL(location.href);
+    link.searchParams.set("lang", lang());
+    const url = link.href, start = location.href;
+    if (phone.matches && navigator.share) {
+      try {
+        await navigator.share({title:gallery("heading").textContent, url});
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(url);
-      if (url !== location.href || !modal.open) return;
+      if (start !== location.href || !modal.open) return;
       notice.textContent = label("Enlace copiado", "Link copied");
       clearTimeout(noticeTimer);
       noticeTimer = setTimeout(() => notice.textContent = "", 2200);
@@ -157,7 +168,7 @@
   }
 
   function warmNeighbor(direction) {
-    if (navigator.connection?.saveData) return;
+    if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "")) return;
     const key = picker.value, photo = data[key].pictures[index + (direction || 1)];
     if (!photo) return;
     idleLoad = setTimeout(() => {
@@ -298,14 +309,15 @@
   }
 
   function updateDensity(photo, ratio) {
-    if (ratio <= 1 || data[picker.value].local) {
+    // A fitted phone image already has enough pixels at 1920 px.
+    if (ratio <= 1 || data[picker.value].local || (phone.matches && !enlarged())) {
       dense.hidden = true;
       if (inset.src !== picture.src) inset.src = picture.src;
       return;
     }
     const url = highResolution(picker.value, photo);
     const ready = () => {
-      if (!modal.open || selected() !== photo || devicePixelRatio <= 1 ||
+      if (!modal.open || selected() !== photo || devicePixelRatio <= 1 || (phone.matches && !enlarged()) ||
           dense.getAttribute("src") !== url || !dense.naturalWidth) return;
       dense.hidden = false;
       if (inset.src !== dense.src) inset.src = dense.src;
@@ -393,15 +405,30 @@
     }
   }
   new ResizeObserver(fitImage).observe(stage);
+  // Preserve the point being inspected when rotating the phone.
+  let previousSize;
+  const rememberSize = new ResizeObserver(() => {
+    if (!modal.open) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (enlarged() && previousSize?.zoomed) {
+      stage.scrollBy((previousSize.w - w)/2, (previousSize.h - h)/2);
+    }
+    previousSize = {w, h, zoomed:enlarged()};
+  });
+  rememberSize.observe(stage);
   function setZoom(active, point) {
     const box = frame.getBoundingClientRect();
     stopMotion();
     const {width,height,focus} = selected();
     const x = point ? (point.clientX - box.left) / box.width : focus[0];
     const y = point ? (point.clientY - box.top) / box.height : focus[1];
+    previousSize = null;
     stage.classList.toggle("zoomed", active);
     fitImage();
-    stage.scrollLeft = active ? Math.round(x * width - stage.clientWidth / 2) : 0;
+    const region = selected().region;
+    const wideLine = phone.matches && !point && region && region[2] * width / 100 > stage.clientWidth;
+    const left = wideLine ? region[0] * width / 100 - 12 : x * width - stage.clientWidth / 2;
+    stage.scrollLeft = active ? Math.max(0, Math.round(left)) : 0;
     stage.scrollTop = active ? Math.round(y * height - stage.clientHeight / 2) : 0;
   }
   detail.onclick = event => {
@@ -409,6 +436,16 @@
     zoom.focus({preventScroll:true});
     setZoom(true);
   };
+  gallery("fit").onclick = () => {
+    setZoom(false);
+    zoom.focus({preventScroll:true});
+  };
+  modal.addEventListener("cancel", event => {
+    if (phone.matches && enlarged()) {
+      event.preventDefault();
+      gallery("fit").click();
+    }
+  });
   magnify.onclick = () => setZoom(!enlarged());
   zoom.onclick = event => {
     if (event.detail && dragged) return;
@@ -421,7 +458,9 @@
     for (const animation of animations) if (animation.playState === "running") animation.pause();
     dragged = false;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop};
-    (event.target.closest("button") || stage).setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse" || !enlarged()) {
+      (event.target.closest("button") || stage).setPointerCapture(event.pointerId);
+    }
   };
   stage.onpointermove = event => {
     if (drag?.id !== event.pointerId) return;
@@ -463,7 +502,9 @@
       (dx < 0 ? next : prev).click();
     }
   };
-  stage.onpointercancel = () => endDrag();
+  stage.onpointercancel = event => {
+    if (drag?.id === event.pointerId) endDrag();
+  };
 
   function fullscreenLabel() {
     const active = Boolean(document.fullscreenElement);
@@ -574,7 +615,9 @@
     gallery("original").title = "PNG · " + photo.originalSize.join(" × ");
     formats.value = "";
     gallery("4k").disabled = gallery("4k").hidden = !!project.local;
-    describe(share, label("Copiar enlace de esta captura", "Copy screenshot link"));
+    describe(share, phone.matches && navigator.share
+      ? label("Compartir captura", "Share screenshot")
+      : label("Copiar enlace de esta captura", "Copy screenshot link"));
     notice.textContent = "";
     describe(formats, label("Descargar captura PNG", "Download screenshot as PNG"));
     gallery("caption").textContent = photo[lang()];
@@ -730,14 +773,21 @@
     if (event.key.toLowerCase() === "z") magnify.click();
     if (event.key.toLowerCase() === "f" && !full.hidden) full.click();
   };
-  close.onclick = () => modal.close();
+  function resetPicker() {
+    for (const option of picker.options) option.hidden = option.disabled = false;
+  }
+  close.onclick = () => {
+    resetPicker();
+    modal.close();
+  };
   modal.onclose = () => {
+    if (modal.open) return;
     stopMotion();
     resetSample();
     dense.removeAttribute("src");
     preview.width = preview.height = 0;
     drag = null;
-    for (const option of picker.options) option.hidden = option.disabled = false;
+    resetPicker();
     if (enteredFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (!modal.open && location.hash.startsWith("#evidence-"))
       history.replaceState(null, "", location.pathname + location.search + savedHash);
@@ -745,7 +795,7 @@
   function route() {
     const match = /^#evidence-([a-z-]+)(?:\/(\d{1,3}))?$/.exec(location.hash);
     if (match && Object.hasOwn(data, match[1])) {
-      for (const option of picker.options) option.hidden = option.disabled = false;
+      resetPicker();
       show(match[1], Number(match[2] || 1) - 1);
     }
     else if (modal.open) modal.close();
