@@ -13,6 +13,11 @@
   function translate(lang) {
     const es = lang === "es";
     document.documentElement.lang = lang;
+    find("#primary-nav").ariaLabel = es ? "Principal" : "Main";
+    find("#menu").ariaLabel = es ? "Menú" : "Menu";
+    find('meta[name="description"]').content = es
+      ? "Consultoría AWS de Emanuel G. Michea. Revisa siete proyectos y sus pruebas, compara servicios desde USD 49 y consulta un informe de ejemplo."
+      : "AWS consulting by Emanuel G. Michea. Explore seven projects and their tests, compare services from USD 49 and view a sample report.";
     document.title = "Emanuel G. Michea | " + (es ? "Consultoría AWS" : "AWS Consulting") + " · Griffin IT Consulting";
     for (const [el,en] of labels) el.textContent = es ? el.dataset.es : en;
     for (const el of document.querySelectorAll(".project p [data-es]")) formatUSD(el);
@@ -36,12 +41,26 @@
     fields.availability.required = fields.meeting.checked;
   }
   fields.meeting.onchange = appointment;
+  const estimate = document.createElement("output");
+  estimate.className = "plan-estimate";
+  fields.plan.closest(".pair").after(estimate);
+  function updateEstimate() {
+    const service = document.getElementById(fields.service.value);
+    const plan = service?.querySelector('[data-plan="' + fields.plan.value + '"]')?.parentElement;
+    const price = plan?.querySelector("h3 b");
+    const timing = plan?.querySelector("small");
+    estimate.hidden = !price;
+    estimate.textContent = price ? [price.textContent, timing?.textContent].filter(Boolean).join(" · ") : "";
+  }
+  fields.plan.addEventListener("change", updateEstimate);
+  fields.service.addEventListener("change", updateEstimate);
   function contact(service, plan, meeting) {
     fields.service.value = service || "General";
     if (!fields.service.value) fields.service.value = "General";
     fields.plan.value = plan || "Undecided";
     fields.meeting.checked = meeting;
     appointment();
+    updateEstimate();
     dialog.showModal();
   }
   for (const link of document.querySelectorAll("[data-inquiry]")) {
@@ -70,6 +89,7 @@
     const metadata = card => window.griffinEvidence[card.querySelector("[data-project]").dataset.project];
     const meter = find(".project-meter");
     const status = find("#project-position");
+    const autoplay = find("#project-play");
     let first = 0, visible = 1, direction = 1, timer, pending;
     let playing = !reduced.matches, inView = false, hovered = false;
 
@@ -77,6 +97,10 @@
       const es = document.documentElement.lang === "es";
       const end = visible > 1 ? "–" + (first + visible) : "";
       status.setAttribute("aria-live", playing ? "off" : "polite");
+      autoplay.dataset.playing = playing;
+      autoplay.title = autoplay.ariaLabel = playing
+        ? (es ? "Pausar carrusel" : "Pause carousel")
+        : (es ? "Reanudar carrusel" : "Resume carousel");
       const prefix = visible === 1 ? (es ? "Proyecto " : "Project ") : (es ? "Proyectos " : "Projects ");
       status.textContent = prefix + (first + 1) + end +
         (es ? " de " : " of ") + cards.length;
@@ -137,7 +161,14 @@
       const delta = {ArrowLeft:-1, ArrowRight:1, Home:-current, End:cards.length-visible-current};
       stepBy(delta[event.key]);
     });
-    carousel.addEventListener("focusin", stopAutoplay);
+    autoplay.onclick = () => {
+      playing = !playing;
+      labelControls();
+      schedule();
+    };
+    carousel.addEventListener("focusin", event => {
+      if (event.target !== autoplay) stopAutoplay();
+    });
     track.addEventListener("pointerenter", event => {
       hovered = event.pointerType === "mouse";
       schedule();
@@ -225,9 +256,41 @@
     header.classList.toggle("menu-open",state);
     menu.querySelector("path").setAttribute("d",state?"M5 5l14 14M5 19 19 5":"M4 8h16M4 16h16");
   }
+  matchMedia("(max-width: 740px)").addEventListener("change", () => setMenu(false));
   menu.onclick=()=>setMenu(!header.classList.contains("menu-open"));
   document.addEventListener("click",e=>{if(header.classList.contains("menu-open") && !menu.contains(e.target))setMenu(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&header.classList.contains("menu-open")){setMenu(false);menu.focus()}});
+  // Close the mobile menu when focus moves into the page.
+  header.addEventListener("focusout", event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  for (const link of header.querySelectorAll('nav a[href^="#"]')) {
+    link.addEventListener("click", () => {
+      if (header.classList.contains("menu-open")) {
+        setMenu(false);
+        const section = find(link.hash);
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+      }
+    });
+  }
+  const chapters = [...header.querySelectorAll('nav a[href^="#"]')];
+  let currentChapter;
+  function markChapter() {
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const active = bottom ? chapters.at(-1) : chapters.findLast(link =>
+      find(link.hash).getBoundingClientRect().top <= header.offsetHeight + 80
+    );
+    if (active === currentChapter) return;
+    currentChapter = active;
+    for (const link of chapters) {
+      if (link === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  document.addEventListener("scroll", markChapter, {passive:true});
+  window.addEventListener("resize", markChapter);
+  markChapter();
   // Keep the logo fixed. The ribbons and their dust share one animation clock.
   const canvas = find("#landscape");
   const ctx = canvas.getContext("2d");
@@ -400,7 +463,7 @@
     drawTrail(elapsed);
   }
   function updatePlayback() {
-    const play = !reduced.matches && !document.hidden && inView;
+    const play = !reduced.matches && !document.hidden && inView && !find("dialog[open]");
     if (play && !frame) frame = requestAnimationFrame(tick);
     if (!play) {
       cancelAnimationFrame(frame);
@@ -414,6 +477,9 @@
     inView = entry.isIntersecting;
     updatePlayback();
   }).observe(canvas);
+  const playbackObserver = new MutationObserver(updatePlayback);
+  document.querySelectorAll("dialog").forEach(node => playbackObserver.observe(node, {attributeFilter:["open"]}));
+  document.querySelectorAll("dialog").forEach(node => node.addEventListener("close", updatePlayback));
   document.addEventListener("visibilitychange", updatePlayback);
   reduced.addEventListener("change", updatePlayback);
   updatePlayback();

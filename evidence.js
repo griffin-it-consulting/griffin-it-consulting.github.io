@@ -52,6 +52,44 @@
     zoom.style.translate = detail.style.translate = px ? px + "px 0" : "";
   }
   const animations = [];
+  const motionButton = gallery("motion");
+  function motionState(state) {
+    motionButton.dataset.state = state;
+    motionButton.hidden = reduced.matches || marker.hidden || enlarged() || !frame.animate || zoom.disabled;
+    const actions = {
+      pause: label("Pausar zoom", "Pause zoom"),
+      play: label("Continuar zoom", "Resume zoom"),
+      replay: label("Repetir zoom", "Replay zoom")
+    };
+    describe(motionButton, actions[state]);
+  }
+  motionButton.onclick = () => {
+    const state = motionButton.dataset.state;
+    if (state === "replay") {
+      stopMotion();
+      present(0);
+      return;
+    }
+    for (const effect of animations) {
+      if (state === "pause" && effect.playState === "running") effect.pause();
+      if (state === "play" && effect.playState === "paused") effect.play();
+    }
+    motionState(state === "pause" ? "play" : "pause");
+  };
+  const share = gallery("share"), notice = gallery("notice");
+  let noticeTimer;
+  share.onclick = async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url !== location.href || !modal.open) return;
+      notice.textContent = label("Enlace copiado", "Link copied");
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => notice.textContent = "", 2200);
+    } catch {
+      window.prompt(label("Copia el enlace de esta captura", "Copy this screenshot link"), url);
+    }
+  };
   function stopMotion() {
     generation++;
     clearTimeout(idleLoad);
@@ -60,6 +98,7 @@
     dragOffset(0);
     for (const effect of animations) effect.cancel();
     animations.length = 0;
+    motionState("replay");
   }
   reduced.addEventListener("change", stopMotion);
   window.addEventListener("resize", stopMotion);
@@ -182,10 +221,12 @@
     frame.style.width = photo.width + "px";
     frame.style.height = photo.height + "px";
     const motion = frame.animate(frames, {duration, delay, fill:"both"});
+    motionState("pause");
     motion.onfinish = () => {
       if (ticket !== generation) return;
       resetFrame();
       motion.cancel();
+      motionState("replay");
     };
     animations.push(motion);
     for (const item of [gallery("preview"), gallery("scale")]) {
@@ -214,6 +255,7 @@
   highlight.onclick = () => {
     stopMotion();
     marker.hidden = !marker.hidden;
+    motionState("replay");
     highlight.setAttribute("aria-pressed", !marker.hidden);
     if (!marker.hidden) present(0);
   };
@@ -325,7 +367,8 @@
     sampleFit(selected());
     gallery("scale").textContent = Math.round(scale * 100) + "%";
 
-    // When space permits, show an unscaled portion below the full image.
+    motionState(motionButton.dataset.state || "replay");
+    // Fit a highlighted line in the detail window, with a minimum readable scale.
     const space = h - zoom.offsetHeight;
     detail.hidden = active || fit >= .86 || space < 165;
     if (!detail.hidden) {
@@ -334,14 +377,19 @@
       const offset = (center, size, extent) =>
         Math.min(0, Math.max(extent - size, Math.round(extent / 2 - center * size)));
       const region = selected().region;
-      // Center short rows. For long logs retain the curated start of the line.
-      const center = region && width * region[2] / 100 <= pane.clientWidth * 1.05
-        ? (region[0] + region[2] / 2) / 100 : focus[0];
-      // Keep the start of wide terminal lines visible in narrow detail panes.
-      const left = region && region[0] < 5 && width * region[2] / 100 > pane.clientWidth
-        ? 0 : offset(center, width, pane.clientWidth);
-      inset.style.left = left + 'px';
-      inset.style.top = offset(focus[1], height, pane.clientHeight) + "px";
+      const regionWidth = region ? width * region[2] / 100 : 0;
+      const scale = regionWidth ? Math.min(1, Math.max(.55, (pane.clientWidth - 14) / regionWidth)) : 1;
+      const dw = Math.round(width * scale), dh = Math.round(height * scale);
+      const center = region ? (region[0] + region[2]/2)/100 : focus[0];
+      const line = region ? (region[1] + region[3]/2)/100 : focus[1];
+      inset.style.width = dw + "px";
+      inset.style.height = dh + "px";
+      inset.style.left = (regionWidth * scale > pane.clientWidth
+        ? Math.min(0, Math.round(8 - region[0] * dw / 100))
+        : offset(center, dw, pane.clientWidth)) + "px";
+      inset.style.top = offset(line, dh, pane.clientHeight) + "px";
+      gallery("detail-label").textContent = label("Detalle del resultado", "Result detail") + " · " + Math.round(100*scale) + "%";
+      describe(detail, label("Ampliar el resultado", "Zoom in on result"));
     }
   }
   new ResizeObserver(fitImage).observe(stage);
@@ -400,7 +448,9 @@
         }
       }
     }
-    for (const animation of animations) if (animation.playState === "paused") animation.play();
+    if (motionButton.dataset.state !== "play") {
+      for (const animation of animations) if (animation.playState === "paused") animation.play();
+    }
     drag = null;
   }
   stage.onpointerup = event => {
@@ -457,10 +507,17 @@
     });
   }
 
-  // Use the numbered series order in the picker, independently of the home carousel.
+  // Keep the environment chosen in the project carousel across screenshots.
+  function openFiltered(key, position) {
+    const scope = document.querySelector(".evidence-filters [aria-pressed=true]")?.dataset.scope || "all";
+    for (const option of picker.options) {
+      option.hidden = option.disabled = scope !== "all" && data[option.value].local !== (scope === "local");
+    }
+    show(key, position);
+  }
   function adjacentSeries(step) {
-    const count = picker.options.length;
-    return picker.options[(picker.selectedIndex + step + count) % count].value;
+    const keys = [...picker.options].filter(item => !item.disabled).map(item => item.value);
+    return keys[(keys.indexOf(picker.value) + step + keys.length) % keys.length];
   }
   function updateNavigation(count) {
     const first = index === 0, last = index === count - 1;
@@ -517,6 +574,8 @@
     gallery("original").title = "PNG · " + photo.originalSize.join(" × ");
     formats.value = "";
     gallery("4k").disabled = gallery("4k").hidden = !!project.local;
+    describe(share, label("Copiar enlace de esta captura", "Copy screenshot link"));
+    notice.textContent = "";
     describe(formats, label("Descargar captura PNG", "Download screenshot as PNG"));
     gallery("caption").textContent = photo[lang()];
     picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
@@ -555,7 +614,7 @@
     const thumb = new Image();
     thumb.alt = "";
     thumb.loading = "lazy";
-    thumb.src = wide(key, project.pictures[0]);
+    setThumbnail(thumb, key, project.pictures[0]);
     const title = document.createElement("span");
     const text = document.createTextNode("");
     const icon = full.querySelector("svg").cloneNode(true);
@@ -584,6 +643,18 @@
     series.className = "project-series";
     const card = link.closest(".project");
     card.querySelector(".project-status").append(series);
+    const service = document.createElement("a");
+    service.className = "related-service";
+    service.href = "#" + link.dataset.project;
+    labels.push(() => {
+      service.textContent = label("Servicio", "Service");
+      describe(service, label("Ver servicio y precios", "See service and pricing") + " · " + project.project);
+    });
+    service.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      byId(link.dataset.project).open = true;
+    };
+    link.parentElement.append(service);
     const shots = document.createElement("div");
     shots.className = "project-shots";
     const key = link.dataset.project;
@@ -611,7 +682,7 @@
       tile.onclick = event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        show(key, i);
+        openFiltered(key, i);
       };
       shots.append(tile);
     });
@@ -625,7 +696,7 @@
     link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      show(link.dataset.project);
+      openFiltered(link.dataset.project);
     };
   }
   translate();
@@ -635,7 +706,7 @@
     const left = track.getBoundingClientRect().left;
     const links = [...track.querySelectorAll(".project:not([hidden]) [data-project]")];
     const first = links.find(link => link.closest(".project").getBoundingClientRect().left >= left - 2);
-    show((first || links[0]).dataset.project);
+    openFiltered((first || links[0]).dataset.project);
   };
   picker.onchange = () => show(picker.value);
   prev.onclick = () => stepBy(-1);
@@ -666,13 +737,17 @@
     dense.removeAttribute("src");
     preview.width = preview.height = 0;
     drag = null;
+    for (const option of picker.options) option.hidden = option.disabled = false;
     if (enteredFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (!modal.open && location.hash.startsWith("#evidence-"))
       history.replaceState(null, "", location.pathname + location.search + savedHash);
   };
   function route() {
     const match = /^#evidence-([a-z-]+)(?:\/(\d{1,3}))?$/.exec(location.hash);
-    if (match && Object.hasOwn(data, match[1])) show(match[1], Number(match[2] || 1) - 1);
+    if (match && Object.hasOwn(data, match[1])) {
+      for (const option of picker.options) option.hidden = option.disabled = false;
+      show(match[1], Number(match[2] || 1) - 1);
+    }
     else if (modal.open) modal.close();
   }
   window.addEventListener("hashchange", route);
