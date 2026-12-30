@@ -750,33 +750,6 @@ window.griffinEvidence = {
         "en": "AWS rejected an SNS policy and an EventBridge rule. Both were corrected before the next test."
       },
       {
-        "file": "02-panel-en-cloudfront.png",
-        "width": 1305,
-        "height": 755,
-        "focus": [0.525, 0.851],
-        "detailWidth": 570,
-        "region": [35.28, 73.42, 39.63, 23.41],
-        "thumb": {
-          "es": "Panel",
-          "en": "Web"
-        },
-        "title": {
-          "es": "Panel antes de iniciar sesión",
-          "en": "Dashboard before sign-in"
-        },
-        "source": {
-          "es": "Amazon CloudFront",
-          "en": "Amazon CloudFront"
-        },
-        "result": {
-          "value": "CDN",
-          "es": "distribución web",
-          "en": "web delivery"
-        },
-        "es": "CloudFront sirvió la aplicación. La lectura autenticada de alertas sigue pendiente.",
-        "en": "CloudFront served the application. Authenticated alert reads still need testing."
-      },
-      {
         "file": "03-funciones-lambda.png",
         "width": 1305,
         "height": 755,
@@ -884,26 +857,6 @@ window.griffinEvidence = {
         "result": {"value":"USD 146","es":"costo de prueba conciliado","en":"reconciled test cost"},
         "es": "Athena y DynamoDB devolvieron el mismo importe. La prueba fue parcial porque no se pudo crear el monitor de anomalías.",
         "en": "Athena and DynamoDB returned the same amount. The test was partial because the anomaly monitor could not be created."
-      },
-      {
-        "file": "02-panel-en-cloudfront.png",
-        "width": 1305,
-        "height": 755,
-        "focus": [0.558, 0.45],
-        "detailWidth": 638,
-        "thumb": {
-          "es": "Panel",
-          "en": "Dashboard"
-        },
-        "title": {
-          "es": "Proyección mensual de costos",
-          "en": "Monthly cost forecast"
-        },
-        "region": [31.2, 36.5, 49.5, 18.6],
-        "source": {"es":"FinOps","en":"FinOps"},
-        "result": {"value":"USD 68","es":"ahorro mensual estimado","en":"estimated monthly savings"},
-        "es": "El panel calcula el ahorro potencial sobre un costo mensual simulado de USD 146.",
-        "en": "The dashboard estimates potential savings against a simulated monthly cost of USD 146."
       },
       {
         "file": "04-datos-dynamodb.png",
