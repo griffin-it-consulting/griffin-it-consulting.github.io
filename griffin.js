@@ -90,7 +90,7 @@
     const meter = find(".project-meter");
     const status = find("#project-position");
     const autoplay = find("#project-play");
-    const compact = matchMedia("(max-width: 670px)");
+    const compact = matchMedia("(max-width: 670px), (max-height: 510px) and (pointer: coarse)");
     let first = 0, visible = 1, direction = 1, timer, pending;
     let playing = !reduced.matches, inView = false, hovered = false;
 
@@ -104,14 +104,7 @@
         : (es ? "Reanudar carrusel" : "Resume carousel");
       const prefix = visible === 1 ? (es ? "Proyecto " : "Project ") : (es ? "Proyectos " : "Projects ");
       const position = prefix + (first + 1) + end + (es ? " de " : " of ") + cards.length;
-      if (compact.matches) {
-        const pad = number => String(number).padStart(2,"0");
-        status.setAttribute("aria-label", position);
-        status.textContent = pad(first + 1) + " / " + pad(cards.length);
-      } else {
-        status.removeAttribute("aria-label");
-        status.textContent = position;
-      }
+      status.textContent = position;
     }
 
     function move(index) {

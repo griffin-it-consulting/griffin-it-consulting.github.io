@@ -1255,15 +1255,19 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
   .project-links .project-arch svg{width:14px;height:14px}
   .project-links a:active{color:#ffe1ac}
   .project p{margin-bottom:18px}
-  .project-controls{justify-content:center;gap:9px;padding-top:8px}
-  .project-controls .project-arrow{position:static;translate:none;width:46px;height:46px;color:#dfbc80}
-  .project-controls .project-arrow::before{display:none}
-  .project-controls .project-arrow svg{width:19px;height:19px}
-  #project-position{font-size:.81rem;letter-spacing:.09em;font-weight:520;color:#b8c1cf;white-space:pre}
   #services{padding-top:26px}
 }
 @media(max-width:365px){
   .project-links{column-gap:9px;margin-inline:14px}
   .project-links a,.project-links .related-service{font-size:.76rem}
   .project-links .project-arch svg{display:none}
+}
+
+/* Native touch scrolling. Keep the position available to screen readers. */
+@media(max-width:670px),(max-height:510px) and (pointer:coarse){
+  .project-controls .project-arrow,.project-controls .project-meter,#project-play{display:none}
+  .project-controls{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #project-track{scrollbar-width:none}
+  #project-track::-webkit-scrollbar{display:none}
+  #project-track .project{scroll-snap-stop:always}
 }
