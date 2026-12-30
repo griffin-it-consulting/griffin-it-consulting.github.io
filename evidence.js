@@ -28,6 +28,69 @@
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
   const enlarged = () => stage.classList.contains("zoomed");
   const selected = () => data[picker.value].pictures[index];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let generation = 0;
+  const animations = [];
+  function stopMotion() {
+    generation++;
+    for (const effect of animations) effect.cancel();
+    animations.length = 0;
+  }
+  reduced.addEventListener("change", stopMotion);
+  window.addEventListener("resize", stopMotion);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopMotion();
+  });
+
+  // Move the original bitmap inside its clipped viewport, never beyond native size.
+  function focusFrames(photo, w, h) {
+    const {width, height, region:[x,y,rw,rh]} = photo;
+    const glide = "cubic-bezier(.35,0,.18,1)";
+    const rest = {width:w+"px", height:h+"px", left:"0px", top:"0px"};
+    const clamp = (n, limit) => Math.round(Math.min(limit, Math.max(0, n)));
+    const top = clamp((y + rh/2) * height / 100 - h/2, height - h);
+    const center = (x + rw/2) * width / 100 - w/2;
+    const sweep = Math.max(0, (rw * width / 100 + 16 - w) / 2);
+    const at = left => ({
+      width:width+"px", height:height+"px", top:-top+"px",
+      left:-clamp(left, width - w)+"px"
+    });
+    return [
+      {...rest, easing:glide},
+      {...at(center-sweep), offset:.22},
+      {...at(center-sweep), offset:.31, easing:"ease-in-out"},
+      {...at(center+sweep), offset:.68},
+      {...at(center+sweep), offset:.8, easing:glide},
+      rest
+    ];
+  }
+
+  async function present(direction) {
+    if (reduced.matches || !frame.animate || document.hidden) return;
+    const ticket = generation;
+    try { await picture.decode(); } catch { return; }
+    if (ticket !== generation || !modal.open || enlarged() || drag) return;
+    if (direction) {
+      for (const item of detail.hidden ? [zoom] : [zoom, detail]) {
+        animations.push(item.animate([
+          {transform:"translateX(" + direction * 42 + "%)", opacity:0},
+          {transform:"translateX(0)", opacity:1}
+        ], {duration:420, easing:"cubic-bezier(.16,.78,.22,1)"}));
+      }
+    }
+    if (marker.hidden) return;
+    const photo = selected(), w = zoom.clientWidth, h = zoom.clientHeight;
+    const delay = direction ? 480 : 360;
+    animations.push(marker.animate([
+      {opacity:0}, {opacity:1, backgroundColor:"#f5bf5526", offset:.45},
+      {opacity:1, backgroundColor:"transparent"}
+    ], {duration:1050, delay, fill:"backwards"}));
+    if (!w || !h || (w === photo.width && h === photo.height)) return;
+    const duration = Math.min(7800, 4100 + Math.max(0, photo.width * photo.region[2] / 100 - w) * 4);
+    animations.push(frame.animate(focusFrames(photo, w, h), {duration, delay}));
+    animations.push(gallery("scale").animate([{opacity:0},{opacity:0}], {duration, delay}));
+  }
+
   // The annotation is a separate layer. It never enters the original or the PNG export.
   function showResult(photo) {
     const {result} = photo;
@@ -45,8 +108,10 @@
     highlight.title = label("Resaltar resultado en la captura", "Highlight result in screenshot");
   }
   highlight.onclick = () => {
+    stopMotion();
     marker.hidden = !marker.hidden;
     highlight.setAttribute("aria-pressed", !marker.hidden);
+    if (!marker.hidden) present(0);
   };
 
   download.onclick = () => {
@@ -97,6 +162,7 @@
   }
   new ResizeObserver(fitImage).observe(stage);
   function setZoom(active, point) {
+    stopMotion();
     const {width,height,focus} = selected();
     const box = frame.getBoundingClientRect();
     const x = point ? (point.clientX - box.left) / box.width : focus[0];
@@ -120,6 +186,7 @@
   // Swipe between screenshots, or pan a magnified image with the mouse.
   stage.onpointerdown = event => {
     if (event.button !== 0 || !event.isPrimary) return;
+    for (const animation of animations) if (animation.playState === "running") animation.pause();
     dragged = false;
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop};
     (event.target.closest("button") || stage).setPointerCapture(event.pointerId);
@@ -134,6 +201,7 @@
     }
   };
   function endDrag() {
+    for (const animation of animations) if (animation.playState === "paused") animation.play();
     drag = null;
   }
   stage.onpointerup = event => {
@@ -215,14 +283,17 @@
   function stepBy(step) {
     const key = picker.value, position = index + step;
     if (position >= 0 && position < data[key].pictures.length) {
-      show(key, position);
+      show(key, position, step);
       return;
     }
     const target = adjacentSeries(step);
-    show(target, step > 0 ? 0 : data[target].pictures.length - 1);
+    show(target, step > 0 ? 0 : data[target].pictures.length - 1, step);
   }
 
-  function show(key, position = 0) {
+  function show(key, position = 0, direction) {
+    const previous = data[strip.dataset.key];
+    direction ??= modal.open && previous
+      ? Math.sign(data[key].series - previous.series || position - index) : 0;
     const project = data[key], count = project.pictures.length;
     index = Math.min(count - 1, Math.max(0, position));
     const photo = project.pictures[index];
@@ -265,6 +336,7 @@
     const activeThumb = strip.children[index];
     activeThumb.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
     setZoom(false);
+    present(direction);
     history.replaceState(null, "", "#evidence-" + key + (index ? "/" + (index + 1) : ""));
   }
 
@@ -355,6 +427,7 @@
   };
   close.onclick = () => modal.close();
   modal.onclose = () => {
+    stopMotion();
     drag = null;
     if (enteredFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (!modal.open && location.hash.startsWith("#evidence-"))
