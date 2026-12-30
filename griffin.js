@@ -63,7 +63,11 @@
   function setupProjects() {
     const carousel = find(".project-carousel");
     const track = find("#project-track");
-    const cards = [...track.children];
+    const projects = [...track.children];
+    let cards = projects;
+    const controls = carousel.querySelector(".project-controls");
+    const filters = find(".evidence-filters");
+    const metadata = card => window.griffinEvidence[card.querySelector("[data-project]").dataset.project];
     const meter = find(".project-meter");
     const status = find("#project-position");
     let first = 0, visible = 1, direction = 1, timer, pending;
@@ -88,9 +92,10 @@
     }
 
     function sync() {
-      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
       if (!step) return;
-      const count = Math.max(1, Math.round(track.clientWidth / step));
+      const count = Math.min(cards.length, Math.max(1, Math.round(track.clientWidth / step)));
+      controls.hidden = count === cards.length;
       const start = Math.max(0, Math.min(cards.length - count, Math.round(track.scrollLeft / step)));
       if (visible === count && first === start && status.textContent) return;
       visible = count;
@@ -164,8 +169,27 @@
     document.querySelectorAll("dialog").forEach(el => modals.observe(el, {attributeFilter:["open"]}));
     reduced.addEventListener("change", stopAutoplay);
     new MutationObserver(labelControls).observe(document.documentElement, {attributeFilter:["lang"]});
+    if (filters && window.griffinEvidence) {
+      const options = filters.querySelectorAll("button");
+      for (const button of options) {
+        const scope = button.dataset.scope;
+        const matches = projects.filter(card => scope === "all" || metadata(card).local === (scope === "local"));
+        button.querySelector("b").textContent = matches.reduce((sum, card) => sum + metadata(card).pictures.length, 0);
+        button.onclick = () => {
+          stopAutoplay();
+          for (const option of options) option.setAttribute("aria-pressed", option === button);
+          for (const project of projects) project.hidden = !matches.includes(project);
+          cards = matches;
+          track.style.setProperty("--matches", cards.length);
+          pending = undefined;
+          visible = 0;
+          track.scrollTo({left:0, behavior:"instant"});
+          sync();
+        };
+      }
+      filters.hidden = false;
+    }
     sync();
-    carousel.querySelector(".project-controls").hidden = false;
   }
   setupProjects();
 

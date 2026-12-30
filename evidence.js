@@ -451,7 +451,40 @@
     const project = data[link.dataset.project];
     const series = document.createElement("span");
     series.className = "project-series";
-    link.closest(".project").querySelector(".project-status").append(series);
+    const card = link.closest(".project");
+    card.querySelector(".project-status").append(series);
+    const shots = document.createElement("div");
+    shots.className = "project-shots";
+    const key = link.dataset.project;
+    project.pictures.slice(0, 4).forEach((photo, i) => {
+      const tile = document.createElement("a");
+      tile.href = link.hash + (i ? "/" + (i + 1) : "");
+      tile.setAttribute("aria-haspopup", "dialog");
+      const thumb = new Image();
+      thumb.loading = "lazy";
+      thumb.decoding = "async";
+      thumb.alt = "";
+      thumb.src = path(key, photo);
+      thumb.style.objectPosition = photo.focus.map(x => x * 100 + "%").join(" ");
+      tile.append(thumb);
+      const remaining = project.pictures.length - i;
+      const more = i === 3 && remaining > 1;
+      if (more) {
+        const badge = document.createElement("span");
+        badge.textContent = "+" + remaining;
+        tile.append(badge);
+      }
+      labels.push(() => describe(tile, project.project + " · " + (more
+        ? label("Ver las " + remaining + " capturas restantes", "View " + remaining + " more screenshots")
+        : label("Captura ", "Screenshot ") + (i + 1) + " · " + photo.title[lang()])));
+      tile.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(key, i);
+      };
+      shots.append(tile);
+    });
+    link.parentElement.append(shots);
     labels.push(() => {
       series.textContent = seriesLabel(project);
       const count = project.pictures.length;
@@ -464,30 +497,15 @@
       show(link.dataset.project);
     };
   }
-  const filters = document.querySelector(".evidence-filters");
-  const rows = [...document.querySelectorAll(".evidence-list a")];
-  const options = filters.querySelectorAll("button");
-  for (const button of options) {
-    const scope = button.dataset.scope;
-    const matches = rows.filter(row => scope === "all" || row.dataset.scope === scope);
-    button.querySelector("b").textContent = matches.reduce((sum, row) =>
-      sum + data[row.hash.slice("#evidence-".length)].pictures.length, 0);
-    button.onclick = () => {
-      for (const option of options) option.setAttribute("aria-pressed", option === button);
-      for (const row of rows) row.hidden = !matches.includes(row);
-    };
-  }
-  filters.hidden = false;
-  for (const link of rows) {
-    link.onclick = event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      show(link.hash.slice("#evidence-".length));
-    };
-  }
   translate();
   open.hidden = false;
-  open.onclick = () => show(document.querySelector("#services details[open]")?.id || "secure-cloud-foundation");
+  open.onclick = () => {
+    const track = byId("project-track");
+    const left = track.getBoundingClientRect().left;
+    const links = [...track.querySelectorAll(".project:not([hidden]) [data-project]")];
+    const first = links.find(link => link.closest(".project").getBoundingClientRect().left >= left - 2);
+    show((first || links[0]).dataset.project);
+  };
   picker.onchange = () => show(picker.value);
   prev.onclick = () => stepBy(-1);
   next.onclick = () => stepBy(1);
