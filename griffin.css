@@ -385,6 +385,7 @@ form a{margin:auto}
   background-repeat:no-repeat;border-radius:3px
 }
 #gallery-marker::after{transform:scaleX(-1)}
+#gallery-dense,#gallery-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #gallery-image{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
 #gallery-stage.zoomed{overflow:auto;overscroll-behavior:contain;touch-action:auto;align-items:normal;justify-content:normal;scrollbar-width:thin;scrollbar-color:#687484 #0a0e16}
 .zoomed #gallery-zoom{cursor:grab;margin:auto;border-radius:0}

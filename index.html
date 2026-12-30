@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=31">
+  <link rel="stylesheet" href="griffin.css?v=32">
   <script defer src="griffin.js?v=16"></script>
   <script defer src="evidence-data.js?v=7"></script>
-  <script defer src="evidence.js?v=14"></script>
+  <script defer src="evidence.js?v=15"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -914,6 +914,8 @@
       <button id="gallery-zoom" aria-describedby="gallery-caption">
         <span id="gallery-frame">
           <img id="gallery-image" draggable="false" alt="">
+          <img id="gallery-dense" alt="" aria-hidden="true" draggable="false" hidden>
+          <canvas id="gallery-preview" aria-hidden="true" hidden></canvas>
           <span id="gallery-marker" aria-hidden="true"></span>
         </span>
       </button>
