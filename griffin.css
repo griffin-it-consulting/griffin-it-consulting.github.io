@@ -1271,3 +1271,37 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
   #project-track::-webkit-scrollbar{display:none}
   #project-track .project{scroll-snap-stop:always}
 }
+
+/* Compact service terms and a contact header that stays clear of the fields. */
+#scope-toggle{min-height:44px;gap:8px;color:var(--gold);font-size:.875rem;font-weight:540;text-align:left}
+#scope-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#contact-title:focus{outline:none}
+@media(max-width:740px){
+  .review-scope{gap:10px;padding-bottom:12px}
+  .review-scope:has(#scope-toggle[aria-expanded=false]){gap:3px;padding-bottom:4px}
+  .review-scope a{min-height:44px;margin-top:1px}
+  #scope-toggle{justify-content:space-between;width:100%}
+  #scope-session,#scope-exclusions{padding-left:14px;border-left:2px solid #dfbc8040}
+  dialog:not(#gallery){
+    padding:0;width:min(560px,calc(100% - 24px));max-width:none;
+    max-height:calc(100dvh - 28px);scroll-padding:76px 0 18px
+  }
+  dialog:not(#gallery) .heading{
+    padding:9px 10px 9px 19px;margin:0;border-bottom:1px solid var(--line)
+  }
+  #contact-title{font-size:1.3rem}
+  dialog:not(#gallery) form{padding:17px 18px max(18px,env(safe-area-inset-bottom));gap:12px}
+  dialog:not(#gallery) .pair{gap:12px}
+  dialog:not(#gallery) :is(input,select,textarea){font-size:16px}
+  dialog:not(#gallery) :is(input:not([type=checkbox]),select){min-height:46px}
+  #close{border-radius:50%;background:#ffffff06}
+  .check input{width:19px;height:19px;accent-color:var(--gold)}
+  #gallery-ci{gap:4px}
+  #gallery .gallery-links a{min-height:44px}
+  #gallery .gallery-links a:active,.project-links a:active{color:var(--gold)}
+}
+@media(hover:none){
+  .project:hover,.actions a:hover{transform:none}
+  .project:hover{border-color:#29303a;box-shadow:none}
+  .project-shots a:hover img{transform:none}
+}
