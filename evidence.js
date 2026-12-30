@@ -18,11 +18,12 @@
     button.setAttribute("aria-label", text);
   }
 
-  const download = gallery("download");
+  const formats = gallery("formats");
   const detail = gallery("detail"), inset = gallery("crop");
   const advance = gallery("continue");
   const frame = gallery("frame");
   const marker = gallery("marker"), highlight = gallery("highlight");
+  const wide = (key, photo) => "assets/evidence-1920/" + key + "/" + photo.file;
   const highResolution = (key, photo) => "assets/evidence-4k/" + key + "/" + photo.file;
   const number = n => String(n).padStart(2, "0");
   const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
@@ -42,7 +43,7 @@
     if (document.hidden) stopMotion();
   });
 
-  // Move the original bitmap inside its clipped viewport, never beyond native size.
+  // Pan inside the viewport without scaling beyond the 1920 px preview.
   function focusFrames(photo, w, h) {
     const {width, height, region:[x,y,rw,rh]} = photo;
     const glide = "cubic-bezier(.35,0,.18,1)";
@@ -115,12 +116,18 @@
     if (!marker.hidden) present(0);
   };
 
-  download.onclick = () => {
-    const key = picker.value, photo = selected();
-    const local = data[key].local;
+  formats.onchange = () => {
+    const key = picker.value, photo = selected(), format = formats.value;
+    formats.value = "";
+    if (!format || (format === "4k" && data[key].local)) return;
     const link = document.createElement("a");
-    link.href = local ? path(key, photo) : highResolution(key, photo);
-    link.download = key + "-" + (local ? "" : "4k-") + photo.file;
+    link.href = {
+      original: path(key, photo),
+      "1920": wide(key, photo),
+      "full-hd": "assets/evidence-full-hd/" + key + "/" + photo.file,
+      "4k": highResolution(key, photo)
+    }[format];
+    link.download = key + "-" + format + "-" + photo.file;
     link.click();
   };
 
@@ -138,7 +145,12 @@
     dense.removeAttribute("src");
     inset.style.width = photo.width + "px";
     inset.style.height = photo.height + "px";
-    inset.src = picture.src = gallery("original").href = path(key, photo);
+    gallery("original").href = path(key, photo);
+    picture.onerror = () => {
+      picture.onerror = null;
+      inset.src = picture.src = path(key, photo);
+    };
+    inset.src = picture.src = wide(key, photo);
   }
 
   function updateDensity(photo, ratio) {
@@ -204,7 +216,7 @@
     zoom.style.height = Math.floor(height * scale) + "px";
     magnify.disabled = zoom.disabled = !available;
     const action = active ? label("Ajustar a la pantalla", "Fit to screen")
-      : label("Tamaño original", "Actual size") + " · 100%";
+      : label("Ver a 1920 px", "View at 1920 px") + " · 100%";
     describe(magnify, action);
     zoom.ariaLabel = action;
     magnify.setAttribute("aria-pressed", active);
@@ -383,12 +395,10 @@
     gallery("heading").textContent = photo.title[lang()];
     const positionLabel = label("Captura ", "Screenshot ") + number(index + 1) + " / " + number(count);
     gallery("count").textContent = gallery("position").textContent = positionLabel;
-    gallery("original").title = "PNG · " + photo.width + " × " + photo.height;
-    download.querySelector("span").textContent = project.local ? "PNG" : "PNG 4K";
-    describe(download, project.local
-      ? label("Descargar PNG original", "Download original PNG")
-      : label("Descargar ampliación 4K", "Download 4K enlargement") +
-        " · 3840 × " + Math.round(3840 * photo.height / photo.width));
+    gallery("original").title = "PNG · " + photo.originalSize.join(" × ");
+    formats.value = "";
+    gallery("4k").disabled = gallery("4k").hidden = !!project.local;
+    describe(formats, label("Descargar captura PNG", "Download screenshot as PNG"));
     gallery("caption").textContent = photo[lang()];
     picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
     setSource(key, photo);
@@ -424,7 +434,7 @@
     const thumb = new Image();
     thumb.alt = "";
     thumb.loading = "lazy";
-    thumb.src = path(key, project.pictures[0]);
+    thumb.src = wide(key, project.pictures[0]);
     const title = document.createElement("span");
     const text = document.createTextNode("");
     const icon = full.querySelector("svg").cloneNode(true);
@@ -514,7 +524,7 @@
     stepBy(1);
   };
   modal.onkeydown = event => {
-    if (event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target === picker || event.target === formats || event.altKey || event.ctrlKey || event.metaKey) return;
     if (enlarged() && event.key.startsWith("Arrow")) {
       event.preventDefault();
       const directions = {ArrowLeft:[-90,0], ArrowRight:[90,0], ArrowUp:[0,-90], ArrowDown:[0,90]};

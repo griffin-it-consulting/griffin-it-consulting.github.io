@@ -30,7 +30,9 @@ The [sample decision brief](https://griffin-it-consulting.github.io/assets/repor
 | **[Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#tested-locally)** · Local | The simulator caught a duplicate and rejected another tenant’s job. | [Screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence-serverless-saas-platform) · [CI](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/actions/runs/52077188265) |
 | **[AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#tested-locally)** · Local | Two runs against SQLite retained one contact and a single simulated delivery. | [Screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184621) |
 
-[View all 42 screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence). The 36 AWS screenshots include the original and a 3840-pixel-wide enlargement. The six local screenshots retain their original resolution. FinOps was partially tested with synthetic data.
+[View all 42 screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence). Each screenshot includes the original, a 1920-pixel-wide version and a Full HD version with margins. The 36 AWS screenshots also include a 4K enlargement. FinOps was partially tested with synthetic data.
+
+**Secure Cloud Foundation** · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-despliegue-y-controles.png) · [No margins](assets/evidence-1920/secure-cloud-foundation/01-despliegue-y-controles.png)
 
 ## Profile and website
 
