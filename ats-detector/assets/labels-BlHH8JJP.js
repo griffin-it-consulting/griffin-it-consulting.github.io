@@ -1,1 +1,0 @@
-const a=["Guardada","En preparación","Postulada","En revisión","Entrevista","Evaluación técnica","Oferta recibida","Contratado","Descartada"],r=["Remoto","Híbrido","Presencial"];export{r as M,a as S};
