@@ -4,11 +4,13 @@
 
 # Griffin IT Consulting
 
+**English** · [Español](README.es.md)
+
 **Website of an independent AWS consultancy**
 
 [![Publication status](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://griffin-it-consulting.github.io/)
 
-[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Services and prices](https://griffin-it-consulting.github.io/#services) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [Español](README.es.md)
+[View the site](https://griffin-it-consulting.github.io/) &nbsp;·&nbsp; [Services and prices](https://griffin-it-consulting.github.io/#services) &nbsp;·&nbsp; [Sample report](https://griffin-it-consulting.github.io/assets/reports/review-en.html) &nbsp;·&nbsp; [Profile](https://github.com/griffin-it-consulting)
 
 </div>
 
@@ -42,8 +44,22 @@ The [repository directory](https://github.com/griffin-it-consulting?tab=reposito
 
 Higher Technical Degree in Cloud Administration from Instituto Profesional Providencia (Chile), awarded with distinction.
 
-- [AWS Certified Developer – Associate](https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543)
-- [CompTIA Security+ ce](https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce)
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/certifications/aws-developer-associate.png" width="54" height="54" alt=""><br>AWS Certified Developer<br>Associate</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/certifications/comptia-security-plus.png" width="54" height="54" alt=""><br>CompTIA<br>Security+ ce</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/certifications/amd-rocm-associate.png" width="54" height="54" alt=""><br>AMD ROCm<br>Certified Associate</a>
+    </td>
+  </tr>
+</table>
+</div>
+
 - [Certifications on Credly](https://www.credly.com/users/emanuel-gonzalez.f52e9a04) · [Training badges on Credly](https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly)
 
 ## Local preview and publishing

@@ -4,11 +4,13 @@
 
 # Griffin IT Consulting
 
+[English](README.md) · **Español**
+
 **Sitio web de consultoría AWS independiente**
 
 [![Estado de la publicación](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://griffin-it-consulting.github.io/?lang=es)
 
-[Ver el sitio](https://griffin-it-consulting.github.io/?lang=es) &nbsp;·&nbsp; [Servicios y precios](https://griffin-it-consulting.github.io/?lang=es#services) &nbsp;·&nbsp; [Informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/review-es.html) &nbsp;·&nbsp; [Perfil](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [English](README.md)
+[Ver el sitio](https://griffin-it-consulting.github.io/?lang=es) &nbsp;·&nbsp; [Servicios y precios](https://griffin-it-consulting.github.io/?lang=es#services) &nbsp;·&nbsp; [Informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/review-es.html) &nbsp;·&nbsp; [Perfil](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.es.md)
 
 </div>
 
@@ -36,14 +38,28 @@ El [informe de ejemplo](https://griffin-it-consulting.github.io/assets/reports/r
 
 ## Perfil y sitio web
 
-El [directorio de repositorios](https://github.com/griffin-it-consulting?tab=repositories) reúne los siete proyectos, el [perfil técnico](https://github.com/griffin-it-consulting/griffin-it-consulting) y el [código de Griffin IT Consulting](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
+El [directorio de repositorios](https://github.com/griffin-it-consulting?tab=repositories) reúne los siete proyectos, el [perfil técnico](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.es.md) y el [código de Griffin IT Consulting](https://github.com/griffin-it-consulting/griffin-it-consulting.github.io).
 
 ## Formación y certificaciones
 
 Técnico de Nivel Superior en Administración en la Nube por el Instituto Profesional Providencia (Chile), titulado con distinción.
 
-- [AWS Certified Developer – Associate](https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543)
-- [CompTIA Security+ ce](https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce)
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/certifications/aws-developer-associate.png" width="54" height="54" alt=""><br>AWS Certified Developer<br>Associate</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/certifications/comptia-security-plus.png" width="54" height="54" alt=""><br>CompTIA<br>Security+ ce</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/certifications/amd-rocm-associate.png" width="54" height="54" alt=""><br>AMD ROCm<br>Certified Associate</a>
+    </td>
+  </tr>
+</table>
+</div>
+
 - [Certificaciones en Credly](https://www.credly.com/users/emanuel-gonzalez.f52e9a04) · [Insignias de formación en Credly](https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly)
 
 ## Ejecución local y publicación

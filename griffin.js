@@ -8,7 +8,7 @@
   const labels = [...document.querySelectorAll("[data-es]")].map(el => [el, el.textContent]);
   const evidenceLinks = [...document.querySelectorAll("[data-es-url]")].map(el => [el, el.href]);
   const requested = params.get("lang");
-  const initial = (requested === "es" || (!requested && navigator.language.startsWith("es"))) ? "es" : "en";
+  const initial = requested === "es" ? "es" : "en";
 
   function translate(lang) {
     const es = lang === "es";
@@ -22,6 +22,12 @@
     for (const [el,en] of labels) el.textContent = es ? el.dataset.es : en;
     for (const el of document.querySelectorAll(".project p [data-es]")) formatUSD(el);
     for (const [el,en] of evidenceLinks) el.href = es ? el.dataset.esUrl : en;
+    for (const link of document.querySelectorAll("a[data-inquiry]")) {
+      const url = new URL(link.href);
+      if (es) url.searchParams.set("lang", "es");
+      else url.searchParams.delete("lang");
+      link.href = url.href;
+    }
     for (const btn of languageButtons) btn.setAttribute("aria-pressed",btn.dataset.lang === lang);
     find("#sample-review").href = "assets/reports/review-" + lang + ".html";
     find("#close").ariaLabel = es ? "Cerrar" : "Close";
