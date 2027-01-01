@@ -200,6 +200,18 @@ main {
   pointer-events: none;
   border-radius: inherit;
 }
+#capture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+#picture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 #shot img,
 #large {
   position: absolute;
@@ -210,7 +222,7 @@ main {
 }
 #mark {
   position: absolute;
-  box-shadow: 0 0 0 1px #efc077bc;
+  box-shadow: 0 0 0 var(--outline, 1px) #efc077bc;
   background: #efc07712;
   border-radius: 4px;
 }

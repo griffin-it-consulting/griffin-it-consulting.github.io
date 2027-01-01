@@ -68,6 +68,7 @@
   let pi = 0,
     at = 0,
     savedHash = "",
+    activeHash = "",
     scope = "all";
   const t = (en, es) => label(es, en),
     current = () => projects[pi],
@@ -210,7 +211,10 @@
       openProject(n, i < 0 ? projects[n].slides.length - 1 : 0);
       return;
     }
+    stopFocus();
     at = i;
+    pendingFocus = true;
+    $("motion").hidden = true;
     hideMenus();
     const s = slide(),
       last = i === d.slides.length - 1;
@@ -257,14 +261,15 @@
       (rail.clientWidth - b.clientWidth) / 2;
     rail.scrollBy({
       left: shift,
-      behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "instant",
+      behavior: smooth && !reduced.matches ? "smooth" : "instant",
     });
     if ($("picture").complete) frame();
     if (smooth) modal.scrollTo({ top: 0, behavior: "instant" });
   }
   function updateLinks(s, d) {
     const suffix = s.id ? (at ? "/" + s.id : "") : "/architecture";
-    history.replaceState(null, "", "#evidence-" + d.key + suffix);
+    activeHash = "#evidence-" + d.key + suffix;
+    history.replaceState(null, "", activeHash);
     notice.textContent = "";
     $("downloads").hidden = !s.id;
     $("downloads").querySelector("summary").textContent = t("Download PNG", "Descargar PNG");
@@ -321,6 +326,85 @@
   function place(el, x, y, w, h) {
     Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
   }
+  const capture = $("capture"), motion = $("motion");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const transform = (x, y, scale) => `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+  let pendingFocus = false, animation = null, restScale = 1;
+
+  function canFocus() {
+    const s = slide();
+    return s.id && s.region && s.source.en !== "Local report" && capture.animate && !reduced.matches;
+  }
+  function motionLabel() {
+    motion.hidden = !canFocus() || !$("picture").classList.contains("ready");
+    motion.textContent = !animation
+      ? t("Replay zoom", "Repetir zoom")
+      : animation.playState === "paused"
+        ? t("Resume zoom", "Continuar zoom")
+        : t("Pause zoom", "Pausar zoom");
+  }
+  function stopFocus() {
+    pendingFocus = false;
+    animation?.cancel();
+    animation = null;
+    $("expand").hidden = false;
+    motionLabel();
+  }
+  motion.onclick = () => {
+    hideMenus();
+    $("more").focus({ preventScroll: true });
+    if (!animation) {
+      pendingFocus = true;
+      frame();
+    } else {
+      if (animation.playState === "paused") animation.play();
+      else animation.pause();
+      motionLabel();
+    }
+  };
+  reduced.addEventListener("change", stopFocus);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopFocus();
+  });
+
+  // Move the source image and its highlight together. For a long output line,
+  // read from the first column to the last before returning to the resting crop.
+  function focusResult(w, h, W, H, x, y, a, b) {
+    const scale = Math.max(restScale, Math.min(Math.max(1, restScale * 1.36), (h - 24) / b, 3.5 * w / a));
+    const top = bound(h / 2 - (y + b / 2) * scale, Math.min(0, h - H * scale), 0);
+    const center = w / 2 - (x + a / 2) * scale;
+    const overflow = Math.max(0, (a * scale - w + 32) / 2);
+    const start = bound(center + overflow, w - W * scale, 0);
+    const end = bound(center - overflow, w - W * scale, 0);
+    // The whole image remains tappable when the badge would cover the result.
+    const badge = $("expand");
+    const intersects = badge.classList.contains("above")
+      ? top + y * scale < 64
+      : top + (y + b) * scale > h - 64;
+    badge.hidden = intersects && start + (x + a) * scale > w - 132;
+    const pan = start - end > 1 ? Math.min(4800, 800 + (start - end) * 4) : 0;
+    const hold = pan ? 800 : 2100;
+    const duration = 1200 + hold + pan + (pan ? 1450 : 0) + 1050;
+    const ease = "cubic-bezier(.33,0,.18,1)";
+    const rest = capture.style.transform;
+    const frames = [
+      { transform: rest, easing: ease },
+      { transform: transform(start, top, scale), offset: 1200 / duration },
+    ];
+    if (pan) frames.push(
+      { transform: transform(start, top, scale), offset: (1200 + hold) / duration, easing: "ease-in-out" },
+      { transform: transform(end, top, scale), offset: (1200 + hold + pan) / duration },
+    );
+    frames.push(
+      { transform: transform(end, top, scale), offset: 1 - 1050 / duration, easing: ease },
+      { transform: rest },
+    );
+    const effect = capture.animate(frames, { duration, delay: 320 });
+    animation = effect;
+    effect.onfinish = () => {
+      if (animation === effect) stopFocus();
+    };
+  }
   function frame() {
     let p = $("picture"),
       s = slide(),
@@ -329,7 +413,7 @@
       h = box.clientHeight,
       W = p.naturalWidth,
       H = p.naturalHeight;
-    if (!W || !w || !p.complete) return;
+    if (!modal.open || !W || !w || !h || !p.complete || !ui.querySelector("link").sheet) return;
     p.classList.add("ready");
     $("shot").classList.remove("loading");
     let [x, y, a, b] = (s.region || [0, 0, 100, 100]).map((v, k) => (v * (k % 2 ? H : W)) / 100);
@@ -346,15 +430,29 @@
     // Leave the CloudShell heading visible above the highlighted output.
     if (at === 0 && current().key === "secure-cloud-foundation") top = bound(-H * 0.081 * scale, h - H * scale, 0);
     if (at === 0 && current().key === "devsecops-platform" && top < 0) top = bound(-H * 0.103 * scale, h - H * scale, 0);
-    place(p, left, top, W * scale, H * scale);
+    const rest = transform(left, top, scale);
+    if (animation && rest !== capture.dataset.rest) stopFocus();
+    capture.dataset.rest = rest;
+    restScale = scale;
+    capture.style.width = W + "px";
+    capture.style.height = H + "px";
+    capture.style.transform = rest;
     $("mark").hidden = !s.id;
     $("expand").classList.toggle("small", !s.id);
     $("expand").classList.toggle(
       "above",
       !!s.id && top + (y + b) * scale > h - 65 && left + (x + a) * scale > w - 132,
     );
-    place($("mark"), left + x * scale - 2, top + y * scale - 2, a * scale + 4, b * scale + 4);
+    const pad = Math.min(2, 2 / scale);
+    $("mark").style.setProperty("--outline", Math.min(2, 1 / scale) + "px");
+    place($("mark"), x - pad, y - pad, a + 2 * pad, b + 2 * pad);
+    if (pendingFocus && canFocus() && !zoom.open && !document.hidden) {
+      focusResult(w, h, W, H, x, y, a, b);
+    }
+    pendingFocus = false;
+    motionLabel();
   }
+  ui.querySelector("link").addEventListener("load", frame);
   $("picture").onload = frame;
   new ResizeObserver(frame).observe($("shot"));
   let start = null,
@@ -396,7 +494,7 @@
     minimum = Math.min(pan.clientWidth / large.naturalWidth, pan.clientHeight / large.naturalHeight);
     z = fit
       ? minimum
-      : Math.max(1, minimum * 1.65, ($("picture").clientWidth / large.naturalWidth) * 1.6);
+      : Math.max(1, minimum * 1.65, restScale * 1.6);
     let [x, y, w, h] = slide().region || [0, 0, 100, 100];
     if (at === 0 && current().key === "devsecops-platform" && pan.clientWidth < 1150 * z) {
       x = 45;
@@ -423,6 +521,7 @@
       swiped = false;
       return;
     }
+    stopFocus();
     large.alt = $("picture").alt;
     large.onload = () => initZoom(false);
     large.src = $("picture").src;
@@ -659,10 +758,12 @@
   }
   modal.onclose = () => {
     if (modal.open) return;
+    stopFocus();
     if (zoom.open) zoom.close();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     hideMenus();
-    if (location.hash.startsWith("#evidence-"))
+    // A new deep link may arrive before the previous dialog's close event.
+    if (location.hash === activeHash)
       history.replaceState(null, "", location.pathname + location.search + savedHash);
   };
   function route() {

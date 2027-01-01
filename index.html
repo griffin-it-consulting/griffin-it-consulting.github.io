@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="griffin.css?v=47">
   <script defer src="evidence-data.js?v=11"></script>
   <script defer src="griffin.js?v=26"></script>
-  <script defer src="evidence.js?v=25"></script>
+  <script defer src="evidence.js?v=26"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -899,7 +899,7 @@
   <dialog id="gallery">
     <div id="gallery-host">
       <template id="gallery-template">
-        <link rel="stylesheet" href="gallery.css?v=1" />
+        <link rel="stylesheet" href="gallery.css?v=2" />
         <div id="viewer">
           <header>
             <button
@@ -917,6 +917,7 @@
               <a id="original" target="_blank" rel="noopener"></a>
               <a id="readme" target="_blank" rel="noopener"></a>
               <a id="ci" target="_blank" rel="noopener"></a>
+              <button id="motion" hidden></button>
               <button id="share"></button>
               <button id="fullscreen"></button>
               <details id="downloads">
@@ -932,8 +933,10 @@
           </header>
           <main>
             <button id="shot" aria-haspopup="dialog">
-              <img id="picture" draggable="false" />
-              <span id="mark"></span>
+              <span id="capture">
+                <img id="picture" draggable="false" />
+                <span id="mark"></span>
+              </span>
               <span id="expand"></span>
             </button>
             <article aria-live="polite" aria-atomic="true">
