@@ -25,6 +25,8 @@ header{background:#080d14;border-bottom:1px solid #232b35}
 .bar{height:78px;gap:clamp(20px,3vw,48px)}
 .brand{font-weight:660;font-size:1.15rem;letter-spacing:-.04em;gap:12px;white-space:nowrap}
 .identity{display:flex;align-items:center;gap:12px;margin-right:auto}
+.aws-mark{display:flex;align-items:center;border-left:1px solid #39424e;padding-left:12px}
+.aws-mark img{height:auto}
 nav{gap:32px;font-size:.89rem;color:#d7dde6;font-weight:500}
 nav a{gap:5px}
 nav svg,#certificaciones svg{width:13px;height:13px;color:var(--muted)}
@@ -129,6 +131,7 @@ form a{margin:auto}
 @media(max-width:1050px){
   :root{--pad:5vw}
   .bar,nav{gap:16px}
+  .aws-mark img{width:26px}
   summary{gap:13px;grid-template-columns:25px minmax(170px,23%) 1fr auto 20px}
   summary .price{margin-right:2px}
   .expanded{padding-left:0}
@@ -163,6 +166,8 @@ form a{margin:auto}
   .brand{font-size:1rem;gap:8px}
   .brand img{width:32px;height:auto}
   .identity{gap:8px}
+  .aws-mark{padding-left:8px}
+  .aws-mark img{width:18px}
   .languages{gap:4px}
   .languages button{min-width:36px;height:44px}
   .bar{gap:0 14px;padding-top:10px}
@@ -215,6 +220,7 @@ form a{margin:auto}
   .brand img{width:28px}
   .brand{font-size:.88rem;gap:6px}
   .identity{gap:7px}
+  .aws-mark{padding-left:7px}
   .actions{flex-direction:column;align-items:start}
   .actions a,#sample-review{font-size:.88rem}
   .heading p{max-width:210px}
@@ -629,7 +635,9 @@ header{position:sticky;top:0;z-index:8;background:rgba(8,11,16,.89);backdrop-fil
 .bar{height:72px;gap:26px}
 .brand{font-size:1.08rem;font-weight:610;letter-spacing:-.038em;gap:11px}
 .brand img,.cinema-brand{filter:saturate(.57) brightness(1.1)}
+.aws-mark img{width:25px}
 .identity{gap:15px}
+.aws-mark{padding-left:15px}
 nav{gap:27px;font-size:.86rem;font-weight:490}
 nav .social{width:30px;height:40px;justify-content:center}
 nav .social+.social{margin-left:-20px}
@@ -736,6 +744,8 @@ footer .reach{font-size:.94rem;padding:28px 0}
   .identity{gap:9px}
   .brand{font-size:1rem;gap:8px}
   .brand img{width:35px;height:auto}
+  .aws-mark{padding-left:9px}
+  .aws-mark img{width:21px}
   .languages{padding-left:9px;gap:0}
   .outline{padding:0 11px}
   .outline span{display:none}
@@ -769,6 +779,7 @@ footer .reach{font-size:.94rem;padding:28px 0}
   .languages button{min-width:32px}
   .brand{font-size:.96rem;gap:8px}
   .brand img{width:32px}
+  .aws-mark img{width:19px}
   .intro{grid-template-columns:1fr;min-height:0;padding:46px 0 61px;gap:0}
   .copy{display:block}
   .insignia{display:none}
@@ -804,6 +815,7 @@ footer .reach{font-size:.94rem;padding:28px 0}
 @media(max-width:415px){
  .bar{gap:6px;width:calc(100% - 28px)}
  .identity{gap:7px}
+ .aws-mark{padding-left:7px}
  .brand{font-size:.91rem;gap:6px}
  .brand img{width:29px}
  .actions{gap:9px}
@@ -816,6 +828,7 @@ footer .reach{font-size:.94rem;padding:28px 0}
  .bar{gap:3px;width:calc(100% - 22px)}
  .brand{font-size:.8rem}
  .brand img{width:25px}
+ .aws-mark img{width:16px}
  #menu{width:30px}
  .languages{gap:2px;font-size:11.5px}
  .actions .button,#view-projects{font-size:.74rem;padding:0 9px;gap:6px}
@@ -1102,10 +1115,12 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
 
 @media(min-width:741px) and (max-width:825px){
   header .bar{gap:10px}
+  header .aws-mark{display:none}
   header nav{gap:13px;font-size:.8rem}
   header .languages{padding-left:5px}
 }
 @media(max-width:356px){
+  header .aws-mark{display:none}
   header .bar{gap:4px;width:calc(100% - 24px)}
   .languages button{min-width:29px}
 }
@@ -1166,6 +1181,7 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
   footer .reach a:last-child{min-height:46px;justify-content:center;width:100%}
 }
 @media(max-width:399px){
+  .bar .aws-mark{display:none}
   .actions .button,#view-projects{font-size:.8rem}
   .project-links .project-arch svg{display:none}
   .project-links a,.project-links .related-service{font-size:.77rem}
@@ -1293,8 +1309,6 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
 }
 
 /* Independent consultant and verified credentials */
-header .brand span{line-height:1.25}
-header .brand small{display:block;font-size:.7em;color:var(--muted);font-weight:450;letter-spacing:.015em;margin-top:2px}
 .verify-credentials{margin-top:16px;min-height:40px;gap:7px;color:var(--muted);font-size:.82rem}
 .verify-credentials img{object-fit:contain}
 .verify-credentials span{margin-left:5px}
