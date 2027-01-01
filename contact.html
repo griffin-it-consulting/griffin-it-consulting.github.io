@@ -5,21 +5,21 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="Send a project inquiry or request a meeting with Griffin IT Consulting." name="description"/>
-<title>Contact | Griffin IT Consulting</title>
+<title>Contact | Emanuel G. Michea · Griffin IT Consulting</title>
 <link href="assets/griffin.png" rel="icon"/>
 <link href="contact.css?v=22" rel="stylesheet"/>
-<script defer="" src="contact.js?v=1"></script>
+<script defer="" src="contact.js?v=2"></script>
 </head>
 <body>
 <header class="contact-header">
-<a class="brand" href="./"><img alt="" height="38" src="assets/griffin.png" width="38"/> <span>Griffin IT Consulting™</span></a>
+<a class="brand" href="./"><img alt="" height="38" src="assets/griffin.png" width="38"/> <span>Emanuel G. Michea</span></a>
 <button id="language" type="button">Español</button>
 </header>
 <main>
 <a class="back" data-en="← Back to portfolio" data-es="← Volver al portafolio" href="./">← Back to portfolio</a>
 <p class="kicker" data-en="PROJECT ENQUIRIES" data-es="CONSULTAS DE PROYECTO">PROJECT ENQUIRIES</p>
 <h1 data-en="Let’s discuss your project." data-es="Conversemos sobre tu proyecto.">Let’s discuss your project.</h1>
-<p class="intro" data-en="Share your goals or propose a meeting using the inquiry form." data-es="Comparte tus objetivos o propone una reunión mediante el formulario.">Share your goals or propose a meeting using the inquiry form.</p>
+<p class="intro" data-en="Describe your goal or request a meeting. I’ll confirm what files to share after we agree on scope. I don’t need access to your AWS account." data-es="Describe tu objetivo o solicita una reunión. Cuando acordemos el alcance, te indicaré qué archivos compartir. No necesito acceso a tu cuenta de AWS.">Describe your goal or request a meeting. I’ll confirm what files to share after we agree on scope. I don’t need access to your AWS account.</p>
 <div class="layout">
 <form action="https://formsubmit.co/emanuelgm1998@gmail.com" id="inquiry-form" method="POST"><input name="_next" type="hidden" value="https://griffin-it-consulting.github.io/contact-thanks.html"/><input name="_template" type="hidden" value="table"/><input name="_subject" type="hidden" value="Griffin IT Consulting | New inquiry"/>
 <div class="mode">
@@ -40,10 +40,19 @@
 <option data-en="Other / not sure" data-es="Otro / aún no sé" value="Other">Other / not sure</option>
 </select>
 </label>
+<label><span>Plan</span>
+<select name="plan">
+<option value="Undecided" data-en="Undecided" data-es="Por definir">Undecided</option>
+<option value="Starter" data-en="Starter · 2 days" data-es="Inicial · 2 días">Starter · 2 days</option>
+<option value="Standard" data-en="Standard · 4 days" data-es="Estándar · 4 días">Standard · 4 days</option>
+<option value="Advanced" data-en="Advanced · 7 days" data-es="Avanzado · 7 días">Advanced · 7 days</option>
+<option value="Follow-up" data-en="Follow-up session" data-es="Sesión de cierre">Follow-up session</option>
+</select>
+</label>
+<label><span data-en="Target date (optional)" data-es="Fecha objetivo (opcional)">Target date (optional)</span><input name="target" type="date"/></label>
 <label><span data-en="Budget (optional)" data-es="Presupuesto (opcional)">Budget (optional)</span>
 <select name="budget"><option data-en="Prefer to discuss" data-es="Prefiero conversarlo" value="">Prefer to discuss</option><option>USD 49–149</option><option>USD 150–399</option><option>USD 400+</option></select>
 </label>
-<label><span data-en="Target date (optional)" data-es="Fecha objetivo (opcional)">Target date (optional)</span><input name="target" type="date"/></label>
 </div>
 <fieldset hidden="" id="meeting-fields">
 <legend data-en="Proposed meeting time" data-es="Horario propuesto">Proposed meeting time</legend>

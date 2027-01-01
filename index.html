@@ -18,10 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=41">
+  <link rel="stylesheet" href="griffin.css?v=42">
   <script defer src="evidence-data.js?v=10"></script>
-  <script defer src="griffin.js?v=23"></script>
-  <script defer src="evidence.js?v=23"></script>
+  <script defer src="griffin.js?v=24"></script>
+  <script defer src="evidence.js?v=24"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,8 +100,7 @@
   <header>
 <div class="wrap bar">
 <div class="identity">
-<a class="brand" href="#top"><img alt="" height="40" src="assets/griffin.png" width="40"/>Griffin IT Consulting</a>
-<span class="aws-mark"><img alt="Amazon Web Services (AWS)" height="19" src="assets/aws-logo.svg" width="30"/></span>
+<a class="brand" href="#top"><img alt="" height="40" src="assets/griffin.png" width="40"/><span>Emanuel G. Michea<small>Griffin IT Consulting</small></span></a>
 </div>
 <nav id="primary-nav" aria-label="Main">
 <a data-es="Proyectos" href="#projects">Projects</a><a data-es="Servicios" href="#services">Services</a>
@@ -121,11 +120,17 @@
 <p class="kicker" data-es="Consultor independiente · Chile">Independent consultant · Chile</p>
 <h1>Emanuel <span>G. Michea</span></h1>
 <p class="expertise"><span data-es="Arquitectura AWS">AWS architecture</span><i></i><span data-es="Seguridad">Security</span><i></i>FinOps</p>
-<p class="lead" data-es="Reviso tu infraestructura en AWS y te entrego un informe con los riesgos, los costos evitables y qué corregir primero.">I review your AWS infrastructure and deliver a report on risks, avoidable costs and what to fix first.</p>
+<p class="lead" data-es="Reviso tus costos, permisos y cambios de infraestructura en AWS. Recibes un informe con los riesgos y las acciones prioritarias.">I review AWS costs, permissions and infrastructure changes. You get a written report on risks and what to fix first.</p>
 <div class="actions">
-<a class="button primary" data-inquiry="" href="contact.html"><span data-es="Solicitar revisión">Request a review</span><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a class="button primary" href="#services"><span data-es="Ver precios">View pricing</span><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
 <a href="#projects" id="view-projects"><span data-es="Ver proyectos">View projects</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="18"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></a>
 </div>
+<a class="verify-credentials" href="#certificaciones">
+  <img src="assets/certifications/aws-developer-associate.png" width="27" height="27" alt="AWS Certified Developer – Associate">
+  <img src="assets/certifications/comptia-security-plus.png" width="27" height="27" alt="CompTIA Security+ ce">
+  <img src="assets/certifications/amd-rocm-associate.png" width="27" height="27" alt="AMD ROCm Certified Associate">
+  <span data-es="Ver certificaciones">View certifications</span>
+</a>
 </div>
 <div aria-hidden="true" class="insignia">
   <div class="crest"></div>
@@ -525,43 +530,42 @@
           <h2 data-es="Servicios y precios">Services &amp; pricing</h2>
           <a href="assets/reports/review-en.html" id="sample-review"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg><span data-es="Ver informe de ejemplo">View sample report</span></a>
         </div>
-        <p><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span data-es="Entrega en 2 a 7 días">2–7 day delivery</span><i></i><span data-es="Sin acceso a tu cuenta de AWS">No AWS access needed</span></p>
       </div>
+      <div class="pricing-intro"><p data-es="Elige un servicio y compara los tres planes. Todos incluyen un informe con riesgos, prioridades y acciones recomendadas.">Choose one service and compare the three plans. Each includes a written report with risks, priorities and recommended actions.</p></div>
       <div class="review-scope">
         <div>
-          <h3 data-es="Diagnóstico inicial · USD 49–79">Starter review · USD 49–79</h3>
-          <p data-es="Recibes un informe con riesgos, prioridades y acciones recomendadas en 2 días. Incluye una revisión del informe.">Get a written report with risks, priorities and recommended actions in 2 days. One revision is included.</p>
+          <h3 data-es="Sin acceso a tu cuenta de AWS">No AWS account access needed</h3>
+          <p data-es="Primero, describe tu consulta. Al confirmar el alcance, comparte solo archivos anonimizados, como un informe de costos o los cambios de Terraform. Nunca envíes credenciales.">Start with a short description. Once we agree on scope, share only sanitized files such as a cost export or a Terraform diff. Never send credentials.</p>
         </div>
         <button type="button" id="scope-toggle" aria-expanded="false" aria-controls="scope-exclusions scope-session" hidden>
           <span data-es="Condiciones y sesión de cierre">Terms and follow-up session</span>
           <svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg>
         </button>
         <div id="scope-exclusions">
-          <h3 data-es="Qué queda fuera">What’s excluded</h3>
-          <p data-es="El diagnóstico cubre un solo servicio. No incluye cambios en tu infraestructura, despliegues ni soporte continuo.">The review covers one service. Infrastructure changes, deployments and ongoing support are excluded.</p>
+          <h3 data-es="Alcance del informe">Review scope</h3>
+          <p data-es="Analizo los archivos que compartes. Tú mantienes el control de tu entorno. La revisión no incluye despliegues, cambios de infraestructura ni soporte continuo.">I review the files you provide. You keep control of your environment. Deployment, infrastructure changes and ongoing support are excluded.</p>
         </div>
         <div id="scope-session">
           <h3 data-es="Sesión de cierre">Follow-up session</h3>
-          <p data-es="Revisamos los hallazgos con tu equipo y acordamos qué corregir primero. La sesión se cotiza por separado.">We review the findings with your team and agree on what to fix first. The session is quoted separately.</p>
+          <p data-es="Reunión opcional para revisar los hallazgos con tu equipo y acordar los próximos pasos. Se cotiza por separado.">An optional meeting to discuss the findings with your team and agree on next steps. Quoted separately.</p>
           <a data-inquiry data-plan="Follow-up" href="contact.html"><span data-es="Cotizar sesión de cierre">Get a session quote</span><span aria-hidden="true">→</span></a>
         </div>
+      </div>
+      <div class="rate-heading">
+        <div><h3 data-es="Precio por servicio">Price per service</h3>
+          <span data-es="Compara precios y plazos de entrega. Abre un servicio para ver qué incluye.">Compare fees and delivery times. Open a service for details.</span></div>
+        <div class="rate-labels"></div>
       </div>
       <details id="intelligent-finops" name="review">
         <summary>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15.5 8.4c-1.7-2-7-1.8-7 1.2 0 3.3 7 1.4 7 4.8 0 3-5.3 3.2-7 1.2M12 5v2m0 10v2"/></svg>
           <strong data-es="Costos de AWS">AWS costs</strong>
           <span data-es="Identifica qué encarece tu factura y dónde ahorrar.">Compare your AWS bill and potential savings.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 49</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 49</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba parcial en AWS">Partial AWS test</strong><span data-es="Comparación de costos en un entorno de prueba">Cost comparison in a test environment</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="Un informe de costos por servicio para cada mes, con un máximo de 30 filas por mes, moneda y notas de uso.">A cost export by service for each month, with up to 30 rows per month, currency and usage notes.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 49</b></h3>
@@ -582,7 +586,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Para cada elemento, prepara un mes de costos AWS anonimizados por servicio, hasta 30 filas, con moneda y notas de uso. Comparte archivos anonimizados tras confirmar el alcance.">For each item in your package, prepare one anonymized month of AWS costs by service, up to 30 rows, with currency and usage notes. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba parcial en AWS">Partial AWS test</strong><span data-es="Comparación de costos en un entorno de prueba">Cost comparison in a test environment</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
       <details id="secure-cloud-foundation" name="review">
@@ -590,17 +600,11 @@
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 12 2l10 4.5L12 11ZM2 12l10 4.5L22 12M2 17.5 12 22l10-4.5"/></svg>
           <strong>Terraform</strong>
           <span data-es="Verifica cambios de red y permisos antes de desplegar.">Check network and permission changes before deployment.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 59</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 59</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="Controles de acceso y cifrado de S3">S3 access and encryption checks</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="Cada cambio de Terraform (hasta 200 líneas) y una descripción o diagrama de las rutas de tráfico previstas.">Each Terraform diff (up to 200 lines) and a description or diagram of the intended traffic paths.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 59</b></h3>
@@ -621,7 +625,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Para cada elemento del paquete, prepara un cambio de Terraform de hasta 200 líneas y sus rutas de tráfico previstas. Comparte solo archivos anonimizados tras confirmar el alcance.">For each item in your package, prepare one Terraform diff up to 200 lines and its intended traffic paths. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="Controles de acceso y cifrado de S3">S3 access and encryption checks</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
       <details id="devsecops-platform" name="review">
@@ -629,17 +639,11 @@
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM5 8v7q0 4 4 4h7M8 5h7q4 0 4 4v3m-3-3 3 3 3-3"/></svg>
           <strong>GitHub Actions</strong>
           <span data-es="Detecta demoras y controles que faltan en tu flujo.">Find slow steps and gaps in your release checks.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 59</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 59</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="Respuestas 200 y 403 con AWS WAF">AWS WAF responses of 200 and 403</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="Cada archivo de flujo de trabajo (hasta 200 líneas de YAML) y un registro de ejecución por flujo, sin datos sensibles.">Each workflow file (up to 200 lines of YAML) and one redacted run log per workflow.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 59</b></h3>
@@ -660,7 +664,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Para cada elemento, prepara un flujo anonimizado de hasta 200 líneas y un registro de ejecución sin datos sensibles. Comparte archivos anonimizados tras confirmar el alcance.">For each item in your package, prepare one sanitized workflow up to 200 lines and one redacted run log. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="Respuestas 200 y 403 con AWS WAF">AWS WAF responses of 200 and 403</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
       <details id="container-platform" name="review">
@@ -668,17 +678,11 @@
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
           <strong>ECS Fargate</strong>
           <span data-es="Ajusta la capacidad de tus contenedores a la demanda.">Size your containers for peak demand.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 69</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 69</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="Dos tareas de Fargate saludables">Two healthy Fargate tasks</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="La definición de cada servicio de ECS con CPU, memoria, límites de tareas y demanda habitual o máxima.">Each ECS service definition, including CPU, memory, task limits and typical or peak demand.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 69</b></h3>
@@ -699,7 +703,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Para cada elemento, prepara una definición de servicio con CPU, memoria, rango de tareas y notas de carga. Comparte archivos anonimizados tras confirmar el alcance.">For each item in your package, prepare one service definition with CPU, memory, task range and workload notes. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="Dos tareas de Fargate saludables">Two healthy Fargate tasks</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
       <details id="serverless-saas-platform" name="review">
@@ -707,17 +717,11 @@
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a5 5 0 0 1-.6-9.9A7 7 0 0 1 19 10a4.2 4.2 0 0 1-1 8M10 14l-3 3 3 3m4-6 3 3-3 3"/></svg>
           <strong data-es="SaaS serverless">Serverless SaaS</strong>
           <span data-es="Revisa el aislamiento entre clientes y los reintentos.">Check tenant isolation and retry behavior.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 79</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 79</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba local y GitHub Actions">Local test and GitHub Actions</strong><span data-es="Reintentos y separación entre clientes">Retries and tenant checks</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#tested-locally" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#probada-en-local" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="Cada esquema de eventos y hasta cinco eventos ficticios por esquema, con los estados esperados de las tareas.">Each event schema and up to five synthetic events per schema, with the expected job states.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 79</b></h3>
@@ -738,7 +742,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Para cada elemento, prepara un esquema de eventos y hasta cinco eventos sintéticos con los estados esperados. Comparte archivos anonimizados tras confirmar el alcance.">For each item in your package, prepare one event schema and up to five synthetic events with expected job states. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba local y GitHub Actions">Local test and GitHub Actions</strong><span data-es="Reintentos y separación entre clientes">Retries and tenant checks</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#tested-locally" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#probada-en-local" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
       <details id="cloud-security-platform" name="review">
@@ -746,17 +756,11 @@
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2 6 3 8.5 3.5v6C20.5 17 16 20 12 22c-4-2-8.5-5-8.5-10.5v-6C6 5 9 4 12 2ZM8.5 12l2.5 2.5 4.5-5"/></svg>
           <strong data-es="Seguridad en AWS">Cloud security</strong>
           <span data-es="Prioriza los riesgos y define cómo corregirlos.">Decide which findings to address first.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 79</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 79</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="9 alertas registradas en DynamoDB">9 alerts recorded in DynamoDB</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="La lista de hallazgos, el estado de cada uno y la criticidad del activo afectado para el negocio.">A list of findings with the status of each finding and the business impact of losing the affected asset.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 79</b></h3>
@@ -777,7 +781,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Prepara los hallazgos del paquete con la criticidad y el estado de cada activo. Comparte archivos anonimizados tras confirmar el alcance.">Prepare the findings covered by your package, with asset criticality and status for each. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba en AWS">AWS test</strong><span data-es="9 alertas registradas en DynamoDB">9 alerts recorded in DynamoDB</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.md#tested-in-aws" data-es-url="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md#probada-en-aws" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-cloud-security-platform/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
       <details id="ai-business-automation" name="review">
@@ -785,17 +795,11 @@
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2 3 14h8l-.5 8L21 10h-8Z"/></svg>
           <strong data-es="Automatización con Python">Python automation</strong>
           <span data-es="Define aprobaciones y reintentos en tu proceso de ventas.">Define approval steps and retries for sales tasks.</span>
-          <span class="price"><span data-es="Desde">From</span> USD 69</span>
+          <span class="price"><span data-es="Inicial">Starter</span> USD 69</span>
           <i aria-hidden="true"></i>
         </summary>
         <div class="expanded">
-          <div class="evidence">
-            <div><strong data-es="Prueba local y GitHub Actions">Local test and GitHub Actions</strong><span data-es="Un envío simulado tras dos ejecuciones">One simulated delivery across two runs</span></div>
-            <div class="proof-links">
-              <a href="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#tested-locally" data-es-url="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#probada-en-local" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              <a href="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            </div>
-          </div>
+          <p class="materials"><strong data-es="Qué preparar">What to prepare</strong> <span data-es="Una descripción o diagrama de cada flujo (hasta cinco pasos), las reglas de aprobación y registros con datos ficticios.">A description or diagram of each workflow (up to five steps), approval rules and sample records with fictitious data.</span></p>
           <div class="plans">
             <div>
               <h3><span data-es="Inicial">Starter</span><b>USD 69</b></h3>
@@ -816,7 +820,13 @@
               <a data-inquiry data-plan="Advanced" href="contact.html"><span data-es="Solicitar Avanzado">Request Advanced</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
           </div>
-          <p data-es="Para cada elemento, prepara un flujo de prospectos de hasta cinco pasos, reglas de aprobación y registros sintéticos. Comparte archivos anonimizados tras confirmar el alcance.">For each item in your package, prepare one lead workflow with up to five steps, approval rules and synthetic records. Share only sanitized files after we confirm scope.</p>
+          <div class="evidence">
+            <div><strong data-es="Prueba local y GitHub Actions">Local test and GitHub Actions</strong><span data-es="Un envío simulado tras dos ejecuciones">One simulated delivery across two runs</span></div>
+            <div class="proof-links">
+              <a href="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#tested-locally" data-es-url="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#probada-en-local" target="_blank" rel="noopener"><span data-es="Evidencia en GitHub">GitHub evidence</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#architecture" data-es-url="https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#arquitectura" target="_blank" rel="noopener"><span data-es="Arquitectura">Architecture</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
         </div>
       </details>
     </section>
@@ -886,7 +896,7 @@
       <label class="check"><input type="checkbox" name="meeting" value="yes"><span data-es="Solicitar reunión">Request a meeting</span></label>
       <label hidden id="schedule"><span data-es="Fecha, hora y zona horaria de preferencia">Preferred date, time and time zone</span><input name="availability" maxlength="120"></label>
       <label><span data-es="¿Qué necesitas revisar?">What would you like to review?</span><textarea name="message" rows="3" aria-describedby="contact-privacy" required maxlength="3000"></textarea></label>
-      <p id="contact-privacy" data-es="Omite los datos sensibles. Acordaremos el alcance, el plazo y el pago antes de empezar.">Please leave out sensitive information. We’ll agree on scope, timing and payment before starting.</p>
+      <p id="contact-privacy" data-es="Describe tu objetivo sin incluir credenciales ni datos sensibles. Acordaremos el alcance, el plazo y el pago antes de que compartas archivos.">Describe your goal without credentials or sensitive data. We’ll confirm scope, timing and payment before you share any files.</p>
       <button class="button primary" type="submit"><span data-es="Enviar consulta">Send inquiry</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
       <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
     </form>
@@ -942,7 +952,7 @@
       </button>
     </div>
     <div id="gallery-stage">
-      <button id="gallery-zoom" aria-describedby="gallery-caption">
+      <button id="gallery-zoom" aria-describedby="gallery-heading gallery-caption">
         <span id="gallery-frame">
           <img fetchpriority="high" id="gallery-image" draggable="false" alt="">
           <img decoding="async" id="gallery-dense" alt="" aria-hidden="true" draggable="false" hidden>

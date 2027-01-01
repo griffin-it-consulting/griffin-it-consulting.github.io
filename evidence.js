@@ -25,7 +25,12 @@
   const marker = gallery("marker"), highlight = gallery("highlight");
   const previewFile = photo => photo.previewFile || photo.file;
   const wide = (key, photo) => "assets/evidence-1920/" + key + "/" + previewFile(photo);
+  function screenshotText(photo) {
+    const language = lang();
+    return [photo.source[language], photo.title[language], photo.result.value + " " + photo.result[language]].join(" · ");
+  }
   function setThumbnail(thumb, key, photo) {
+    thumb.alt = screenshotText(photo);
     thumb.onerror = () => {
       thumb.onerror = null;
       thumb.src = wide(key, photo);
@@ -540,7 +545,6 @@
       const thumb = new Image();
       thumb.loading = "lazy";
       setThumbnail(thumb, key, photo);
-      thumb.alt = "";
       const tag = document.createElement("span");
       tag.textContent = photo.thumb[lang()];
       tag.dataset.title = photo.title[lang()];
@@ -625,7 +629,7 @@
     notice.textContent = "";
     describe(formats, label("Descargar captura PNG", "Download screenshot as PNG"));
     gallery("caption").textContent = photo[lang()];
-    picture.alt = [photo.source[lang()], photo.title[lang()], photo.result.value + " " + photo.result[lang()]].join(" · ");
+    picture.alt = screenshotText(photo);
     setSource(key, photo);
     gallery("readme").href = byId(key).querySelector(".proof-links a").href;
     gallery("ci").href = project.run;
@@ -659,7 +663,6 @@
     preview.className = "evidence-preview";
     preview.setAttribute("aria-haspopup", "dialog");
     const thumb = new Image();
-    thumb.alt = "";
     thumb.loading = "lazy";
     setThumbnail(thumb, key, project.pictures[0]);
     const title = document.createElement("span");
@@ -669,6 +672,7 @@
     const badge = document.createElement("small");
     badge.className = "preview-series";
     labels.push(() => {
+      thumb.alt = screenshotText(project.pictures[0]);
       badge.textContent = seriesLabel(project);
       const count = project.pictures.length;
       text.data = label("Ver " + count + " capturas", "View " + count + " screenshots");
@@ -712,7 +716,6 @@
       const thumb = new Image();
       thumb.loading = "lazy";
       thumb.decoding = "async";
-      thumb.alt = "";
       setThumbnail(thumb, key, photo);
       thumb.style.objectPosition = photo.focus.map(x => x * 100 + "%").join(" ");
       tile.append(thumb);
@@ -723,9 +726,12 @@
         badge.textContent = "+" + remaining;
         tile.append(badge);
       }
-      labels.push(() => describe(tile, project.project + " · " + (more
+      labels.push(() => {
+        thumb.alt = screenshotText(photo);
+        describe(tile, project.project + " · " + (more
         ? label("Ver las " + remaining + " capturas restantes", "View " + remaining + " more screenshots")
-        : label("Captura ", "Screenshot ") + (i + 1) + " · " + photo.title[lang()])));
+        : label("Captura ", "Screenshot ") + (i + 1) + " · " + photo.title[lang()]));
+      });
       tile.onclick = event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();

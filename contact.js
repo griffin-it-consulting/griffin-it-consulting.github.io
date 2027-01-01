@@ -8,11 +8,21 @@
   try { form.elements.zone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
 
   if (params.get('mode') === 'meeting') form.elements.mode.value = 'meeting';
-  const service = params.get('service');
+  const services = new Map([
+    ['intelligent-finops','Cloud costs'], ['secure-cloud-foundation','AWS Terraform'],
+    ['devsecops-platform','GitHub Actions'], ['container-platform','ECS Fargate'],
+    ['serverless-saas-platform','Serverless SaaS'], ['cloud-security-platform','Cloud security'],
+    ['ai-business-automation','Business automation']
+  ]);
+  const service = services.get(params.get('service')) || params.get('service');
+  const plan = params.get('plan');
+  if (Array.from(form.elements.plan.options).some(o => o.value === plan)) form.elements.plan.value = plan;
   if (service && Array.from(form.elements.service.options).some(o => o.value === service)) form.elements.service.value = service;
   function language() {
     const es = lang === 'es';
     document.documentElement.lang = lang;
+    document.title = (es ? 'Contacto' : 'Contact') + ' | Emanuel G. Michea · Griffin IT Consulting';
+    document.querySelectorAll('.brand, .back').forEach(a => a.href = es ? './?lang=es' : './');
     document.querySelectorAll('[data-en][data-es]').forEach(n => n.textContent = es ? n.dataset.es : n.dataset.en);
     toggle.textContent = es ? 'English' : 'Español';
     toggle.setAttribute('aria-label', es ? 'Switch to English' : 'Cambiar a español');
@@ -37,8 +47,10 @@
   function draft() {
     const f = new FormData(form), es = lang === 'es', isMeeting = f.get('mode') === 'meeting';
     const subject = (isMeeting ? (es ? 'Solicitud de reunión' : 'Meeting request') : (es ? 'Consulta de proyecto' : 'Project inquiry')) + ' | ' + f.get('service');
-    const lines = es ? ['Hola Griffin IT Consulting,','','Nombre: '+f.get('name'),'Empresa: '+f.get('company'),'Correo: '+f.get('email'),'Servicio: '+f.get('service'),'Presupuesto: '+(f.get('budget') || 'Por conversar'),'Fecha objetivo: '+(f.get('target') || 'Por definir')] :
-      ['Hello Griffin IT Consulting,','','Name: '+f.get('name'),'Company: '+f.get('company'),'Email: '+f.get('email'),'Service: '+f.get('service'),'Budget: '+(f.get('budget') || 'To discuss'),'Target date: '+(f.get('target') || 'To be confirmed')];
+    const choice = form.elements.plan.selectedOptions[0].textContent;
+    const lines = es ? ['Hola Emanuel,','','Nombre: '+f.get('name'),'Empresa: '+f.get('company'),'Correo: '+f.get('email'),'Servicio: '+f.get('service'),'Plan: '+choice,'Fecha objetivo: '+(f.get('target') || 'Por definir')] :
+      ['Hello Emanuel,','','Name: '+f.get('name'),'Company: '+f.get('company'),'Email: '+f.get('email'),'Service: '+f.get('service'),'Plan: '+choice,'Target date: '+(f.get('target') || 'To be confirmed')];
+    if (f.get('budget')) lines.push((es ? 'Presupuesto: ' : 'Budget: ') + f.get('budget'));
     if (isMeeting) lines.push((es ? 'Horario propuesto: ' : 'Proposed meeting: ') + f.get('meetingDate') + ' ' + f.get('meetingTime') + ' ' + f.get('zone'));
     lines.push('',es ? 'Objetivos:' : 'Goals:',f.get('goals'),'',es ? 'Gracias.' : 'Thank you.');
     return {subject,body:lines.join(String.fromCharCode(10))};

@@ -5,6 +5,25 @@
   const form = find("form");
   const fields = form.elements;
   const languageButtons = document.querySelectorAll("[data-lang]");
+  // The comparison and contact form use the same prices and terms as the plan cards.
+  const services = document.querySelectorAll("#services details");
+  const columns = find(".rate-labels");
+  services.forEach((service, index) => {
+    const prices = service.querySelector("summary .price");
+    prices.replaceChildren();
+    service.querySelectorAll(".plans > div").forEach(plan => {
+      const name = plan.querySelector("h3 span");
+      const price = document.createElement("span");
+      price.append(name.cloneNode(true), plan.querySelector("h3 b").cloneNode(true));
+      prices.append(price);
+      if (index === 0) {
+        const column = document.createElement("div");
+        column.append(name.cloneNode(true), plan.querySelector("small").cloneNode(true));
+        columns.append(column);
+      }
+    });
+  });
+  find("#services").classList.add("compare");
   const labels = [...document.querySelectorAll("[data-es]")].map(el => [el, el.textContent]);
   const evidenceLinks = [...document.querySelectorAll("[data-es-url]")].map(el => [el, el.href]);
   const requested = params.get("lang");
@@ -20,10 +39,19 @@
       : "AWS consulting by Emanuel G. Michea. Explore seven projects and their tests, compare services from USD 49 and view a sample report.";
     document.title = "Emanuel G. Michea | " + (es ? "Consultoría AWS" : "AWS Consulting") + " · Griffin IT Consulting";
     for (const [el,en] of labels) el.textContent = es ? el.dataset.es : en;
+    for (const term of columns.querySelectorAll("small")) {
+      const [days, revisions] = term.textContent.split(" · ");
+      const separator = document.createElement("span");
+      separator.textContent = " · ";
+      term.replaceChildren(days, separator, revisions);
+    }
     for (const el of document.querySelectorAll(".project p [data-es]")) formatUSD(el);
     for (const [el,en] of evidenceLinks) el.href = es ? el.dataset.esUrl : en;
     for (const link of document.querySelectorAll("a[data-inquiry]")) {
       const url = new URL(link.href);
+      const review = link.closest("details");
+      if (review) url.searchParams.set("service", review.id);
+      if (link.dataset.plan) url.searchParams.set("plan", link.dataset.plan);
       if (es) url.searchParams.set("lang", "es");
       else url.searchParams.delete("lang");
       link.href = url.href;
@@ -55,8 +83,17 @@
     const plan = service?.querySelector('[data-plan="' + fields.plan.value + '"]')?.parentElement;
     const price = plan?.querySelector("h3 b");
     const timing = plan?.querySelector("small");
+    const materials = service?.querySelector(".materials span");
     estimate.hidden = !price;
-    estimate.textContent = price ? [price.textContent, timing?.textContent].filter(Boolean).join(" · ") : "";
+    estimate.replaceChildren();
+    if (price) {
+      estimate.append(price.textContent + " · " + timing.textContent);
+      const note = document.createElement("small");
+      const heading = document.createElement("strong");
+      heading.textContent = service.querySelector(".materials strong").textContent;
+      note.append(heading, materials.textContent);
+      estimate.append(note);
+    }
   }
   fields.plan.addEventListener("change", updateEstimate);
   fields.service.addEventListener("change", updateEstimate);
