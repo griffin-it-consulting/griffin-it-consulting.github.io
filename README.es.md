@@ -42,7 +42,10 @@ Los planes Inicial y Estándar incluyen una revisión del informe. Avanzado incl
 
 ## Serie de arquitectura AWS
 
-Los [siete proyectos](https://griffin-it-consulting.github.io/?lang=es#projects) incluyen cuatro despliegues en AWS, una prueba parcial en AWS y dos simulaciones locales. La galería reúne **42 capturas** de esas pruebas.
+Los [siete proyectos](https://griffin-it-consulting.github.io/?lang=es#projects) incluyen cuatro despliegues en AWS, una prueba parcial en AWS y dos simulaciones locales. La galería reúne **42 capturas y 7 diagramas de arquitectura**. Cada recorrido abre con el resultado de la prueba. Selecciona el diagrama para ver cómo se conectan los componentes y luego recorre el despliegue, la verificación y la limpieza cuando corresponda. Los dos proyectos locales muestran simulaciones y resultados de pruebas.
+
+- **[Compara las respuestas HTTP 200 y 403 en AWS WAF](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform)** · El servicio aceptó la solicitud normal. WAF bloqueó la que incluía una cabecera Host falsa.
+- **[Revisa los controles de S3](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation)** · Los cuatro bloqueos de acceso público estaban activos. [Consulta cómo se conectan CloudTrail, S3 y KMS](https://griffin-it-consulting.github.io/?lang=es#evidence-secure-cloud-foundation/architecture).
 
 | Arquitectura | Resultado observado | Evidencia |
 | --- | --- | --- |
@@ -54,7 +57,7 @@ Los [siete proyectos](https://griffin-it-consulting.github.io/?lang=es#projects)
 | **[Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#arquitectura)**<br>AWS parcial | Athena y DynamoDB coincidieron en un total de USD 146 con datos ficticios. Se probaron por separado seis de los siete componentes. | [Prueba](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md#probada-en-aws) · [5 capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-intelligent-finops) · [CI](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions) |
 | **[AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#arquitectura)**<br>Local | Al procesar dos veces la misma consulta en SQLite, se registraron un contacto y un único envío simulado. | [Prueba](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.es.md#probada-en-local) · [4 capturas](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions) |
 
-La galería ofrece el PNG original, una versión de 1920 px de ancho y otra en Full HD con márgenes. Las 36 capturas de AWS también tienen ampliaciones en 4K. Cada imagen incluye una descripción en inglés y español.
+Toca la captura para ampliar el resultado destacado. Desliza el dedo o usa las flechas del teclado para avanzar. Desde el menú **⋯** puedes abrir la imagen original, el README y la ejecución de GitHub Actions. También puedes compartir un enlace directo o descargar un PNG de 1920 px o en Full HD. Las 36 capturas de AWS incluyen ampliaciones en 4K.
 
 **Secure Cloud Foundation** · Vista editada de CloudShell · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-cloudshell-controles.png) · [Sin márgenes](assets/evidence-1920/secure-cloud-foundation/01-cloudshell-controles.png)
 
@@ -89,7 +92,7 @@ Abre la vista previa en [inglés](http://127.0.0.1:8080/) o [español](http://12
 
 - [index.html](index.html) contiene ambos idiomas, tarifas, plazos de entrega y requisitos de cada servicio.
 - [griffin.js](griffin.js) genera la comparación de precios y el resumen del formulario a partir de los planes. [griffin.css](griffin.css) controla el diseño adaptable y las fuentes locales.
-- [evidence-data.js](evidence-data.js) reúne los proyectos y sus descripciones bilingües. [evidence.js](evidence.js) muestra la galería y el texto alternativo.
+- [evidence-data.js](evidence-data.js) reúne los proyectos y sus descripciones bilingües. [evidence.js](evidence.js) y [gallery.css](gallery.css) presentan la galería. Los [diagramas de arquitectura](assets/architecture/) están disponibles en inglés y español.
 - [assets/reports](assets/reports/) contiene los informes en HTML, PDF y Markdown.
 - [contact.html](contact.html) y [contact.js](contact.js) gestionan el formulario de consulta independiente.
 

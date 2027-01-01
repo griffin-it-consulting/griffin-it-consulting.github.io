@@ -508,9 +508,5 @@
       return amount;
     }));
   }
-  const caption=document.getElementById('gallery-caption');
-  new MutationObserver(()=>{
-    if (!caption.querySelector('.usd')) formatUSD(caption);
-  }).observe(caption,{childList:true});
 
 })();

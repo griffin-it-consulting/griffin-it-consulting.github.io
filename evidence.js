@@ -1,96 +1,510 @@
 (() => {
   const data = window.griffinEvidence;
-  const byId = id => document.getElementById(id);
-  const gallery = id => byId("gallery-" + id);
-  const modal = byId("gallery");
-  if (!data || !modal.showModal) return;
-  const picker = gallery("project"), strip = gallery("strip"), stage = gallery("stage");
-  const picture = gallery("image"), zoom = gallery("zoom"), magnify = gallery("magnify");
-  const prev = gallery("prev"), next = gallery("next"), full = gallery("full");
-  const close = gallery("close"), open = byId("show-evidence");
+  const byId = (id) => document.getElementById(id),
+    modal = byId("gallery"),
+    open = byId("show-evidence");
+  if (!data || !modal?.showModal) return;
+  // Isolate gallery layout and controls from the page navigation and contact form.
+  const ui = byId("gallery-host").attachShadow({ mode: "open" });
+  ui.append(byId("gallery-template").content);
+  const $ = (id) => ui.getElementById(id);
   const lang = () => document.documentElement.lang;
-  const label = (es, en) => lang() === "es" ? es : en;
-  const path = (key, photo) => "assets/evidence/" + key + "/" + photo.file;
-  let index, savedHash = "", drag, dragged, enteredFull = false;
-
-  function describe(button, text) {
-    button.title = text;
-    button.setAttribute("aria-label", text);
-  }
-
-  const formats = gallery("formats");
-  const detail = gallery("detail"), inset = gallery("crop");
-  const advance = gallery("continue");
-  const frame = gallery("frame");
-  const marker = gallery("marker"), highlight = gallery("highlight");
-  const previewFile = photo => photo.previewFile || photo.file;
-  const wide = (key, photo) => "assets/evidence-1920/" + key + "/" + previewFile(photo);
-  function screenshotText(photo) {
-    const language = lang();
-    return [photo.source[language], photo.title[language], photo.result.value + " " + photo.result[language]].join(" · ");
-  }
-  function setThumbnail(thumb, key, photo) {
-    thumb.alt = screenshotText(photo);
-    thumb.onerror = () => {
-      thumb.onerror = null;
-      thumb.src = wide(key, photo);
+  const label = (es, en) => (lang() === "es" ? es : en);
+  const describe = (el, text) => {
+    el.title = text;
+    el.setAttribute("aria-label", text);
+  };
+  const number = (n) => String(n).padStart(2, "0");
+  const seriesLabel = (project) =>
+    label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(projects.length);
+  const previewFile = (photo) => photo.previewFile || photo.file;
+  const asset = (folder, key, photo) => "assets/" + folder + "/" + key + "/" + previewFile(photo);
+  const thumbnail = (key, photo) => asset("evidence-thumbs", key, photo).replace(/\.png$/, ".webp");
+  const screenshotText = (p) =>
+    [p.source[lang()], p.title[lang()], p.metric, p.heading[lang()]].filter(Boolean).join(" · ");
+  function setThumbnail(img, key, photo) {
+    img.alt = screenshotText(photo);
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = asset("evidence-1920", key, photo);
     };
-    thumb.src = "assets/evidence-thumbs/" + key + "/" + previewFile(photo).replace(/\.png$/, ".webp");
+    img.src = thumbnail(key, photo);
   }
-  const highResolution = (key, photo) => "assets/evidence-4k/" + key + "/" + previewFile(photo);
-  const number = n => String(n).padStart(2, "0");
-  const seriesLabel = project => label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(Object.keys(data).length);
-  const enlarged = () => stage.classList.contains("zoomed");
-  const selected = () => data[picker.value].pictures[index];
-  const phone = matchMedia("(max-width: 790px), (max-height: 510px) and (pointer: coarse)");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let generation = 0, outgoing, idleLoad;
-  const glide = "cubic-bezier(.33,0,.18,1)";
-  function clearSlide() {
-    outgoing?.remove();
-    outgoing = null;
-    stage.classList.remove("changing", "sliding");
+  // Keep the diagram separate from numbered screenshots and original link IDs.
+  const projects = Object.entries(data)
+    .sort((a, b) => a[1].series - b[1].series)
+    .map(([key, d]) => {
+      const slides = d.pictures.map((p) => ({
+        ...p,
+        alt: p.title,
+        label: p.thumb,
+        thumbnail: thumbnail(key, p),
+        src: asset("evidence-1920", key, p),
+        original: "assets/evidence/" + key + "/" + p.file,
+      }));
+      const stage = { en: "Architecture", es: "Arquitectura" };
+      slides.splice(1, 0, {
+        ...d.architecture,
+        id: 0,
+        metric: "",
+        alt: d.architecture.heading,
+        label: stage,
+        stage,
+        source: { en: "Architecture diagram", es: "Diagrama de arquitectura" },
+        src: {
+          en: "assets/architecture/" + key + "-en.svg",
+          es: "assets/architecture/" + key + "-es.svg",
+        },
+      });
+      return {
+        key,
+        name: d.project,
+        slides,
+        run: d.run,
+        local: d.local,
+        partial: key === "intelligent-finops",
+      };
+    });
+  let pi = 0,
+    at = 0,
+    savedHash = "",
+    scope = "all";
+  const t = (en, es) => label(es, en),
+    current = () => projects[pi],
+    slide = () => current().slides[at],
+    src = (s) => (s.id ? s.src : s.src[lang()]);
+  const allowed = (p) => scope === "all" || p.local === (scope === "local");
+  function adjacent(delta) {
+    let n = pi;
+    do {
+      n = (n + delta + projects.length) % projects.length;
+    } while (!allowed(projects[n]));
+    return n;
   }
-  function resetFrame() {
-    frame.style.width = frame.style.height = "";
+  const share = $("share"),
+    notice = $("notice"),
+    phone = matchMedia("(max-width:790px)");
+
+  const glyphs = {
+    box: "M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1L12 2Zm0 20V12L2.8 7.1M12 12l9.2-4.9M7.4 4.55l9.2 5.1",
+    down: "m6 9 6 6 6-6",
+    right: "m9 6 6 6-6 6",
+    left: "m15 6-6 6 6 6",
+    arrow: "M3 12h18m-7-7 7 7-7 7",
+    upRight: "M5 19 19 5M6 5h13v13",
+    close: "M6 6l12 12M6 18 18 6",
+    more: "M5 12h.1M12 12h.1M19 12h.1",
+    check: "m4 12 5 5L20 6",
+    terminal: "M3 4h18v16H3zM7 9l3 3-3 3m6 0h4",
+    zoom: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3 3V7",
+    plus: "M5 12h14m-7 7V5",
+    minus: "M5 12h14",
+    fit: "M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6",
+    map: "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4m-6 4v-4h12v4",
+  };
+  const ico = (name) =>
+    '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="' +
+    (name === "more" ? 3.7 : 1.75) +
+    '" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    glyphs[name] +
+    '"/></svg>';
+  function icon(id, name, label) {
+    $(id).innerHTML = ico(name);
+    $(id).title = label;
+    $(id).setAttribute("aria-label", label);
   }
-  function dragOffset(px) {
-    zoom.style.translate = detail.style.translate = px ? px + "px 0" : "";
+  function hideMenus() {
+    for (const [id, btn] of [
+      ["options", "more"],
+      ["list", "project"],
+    ]) {
+      $(id).hidden = true;
+      $("downloads").open = false;
+      $(btn).setAttribute("aria-expanded", "false");
+    }
   }
-  const animations = [];
-  const motionButton = gallery("motion");
-  function motionState(state) {
-    motionButton.dataset.state = state;
-    motionButton.hidden = reduced.matches || marker.hidden || enlarged() || !frame.animate || zoom.disabled;
-    const actions = {
-      pause: label("Pausar zoom", "Pause zoom"),
-      play: label("Continuar zoom", "Resume zoom"),
-      replay: label("Repetir zoom", "Replay zoom")
-    };
-    describe(motionButton, actions[state]);
+  function toggle(id, btn) {
+    const show = $(id).hidden;
+    hideMenus();
+    $(id).hidden = !show;
+    $(btn).setAttribute("aria-expanded", String(show));
+    if (show) $(id).firstElementChild.focus();
   }
-  motionButton.onclick = () => {
-    const state = motionButton.dataset.state;
-    if (state === "replay") {
-      stopMotion();
-      present(0);
+  $("more").onclick = () => toggle("options", "more");
+  $("project").onclick = () => toggle("list", "project");
+  ui.addEventListener("click", (e) => {
+    if (!e.target.closest("#more,#project,.pop") || e.target.closest(".pop a")) hideMenus();
+  });
+  ui.addEventListener("focusin", (e) => {
+    if (!e.target.closest("header")) hideMenus();
+  });
+  function openProject(n, index = 0) {
+    pi = n;
+    at = index;
+    const d = current();
+    hideMenus();
+    if (!modal.open) {
+      savedHash = location.hash.startsWith("#evidence-") ? "#projects" : location.hash;
+      modal.showModal();
+      $("project").focus({ preventScroll: true });
+    }
+    modal.setAttribute("aria-label", d.name);
+
+    $("project").innerHTML = ico("box") + "<span>" + d.name + "</span>" + ico("down");
+    $("project").title = t("Switch project", "Cambiar de proyecto");
+    $("list").replaceChildren();
+    projects.forEach((p, i) => {
+      if (!allowed(p)) return;
+      let b = document.createElement("button");
+      b.innerHTML = p.name + (i === pi ? ico("check") : "");
+      b.setAttribute("aria-current", String(i === pi));
+      b.onclick = () => {
+        openProject(i);
+        $("project").focus();
+      };
+      $("list").append(b);
+    });
+    icon("more", "more", t("Links and language", "Enlaces e idioma"));
+    icon("close", "close", t("Close", "Cerrar"));
+    icon("back", "left", t("Previous", "Anterior"));
+    icon("next", "right", t("Next", "Siguiente"));
+    icon("plus", "plus", t("Zoom in", "Acercar"));
+    icon("minus", "minus", t("Zoom out", "Alejar"));
+    icon("fit", "fit", t("Fit image", "Ver imagen completa"));
+    icon("exit", "close", t("Close zoom", "Cerrar ampliación"));
+    $("language").innerHTML = t("Español", "English") + "<b>" + t("ES", "EN") + "</b>";
+    $("original").innerHTML = "Original" + ico("upRight");
+    $("readme").innerHTML = "README" + ico("upRight");
+    $("ci").innerHTML = "GitHub Actions" + ico("upRight");
+    $("ci").href = d.run;
+    $("caption").textContent = t("Project walkthrough", "Recorrido del proyecto");
+    $("rail").setAttribute("aria-label", $("caption").textContent);
+    $("expand").innerHTML = ico("zoom") + t("Zoom in", "Ampliar");
+    $("zoom").setAttribute("aria-label", t("Image viewer", "Visor de imágenes"));
+    $("rail").replaceChildren();
+    d.slides.forEach((s, i) => {
+      let b = document.createElement("button");
+      b.className = "thumb";
+      let image = new Image();
+      image.alt = "";
+      image.src = s.id ? s.thumbnail : src(s);
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = src(s);
+      };
+      b.append(image);
+      let title = document.createElement("span");
+      title.innerHTML =
+        (s.id ? "<b>" + String(i || 1).padStart(2, "0") + "</b>" : ico("map")) + s.label[lang()];
+      b.append(title);
+      b.onclick = () => go(i);
+      $("rail").append(b);
+    });
+    go(at, false);
+    modal.scrollTop = 0;
+  }
+  function go(i, smooth = true) {
+    const d = current();
+    if (i < 0 || i >= d.slides.length) {
+      const n = adjacent(i < 0 ? -1 : 1);
+      openProject(n, i < 0 ? projects[n].slides.length - 1 : 0);
       return;
     }
-    for (const effect of animations) {
-      if (state === "pause" && effect.playState === "running") effect.pause();
-      if (state === "play" && effect.playState === "paused") effect.play();
+    at = i;
+    hideMenus();
+    const s = slide(),
+      last = i === d.slides.length - 1;
+    $("count").innerHTML = s.id ? (i || 1) + " <span>/ " + (d.slides.length - 1) + "</span>" : ico("map");
+    $("count").setAttribute("aria-label", s.id ? $("count").textContent : s.label[lang()]);
+    $("scope").className = d.local ? "local" : d.partial ? "partial" : "";
+    $("scope").textContent = d.local ? "Local" : d.partial ? t("AWS · Partial", "AWS · Parcial") : "AWS";
+    $("phase").textContent = s.stage[lang()];
+    $("metric").hidden = !s.metric;
+    $("metric").textContent = s.metric;
+    $("metric").className = s.metric.length > 5 ? "long" : "";
+    $("headline").textContent = s.heading[lang()];
+    $("copy").textContent = s.text[lang()];
+    $("source").innerHTML =
+      ico(!s.id ? "map" : /Shell|Terraform/.test(s.source.en) ? "terminal" : "box") + s.source[lang()];
+    $("picture").classList.remove("ready");
+    $("shot").classList.add("loading");
+    $("picture").src = src(s);
+    $("picture").alt = s.alt[lang()];
+    $("shot").setAttribute("aria-label", t("Enlarge", "Ampliar") + " · " + s.alt[lang()]);
+    $("nextStep").innerHTML =
+      (last
+        ? t("Next project", "Siguiente proyecto")
+        : i === 0
+          ? t("View architecture", "Ver arquitectura")
+          : t("Next", "Siguiente") + " · " + d.slides[i + 1].label[lang()]) + ico("arrow");
+    const repo = "https://github.com/griffin-it-consulting/aws-" + d.key + "/blob/main/";
+    $("original").href = s.id ? s.original : src(s);
+    $("readme").href =
+      repo +
+      t("README.md#", "README.es.md#") +
+      (!s.id
+        ? t("architecture", "arquitectura")
+        : d.local
+          ? t("tested-locally", "probada-en-local")
+          : t("tested-in-aws", "probada-en-aws"));
+    updateLinks(s, d);
+    [...$("rail").children].forEach((b, k) => b.setAttribute("aria-current", String(i === k)));
+    const b = $("rail").children[i],
+      rail = $("rail");
+    const shift =
+      b.getBoundingClientRect().left -
+      rail.getBoundingClientRect().left -
+      (rail.clientWidth - b.clientWidth) / 2;
+    rail.scrollBy({
+      left: shift,
+      behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "instant",
+    });
+    if ($("picture").complete) frame();
+    if (smooth) modal.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function updateLinks(s, d) {
+    const suffix = s.id ? (at ? "/" + s.id : "") : "/architecture";
+    history.replaceState(null, "", "#evidence-" + d.key + suffix);
+    notice.textContent = "";
+    $("downloads").hidden = !s.id;
+    $("downloads").querySelector("summary").textContent = t("Download PNG", "Descargar PNG");
+    $("uhd").hidden = d.local;
+    if (s.id) {
+      $("raw").href = s.original;
+      $("raw").textContent = "Original" + " · " + s.originalSize.join(" × ");
+      $("wide").href = s.src;
+      $("hd").href = asset("evidence-full-hd", d.key, s);
+      if (!d.local) $("uhd").href = asset("evidence-4k", d.key, s);
     }
-    motionState(state === "pause" ? "play" : "pause");
+    share.textContent =
+      phone.matches && navigator.share ? t("Share", "Compartir") : t("Copy link", "Copiar enlace");
+    $("fullscreen").hidden = !document.fullscreenEnabled;
+    fullLabel();
+    describe($("back"), at ? t("Previous", "Anterior") : projects[adjacent(-1)].name);
+    describe($("next"), at === d.slides.length - 1 ? projects[adjacent(1)].name : t("Next", "Siguiente"));
+  }
+  function fullLabel() {
+    $("fullscreen").textContent = document.fullscreenElement
+      ? t("Exit full screen", "Salir de pantalla completa")
+      : t("Full screen", "Pantalla completa");
+  }
+  document.addEventListener("fullscreenchange", fullLabel);
+  // Fullscreen uses the inner viewer because a modal dialog cannot itself enter fullscreen.
+  $("fullscreen").onclick = async () => {
+    hideMenus();
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await $("viewer").requestFullscreen();
+    } catch {
+      notice.textContent = t("Full screen unavailable", "Pantalla completa no disponible");
+    }
   };
-  const share = gallery("share"), notice = gallery("notice");
+  $("close").onclick = () => modal.close();
+  $("back").onclick = () => go(at - 1);
+  $("next").onclick = $("nextStep").onclick = () => go(at + 1);
+  $("language").onclick = () => {
+    document.querySelector('[data-lang="' + t("es", "en") + '"]').click();
+    openProject(pi, at);
+    $("more").focus();
+  };
+  $("picture").onerror = () => {
+    const p = $("picture");
+    if (slide().id && p.getAttribute("src") !== slide().original) {
+      p.src = slide().original;
+      return;
+    }
+    $("shot").classList.remove("loading");
+    notice.textContent = t("Image unavailable", "Imagen no disponible");
+  };
+
+  const bound = (x, min, max) => Math.min(max, Math.max(min, x));
+  function place(el, x, y, w, h) {
+    Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+  }
+  function frame() {
+    let p = $("picture"),
+      s = slide(),
+      box = $("shot"),
+      w = box.clientWidth,
+      h = box.clientHeight,
+      W = p.naturalWidth,
+      H = p.naturalHeight;
+    if (!W || !w || !p.complete) return;
+    p.classList.add("ready");
+    $("shot").classList.remove("loading");
+    let [x, y, a, b] = (s.region || [0, 0, 100, 100]).map((v, k) => (v * (k % 2 ? H : W)) / 100);
+    let scale = Math.min(w / W, h / H);
+    if (s.id)
+      scale = Math.max(
+        scale,
+        Math.min(w / (a + W * 0.055), h / (b + H * 0.12), w / (W * (w < 560 ? 0.37 : 0.5)), 1.35),
+      );
+    let left =
+      scale * W < w ? (w - W * scale) / 2 : bound(w * 0.5 - (x + a * 0.5) * scale, w - W * scale, 0);
+    let top =
+      scale * H < h ? (h - H * scale) / 2 : bound(h * 0.48 - (y + b * 0.5) * scale, h - H * scale, 0);
+    // Leave the CloudShell heading visible above the highlighted output.
+    if (at === 0 && current().key === "secure-cloud-foundation") top = bound(-H * 0.081 * scale, h - H * scale, 0);
+    if (at === 0 && current().key === "devsecops-platform" && top < 0) top = bound(-H * 0.103 * scale, h - H * scale, 0);
+    place(p, left, top, W * scale, H * scale);
+    $("mark").hidden = !s.id;
+    $("expand").classList.toggle("small", !s.id);
+    $("expand").classList.toggle(
+      "above",
+      !!s.id && top + (y + b) * scale > h - 65 && left + (x + a) * scale > w - 132,
+    );
+    place($("mark"), left + x * scale - 2, top + y * scale - 2, a * scale + 4, b * scale + 4);
+  }
+  $("picture").onload = frame;
+  new ResizeObserver(frame).observe($("shot"));
+  let start = null,
+    swiped = false;
+  $("shot").onpointerdown = (e) => {
+    swiped = false;
+    start = [e.clientX, e.clientY];
+  };
+  $("shot").onpointercancel = () => (start = null);
+  $("shot").onpointerup = (e) => {
+    if (!start) return;
+    let delta = e.clientX - start[0];
+    if (Math.abs(delta) > 44 && Math.abs(delta) > Math.abs(e.clientY - start[1]) * 1.3) {
+      swiped = true;
+      go(at + (delta < 0 ? 1 : -1));
+    }
+    start = null;
+  };
+  let z = 1,
+    minimum = 1,
+    px = 0,
+    py = 0,
+    drag;
+  const pan = $("pan"),
+    large = $("large"),
+    zoom = $("zoom");
+  function draw() {
+    let w = large.naturalWidth * z,
+      h = large.naturalHeight * z;
+    px = w < pan.clientWidth ? (pan.clientWidth - w) / 2 : bound(px, pan.clientWidth - w, 0);
+    py = h < pan.clientHeight ? (pan.clientHeight - h) / 2 : bound(py, pan.clientHeight - h, 0);
+    place(large, px, py, w, h);
+    $("percent").textContent = Math.round(z * 100) + "%";
+    $("minus").disabled = z <= minimum;
+    $("plus").disabled = z >= 5;
+  }
+  function initZoom(fit) {
+    if (!large.naturalWidth || !zoom.open) return;
+    minimum = Math.min(pan.clientWidth / large.naturalWidth, pan.clientHeight / large.naturalHeight);
+    z = fit
+      ? minimum
+      : Math.max(1, minimum * 1.65, ($("picture").clientWidth / large.naturalWidth) * 1.6);
+    let [x, y, w, h] = slide().region || [0, 0, 100, 100];
+    if (at === 0 && current().key === "devsecops-platform" && pan.clientWidth < 1150 * z) {
+      x = 45;
+      w = 15;
+    }
+    if (at === 0 && current().key === "secure-cloud-foundation" && pan.clientWidth < 650 * z) {
+      x = 17;
+      w = 17;
+    }
+    px = pan.clientWidth / 2 - ((x + w / 2) * large.naturalWidth * z) / 100;
+    py = pan.clientHeight / 2 - ((y + h / 2) * large.naturalHeight * z) / 100;
+    draw();
+  }
+  function rescale(factor, x = pan.clientWidth / 2, y = pan.clientHeight / 2) {
+    let next = bound(z * factor, minimum, 5);
+    px = x - ((x - px) * next) / z;
+    py = y - ((y - py) * next) / z;
+    z = next;
+    draw();
+  }
+  $("shot").onclick = (e) => {
+    if (!$("picture").classList.contains("ready")) return;
+    if (swiped && e.detail) {
+      swiped = false;
+      return;
+    }
+    large.alt = $("picture").alt;
+    large.onload = () => initZoom(false);
+    large.src = $("picture").src;
+    zoom.showModal();
+    if (large.complete) initZoom(false);
+    $("exit").focus();
+  };
+  zoom.onclose = () => {
+    drag = null;
+  };
+  $("exit").onclick = () => zoom.close();
+  $("fit").onclick = () => initZoom(true);
+  $("plus").onclick = () => rescale(1.33);
+  $("minus").onclick = () => rescale(1 / 1.33);
+  pan.onpointerdown = (e) => {
+    pan.setPointerCapture(e.pointerId);
+    drag = [e.clientX - px, e.clientY - py];
+  };
+  pan.onpointermove = (e) => {
+    if (drag) {
+      px = e.clientX - drag[0];
+      py = e.clientY - drag[1];
+      draw();
+    }
+  };
+  pan.onpointerup = pan.onpointercancel = () => (drag = null);
+  pan.onwheel = (e) => {
+    e.preventDefault();
+    rescale(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY);
+  };
+  window.addEventListener("resize", () => {
+    if (zoom.open) initZoom(true);
+  });
+  ui.addEventListener("keydown", (e) => {
+    if (!modal.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (zoom.open) {
+      const delta = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[
+        e.key
+      ];
+      if (delta) {
+        e.preventDefault();
+        px += delta[0];
+        py += delta[1];
+        draw();
+      }
+      if (e.key === "+" || e.key === "=") rescale(1.33);
+      if (e.key === "-") rescale(1 / 1.33);
+      return;
+    }
+    if (!$("options").hidden || !$("list").hidden) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        const button = $("options").hidden ? "project" : "more";
+        hideMenus();
+        $(button).focus();
+      }
+      return;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      modal.close();
+      return;
+    }
+    if (e.key === "z") $("shot").click();
+    if (e.key === "f" && !$("fullscreen").hidden) $("fullscreen").click();
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(at + (e.key === "ArrowRight" ? 1 : -1));
+      if (e.target.closest?.(".thumb")) $("rail").children[at].focus({ preventScroll: true });
+    }
+  });
+
   let noticeTimer;
   share.onclick = async () => {
+    hideMenus();
     const link = new URL(location.href);
     link.searchParams.set("lang", lang());
-    const url = link.href, start = location.href;
+    const url = link.href,
+      start = location.href;
     if (phone.matches && navigator.share) {
       try {
-        await navigator.share({title:gallery("heading").textContent, url});
+        await navigator.share({ title: $("headline").textContent, url });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -101,562 +515,16 @@
       if (start !== location.href || !modal.open) return;
       notice.textContent = label("Enlace copiado", "Link copied");
       clearTimeout(noticeTimer);
-      noticeTimer = setTimeout(() => notice.textContent = "", 2200);
+      noticeTimer = setTimeout(() => (notice.textContent = ""), 2200);
     } catch {
       window.prompt(label("Copia el enlace de esta captura", "Copy this screenshot link"), url);
     }
   };
-  function stopMotion() {
-    generation++;
-    clearTimeout(idleLoad);
-    clearSlide();
-    resetFrame();
-    dragOffset(0);
-    for (const effect of animations) effect.cancel();
-    animations.length = 0;
-    motionState("replay");
-  }
-  reduced.addEventListener("change", stopMotion);
-  window.addEventListener("resize", stopMotion);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopMotion();
-  });
-
-  // The source stays at its full resolution. Animate one transform for the
-  // image and its annotation so that they remain aligned throughout the pan.
-  function focusFrames(photo, w, h) {
-    const {width, height, region:[x,y,rw,rh]} = photo;
-    const rest = {transform:"translate3d(0px,0px,0) scale(" + w/width + "," + h/height + ")"};
-    const clamp = (n, limit) => Math.round(Math.min(limit, Math.max(0, n)));
-    const top = clamp((y + rh/2) * height / 100 - h/2, height - h);
-    const center = (x + rw/2) * width / 100 - w/2;
-    const sweep = Math.max(0, (rw * width / 100 + 24 - w) / 2);
-    const at = left => ({
-      transform:"translate3d(" + -clamp(left, width-w) + "px," + -top + "px,0) scale(1,1)"
-    });
-    const start = at(center-sweep), end = at(center+sweep);
-    const travel = start.transform === end.transform ? 0 : 2*sweep;
-    const hold = travel ? 650 : 2150;
-    const pan = travel ? Math.min(5200, 700 + travel * 5) : 0;
-    const duration = 1250 + hold + pan + (travel ? hold : 0) + 1100;
-    const frames = [
-      {...rest, easing:glide},
-      {...start, offset:1250/duration}
-    ];
-    if (travel) frames.push(
-      {...start, offset:(1250+hold)/duration, easing:"cubic-bezier(.32,0,.68,1)"},
-      {...end, offset:(1250+hold+pan)/duration}
-    );
-    frames.push({...end, offset:1-1100/duration, easing:glide}, rest);
-    return {frames, duration};
-  }
-
-  // Hold the current crop while the next PNG decodes, including mid-zoom.
-  function captureSlide() {
-    if (reduced.matches || !frame.animate || enlarged() || !picture.naturalWidth) return;
-    if (outgoing?.isConnected && getComputedStyle(zoom).opacity < .45) return outgoing;
-    const bounds = stage.getBoundingClientRect();
-    const box = zoom.getBoundingClientRect(), crop = frame.getBoundingClientRect();
-    const layer = document.createElement("div"), image = new Image();
-    layer.className = "gallery-outgoing";
-    layer.setAttribute("aria-hidden", "true");
-    const place = (el, rect, parent) => Object.assign(el.style, {
-      left:(rect.left-parent.left)+"px", top:(rect.top-parent.top)+"px",
-      width:rect.width+"px", height:rect.height+"px"
-    });
-    place(layer, box, bounds);
-    place(image, crop, box);
-    image.alt = "";
-    image.src = dense.hidden ? picture.src : dense.src;
-    layer.append(image);
-    return layer;
-  }
-
-  function warmNeighbor(direction) {
-    if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "")) return;
-    const key = picker.value, photo = data[key].pictures[index + (direction || 1)];
-    if (!photo) return;
-    idleLoad = setTimeout(() => {
-      const image = new Image();
-      image.fetchPriority = "low";
-      image.src = wide(key, photo);
-      image.decode().catch(() => {});
-    }, 500);
-  }
-
-  async function present(direction, layer) {
-    if (reduced.matches || !frame.animate || document.hidden) return;
-    const ticket = generation;
-    if (layer) {
-      outgoing = layer;
-      stage.append(layer);
-      stage.classList.add("changing");
-    }
-    try { await picture.decode(); } catch {
-      if (ticket === generation) clearSlide();
-      return;
-    }
-    if (ticket !== generation) return;
-    stage.classList.remove("changing");
-    if (!modal.open || enlarged() || drag) return clearSlide();
-    if (direction) {
-      stage.classList.add("sliding");
-      const distance = direction * Math.min(170, stage.clientWidth * .22);
-      const shift = x => "translate3d(" + x + "px,0,0)";
-      const timing = {duration:440, easing:"cubic-bezier(.22,.68,.24,1)"};
-      if (layer) {
-        const exit = layer.animate([
-          {transform:shift(0), opacity:1}, {transform:shift(-distance), opacity:0}
-        ], {...timing, duration:320, fill:"forwards"});
-        exit.onfinish = () => { if (ticket === generation) layer.remove(); };
-        animations.push(exit);
-      }
-      const entries = [];
-      for (const item of detail.hidden ? [zoom] : [zoom, detail]) {
-        entries.push(item.animate([
-          {transform:shift(distance), opacity:0},
-          {transform:shift(0), opacity:1}
-        ], timing));
-      }
-      animations.push(...entries);
-      // Finish the slide before preparing a full-size layer for the zoom.
-      try { await entries[0].finished; } catch { return; }
-      if (ticket !== generation) return;
-      clearSlide();
-    }
-    warmNeighbor(direction);
-    if (marker.hidden) return;
-    const photo = selected(), w = zoom.clientWidth, h = zoom.clientHeight;
-    const delay = direction ? 120 : 320;
-    animations.push(marker.animate([
-      {opacity:0}, {opacity:1, backgroundColor:"#f5bf5526", offset:.45},
-      {opacity:1, backgroundColor:"transparent"}
-    ], {duration:1050, delay, fill:"backwards"}));
-    if (!w || !h || (w === photo.width && h === photo.height)) return;
-    const {frames, duration} = focusFrames(photo, w, h);
-    frame.style.width = photo.width + "px";
-    frame.style.height = photo.height + "px";
-    const motion = frame.animate(frames, {duration, delay, fill:"both"});
-    motionState("pause");
-    motion.onfinish = () => {
-      if (ticket !== generation) return;
-      resetFrame();
-      motion.cancel();
-      motionState("replay");
-    };
-    animations.push(motion);
-    for (const item of [gallery("preview"), gallery("scale")]) {
-      animations.push(item.animate([
-        {opacity:1}, {opacity:0, offset:.018}, {opacity:0, offset:.982}, {opacity:1}
-      ], {duration, delay}));
-    }
-  }
-
-  // The annotation is a separate layer. It never enters the original or the PNG export.
-  function showResult(photo) {
-    const {result} = photo;
-    gallery("source").textContent = photo.source[lang()];
-    gallery("value").textContent = result.value;
-    gallery("measure").textContent = result[lang()];
-    highlight.hidden = !photo.region;
-    marker.hidden = !photo.region || highlight.getAttribute("aria-pressed") !== "true";
-    if (!photo.region) return;
-    const [left,top,width,height] = photo.region;
-    marker.style.left = left + "%";
-    marker.style.top = top + "%";
-    marker.style.width = width + "%";
-    marker.style.height = height + "%";
-    highlight.title = label("Resaltar resultado en la captura", "Highlight result in screenshot");
-  }
-  highlight.onclick = () => {
-    stopMotion();
-    marker.hidden = !marker.hidden;
-    motionState("replay");
-    highlight.setAttribute("aria-pressed", !marker.hidden);
-    if (!marker.hidden) present(0);
-  };
-
-  formats.onchange = () => {
-    const key = picker.value, photo = selected(), format = formats.value;
-    formats.value = "";
-    if (!format || (format === "4k" && data[key].local)) return;
-    const link = document.createElement("a");
-    link.href = {
-      original: path(key, photo),
-      "1920": wide(key, photo),
-      "full-hd": "assets/evidence-full-hd/" + key + "/" + previewFile(photo),
-      "4k": highResolution(key, photo)
-    }[format];
-    link.download = key + "-" + format + "-" + (format === "original" ? photo.file : previewFile(photo));
-    link.click();
-  };
-
-  // Keep the original as the fallback. Only the active screenshot needs a dense layer.
-  const dense = gallery("dense"), preview = gallery("preview");
-  let sampleId = 0, sampleKey = "";
-  function resetSample() {
-    sampleId++;
-    sampleKey = "";
-    preview.hidden = true;
-  }
-  function setSource(key, photo) {
-    resetSample();
-    dense.hidden = true;
-    dense.removeAttribute("src");
-    inset.style.width = photo.width + "px";
-    inset.style.height = photo.height + "px";
-    gallery("original").href = path(key, photo);
-    picture.onerror = () => {
-      picture.onerror = null;
-      inset.src = picture.src = path(key, photo);
-    };
-    inset.src = picture.src = wide(key, photo);
-  }
-
-  function updateDensity(photo, ratio) {
-    // A fitted phone image already has enough pixels at 1920 px.
-    if (ratio <= 1 || data[picker.value].local || (phone.matches && !enlarged())) {
-      dense.hidden = true;
-      if (inset.src !== picture.src) inset.src = picture.src;
-      return;
-    }
-    const url = highResolution(picker.value, photo);
-    const ready = () => {
-      if (!modal.open || selected() !== photo || devicePixelRatio <= 1 || (phone.matches && !enlarged()) ||
-          dense.getAttribute("src") !== url || !dense.naturalWidth) return;
-      dense.hidden = false;
-      if (inset.src !== dense.src) inset.src = dense.src;
-    };
-    dense.onload = ready;
-    if (dense.getAttribute("src") !== url) dense.src = url;
-    else if (dense.complete) ready();
-  }
-
-  // Sample once at the physical size of the fitted view. Never zoom this reduced bitmap.
-  async function sampleFit(photo) {
-    const ratio = window.devicePixelRatio || 1;
-    updateDensity(photo, ratio);
-    const w = Math.round(zoom.clientWidth * ratio), h = Math.round(zoom.clientHeight * ratio);
-    const key = [picture.src, w, h].join("|");
-    if (sampleKey === key) return;
-    resetSample();
-    if (!window.createImageBitmap || !w || !h || w >= photo.width || h >= photo.height) return;
-    const ticket = sampleId;
-    sampleKey = key;
-    let bitmap;
-    try {
-      await picture.decode();
-      if (ticket !== sampleId) return;
-      bitmap = await createImageBitmap(picture, {
-        resizeWidth:w, resizeHeight:h, resizeQuality:"high"
-      });
-      if (ticket !== sampleId || bitmap.width !== w || bitmap.height !== h) return;
-      preview.width = w;
-      preview.height = h;
-      preview.getContext("2d").drawImage(bitmap, 0, 0);
-      preview.hidden = false;
-    } catch {
-      // Unsupported resampling or interrupted decoding leaves the PNG visible.
-      if (ticket === sampleId) resetSample();
-    } finally {
-      bitmap?.close();
-    }
-  }
-  window.addEventListener("resize", () => { if (modal.open) sampleFit(selected()); });
-  function fitImage() {
-    if (!modal.open) return;
-    const {width, height, focus} = selected();
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w || !h) return;
-    const fit = Math.min(1, w / width, h / height);
-    if (fit === 1) stage.classList.remove("zoomed");
-    const active = enlarged();
-    const scale = active ? 1 : fit;
-    const available = fit < 1;
-    zoom.style.width = Math.floor(width * scale) + "px";
-    zoom.style.height = Math.floor(height * scale) + "px";
-    magnify.disabled = zoom.disabled = !available;
-    const action = active ? label("Ajustar a la pantalla", "Fit to screen")
-      : label("Ver a 1920 px", "View at 1920 px") + " · 100%";
-    describe(magnify, action);
-    zoom.ariaLabel = action;
-    magnify.setAttribute("aria-pressed", active);
-    sampleFit(selected());
-    gallery("scale").textContent = Math.round(scale * 100) + "%";
-
-    motionState(motionButton.dataset.state || "replay");
-    // Fit a highlighted line in the detail window, with a minimum readable scale.
-    const space = h - zoom.offsetHeight;
-    detail.hidden = active || fit >= .86 || space < 165;
-    if (!detail.hidden) {
-      const pane = inset.parentElement;
-      pane.style.height = Math.min(175, space - 60) + "px";
-      const offset = (center, size, extent) =>
-        Math.min(0, Math.max(extent - size, Math.round(extent / 2 - center * size)));
-      const region = selected().region;
-      const regionWidth = region ? width * region[2] / 100 : 0;
-      const scale = regionWidth ? Math.min(1, Math.max(.55, (pane.clientWidth - 14) / regionWidth)) : 1;
-      const dw = Math.round(width * scale), dh = Math.round(height * scale);
-      const center = region ? (region[0] + region[2]/2)/100 : focus[0];
-      const line = region ? (region[1] + region[3]/2)/100 : focus[1];
-      inset.style.width = dw + "px";
-      inset.style.height = dh + "px";
-      inset.style.left = (regionWidth * scale > pane.clientWidth
-        ? Math.min(0, Math.round(8 - region[0] * dw / 100))
-        : offset(center, dw, pane.clientWidth)) + "px";
-      inset.style.top = offset(line, dh, pane.clientHeight) + "px";
-      gallery("detail-label").textContent = label("Detalle del resultado", "Result detail") + " · " + Math.round(100*scale) + "%";
-      describe(detail, label("Ampliar el resultado", "Zoom in on result"));
-    }
-  }
-  new ResizeObserver(fitImage).observe(stage);
-  // Preserve the point being inspected when rotating the phone.
-  let previousSize;
-  const rememberSize = new ResizeObserver(() => {
-    if (!modal.open) return;
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if (enlarged() && previousSize?.zoomed) {
-      stage.scrollBy((previousSize.w - w)/2, (previousSize.h - h)/2);
-    }
-    previousSize = {w, h, zoomed:enlarged()};
-  });
-  rememberSize.observe(stage);
-  function setZoom(active, point) {
-    const box = frame.getBoundingClientRect();
-    stopMotion();
-    const {width,height,focus} = selected();
-    const x = point ? (point.clientX - box.left) / box.width : focus[0];
-    const y = point ? (point.clientY - box.top) / box.height : focus[1];
-    previousSize = null;
-    stage.classList.toggle("zoomed", active);
-    fitImage();
-    const region = selected().region;
-    const wideLine = phone.matches && !point && region && region[2] * width / 100 > stage.clientWidth;
-    const left = wideLine ? region[0] * width / 100 - 12 : x * width - stage.clientWidth / 2;
-    stage.scrollLeft = active ? Math.max(0, Math.round(left)) : 0;
-    stage.scrollTop = active ? Math.round(y * height - stage.clientHeight / 2) : 0;
-  }
-  detail.onclick = event => {
-    if (event.detail && dragged) return;
-    zoom.focus({preventScroll:true});
-    setZoom(true);
-  };
-  gallery("fit").onclick = () => {
-    setZoom(false);
-    zoom.focus({preventScroll:true});
-  };
-  modal.addEventListener("cancel", event => {
-    if (phone.matches && enlarged()) {
-      event.preventDefault();
-      gallery("fit").click();
-    }
-  });
-  magnify.onclick = () => setZoom(!enlarged());
-  zoom.onclick = event => {
-    if (event.detail && dragged) return;
-    setZoom(!enlarged(), event.detail ? event : null);
-  };
-
-  // Swipe between screenshots, or pan a magnified image with the mouse.
-  stage.onpointerdown = event => {
-    if (event.button !== 0 || !event.isPrimary || drag) return;
-    for (const animation of animations) if (animation.playState === "running") animation.pause();
-    dragged = false;
-    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop};
-    if (event.pointerType === "mouse" || !enlarged()) {
-      (event.target.closest("button") || stage).setPointerCapture(event.pointerId);
-    }
-  };
-  stage.onpointermove = event => {
-    if (drag?.id !== event.pointerId) return;
-    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    if (Math.hypot(dx, dy) > 7) dragged = true;
-    if (!drag.axis && dragged) drag.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
-    if (!enlarged() && !reduced.matches && drag.axis === "x") {
-      const limit = Math.min(160, stage.clientWidth * .35);
-      drag.offset = limit ? limit * Math.tanh(dx / limit) : 0;
-      dragOffset(drag.offset);
-    }
-    if (enlarged() && event.pointerType === "mouse") {
-      stage.scrollLeft = drag.left - dx;
-      stage.scrollTop = drag.top - dy;
-    }
-  };
-  stage.addEventListener("lostpointercapture", event => {
-    if (drag?.id === event.pointerId) endDrag();
-  });
-  function endDrag(snapBack = true) {
-    const offset = drag?.offset;
-    if (snapBack && offset) {
-      dragOffset(0);
-      if (!reduced.matches) {
-        for (const item of detail.hidden ? [zoom] : [zoom, detail]) {
-          animations.push(item.animate([{translate:offset+"px 0"}, {translate:"0px 0"}],
-            {duration:240, easing:"cubic-bezier(.2,.7,.3,1)"}));
-        }
-      }
-    }
-    if (motionButton.dataset.state !== "play") {
-      for (const animation of animations) if (animation.playState === "paused") animation.play();
-    }
-    drag = null;
-  }
-  stage.onpointerup = event => {
-    if (drag?.id !== event.pointerId) return;
-    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    const swipe = !enlarged() && drag.axis !== "y" && Math.abs(dx) > Math.max(38, Math.abs(dy) * 1.3);
-    endDrag(!swipe);
-    if (swipe) {
-      dragged = true;
-      (dx < 0 ? next : prev).click();
-    }
-  };
-  stage.onpointercancel = event => {
-    if (drag?.id === event.pointerId) endDrag();
-  };
-
-  function fullscreenLabel() {
-    const active = Boolean(document.fullscreenElement);
-    full.setAttribute("aria-pressed", active);
-    describe(full, active ? label("Salir de pantalla completa", "Exit full screen") : label("Pantalla completa", "Full screen"));
-  }
-  full.hidden = !document.fullscreenEnabled;
-  full.onclick = async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else {
-        await document.documentElement.requestFullscreen();
-        enteredFull = true;
-      }
-    } catch {
-      full.hidden = true;
-    }
-  };
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement) enteredFull = false;
-    fullscreenLabel();
-  });
-
-  function buildStrip(key) {
-    strip.replaceChildren();
-    strip.ariaLabel = label("Capturas", "Screenshots");
-    data[key].pictures.forEach((photo, i) => {
-      const button = document.createElement("button");
-      const thumb = new Image();
-      thumb.loading = "lazy";
-      setThumbnail(thumb, key, photo);
-      const tag = document.createElement("span");
-      tag.textContent = photo.thumb[lang()];
-      tag.dataset.title = photo.title[lang()];
-      tag.dataset.number = number(i+1);
-      button.append(thumb, tag);
-      describe(button, number(i + 1) + " · " + photo.title[lang()]);
-      button.onclick = () => show(key, i);
-      strip.append(button);
-    });
-  }
-
-  // Keep the environment chosen in the project carousel across screenshots.
-  function openFiltered(key, position) {
-    const scope = document.querySelector(".evidence-filters [aria-pressed=true]")?.dataset.scope || "all";
-    for (const option of picker.options) {
-      option.hidden = option.disabled = scope !== "all" && data[option.value].local !== (scope === "local");
-    }
-    show(key, position);
-  }
-  function adjacentSeries(step) {
-    const keys = [...picker.options].filter(item => !item.disabled).map(item => item.value);
-    return keys[(keys.indexOf(picker.value) + step + keys.length) % keys.length];
-  }
-  function updateNavigation(count) {
-    const first = index === 0, last = index === count - 1;
-    const before = data[adjacentSeries(-1)], after = data[adjacentSeries(1)];
-    const title = after.series === 1
-      ? label("Volver a la serie 01", "Back to series 01")
-      : label("Siguiente serie ", "Next series ") + number(after.series);
-    const destination = title + " · " + after.project;
-    prev.classList.toggle("changes-series", first);
-    next.classList.toggle("changes-series", last);
-    describe(prev, first
-      ? label("Serie anterior ", "Previous series ") + number(before.series) + " · " + before.project
-      : label("Captura anterior", "Previous screenshot"));
-    describe(next, last ? destination : label("Captura siguiente", "Next screenshot"));
-    advance.hidden = !last;
-    gallery("continue-label").textContent = title;
-    gallery("continue-name").textContent = after.project;
-    describe(advance, destination);
-  }
-  function stepBy(step) {
-    const key = picker.value, position = index + step;
-    if (position >= 0 && position < data[key].pictures.length) {
-      show(key, position, step);
-      return;
-    }
-    const target = adjacentSeries(step);
-    show(target, step > 0 ? 0 : data[target].pictures.length - 1, step);
-  }
-
-  function show(key, position = 0, direction) {
-    const previous = data[strip.dataset.key];
-    direction ??= modal.open && previous
-      ? Math.sign(data[key].series - previous.series || position - index) : 0;
-    const layer = direction && modal.open ? captureSlide() : null;
-    const project = data[key], count = project.pictures.length;
-    index = Math.min(count - 1, Math.max(0, position));
-    const photo = project.pictures[index];
-    picker.value = key;
-    picker.ariaLabel = label("Proyecto", "Project");
-    describe(close, label("Cerrar", "Close"));
-    updateNavigation(count);
-    fullscreenLabel();
-    modal.dataset.scope = project.local ? "local" : key === "intelligent-finops" ? "partial" : "aws";
-    showResult(photo);
-    gallery("scope").textContent = project.local
-      ? label("Simulación local", "Local simulation")
-      : key === "intelligent-finops" ? label("Prueba parcial en AWS", "Partial AWS test")
-      : label("Prueba en AWS", "AWS test");
-    gallery("series").textContent = seriesLabel(project);
-    gallery("name").textContent = project.project;
-    gallery("heading").textContent = photo.title[lang()];
-    const positionLabel = label("Captura ", "Screenshot ") + number(index + 1) + " / " + number(count);
-    gallery("count").textContent = gallery("position").textContent = positionLabel;
-    gallery("original").title = "PNG · " + photo.originalSize.join(" × ");
-    formats.value = "";
-    gallery("4k").disabled = gallery("4k").hidden = !!project.local;
-    describe(share, phone.matches && navigator.share
-      ? label("Compartir captura", "Share screenshot")
-      : label("Copiar enlace de esta captura", "Copy screenshot link"));
-    notice.textContent = "";
-    describe(formats, label("Descargar captura PNG", "Download screenshot as PNG"));
-    gallery("caption").textContent = photo[lang()];
-    picture.alt = screenshotText(photo);
-    setSource(key, photo);
-    gallery("readme").href = byId(key).querySelector(".proof-links a").href;
-    gallery("ci").href = project.run;
-    if (!modal.open || strip.dataset.key !== key) {
-      buildStrip(key);
-      strip.dataset.key = key;
-    }
-    [...strip.children].forEach((button, i) => button.setAttribute("aria-current", i === index));
-    if (!modal.open) {
-      savedHash = location.hash.startsWith("#evidence-") ? "" : location.hash;
-      modal.showModal();
-    }
-    const activeThumb = strip.children[index];
-    activeThumb.scrollIntoView({
-      block:"nearest", inline:"nearest", behavior:direction && !reduced.matches ? "smooth" : "instant"
-    });
-    setZoom(false);
-    present(direction, layer);
-    history.replaceState(null, "", "#evidence-" + key + (index ? "/" + (index + 1) : ""));
-  }
 
   const labels = [];
-  Object.entries(data).sort((a,b) => a[1].series - b[1].series).forEach(([key,project]) => {
-    picker.add(new Option(project.project, key));
-  });
   for (const section of document.querySelectorAll("#services details")) {
-    const key = section.id, project = data[key];
+    const key = section.id,
+      project = data[key];
     if (!project) continue;
 
     const preview = document.createElement("button");
@@ -667,7 +535,9 @@
     setThumbnail(thumb, key, project.pictures[0]);
     const title = document.createElement("span");
     const text = document.createTextNode("");
-    const icon = full.querySelector("svg").cloneNode(true);
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.innerHTML = '<path d="' + glyphs.fit + '"/>';
     title.append(text, icon);
     const badge = document.createElement("small");
     badge.className = "preview-series";
@@ -686,8 +556,11 @@
     section.querySelector(".evidence > div").prepend(name);
     section.querySelector(".evidence").prepend(preview);
   }
-  const translate = () => labels.forEach(update => update());
-  new MutationObserver(translate).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+  const translate = () => labels.forEach((update) => update());
+  new MutationObserver(translate).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
   for (const link of document.querySelectorAll("[data-project]")) {
     const project = data[link.dataset.project];
     const series = document.createElement("span");
@@ -699,9 +572,12 @@
     service.href = "#" + link.dataset.project;
     labels.push(() => {
       service.textContent = label("Servicio", "Service");
-      describe(service, label("Ver servicio y precios", "See service and pricing") + " · " + project.project);
+      describe(
+        service,
+        label("Ver servicio y precios", "See service and pricing") + " · " + project.project,
+      );
     });
-    service.onclick = event => {
+    service.onclick = (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       byId(link.dataset.project).open = true;
     };
@@ -711,13 +587,13 @@
     const key = link.dataset.project;
     project.pictures.slice(0, 4).forEach((photo, i) => {
       const tile = document.createElement("a");
-      tile.href = link.hash + (i ? "/" + (i + 1) : "");
+      tile.href = link.hash + (i ? "/" + photo.id : "");
       tile.setAttribute("aria-haspopup", "dialog");
       const thumb = new Image();
       thumb.loading = "lazy";
       thumb.decoding = "async";
       setThumbnail(thumb, key, photo);
-      thumb.style.objectPosition = photo.focus.map(x => x * 100 + "%").join(" ");
+      thumb.style.objectPosition = photo.focus.map((x) => x * 100 + "%").join(" ");
       tile.append(thumb);
       const remaining = project.pictures.length - i;
       const more = i === 3 && remaining > 1;
@@ -728,11 +604,19 @@
       }
       labels.push(() => {
         thumb.alt = screenshotText(photo);
-        describe(tile, project.project + " · " + (more
-        ? label("Ver las " + remaining + " capturas restantes", "View " + remaining + " more screenshots")
-        : label("Captura ", "Screenshot ") + (i + 1) + " · " + photo.title[lang()]));
+        describe(
+          tile,
+          project.project +
+            " · " +
+            (more
+              ? label(
+                  "Ver las " + remaining + " capturas restantes",
+                  "View " + remaining + " more screenshots",
+                )
+              : label("Captura ", "Screenshot ") + (i + 1) + " · " + photo.title[lang()]),
+        );
       });
-      tile.onclick = event => {
+      tile.onclick = (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         openFiltered(key, i);
@@ -744,9 +628,10 @@
       series.textContent = seriesLabel(project);
       const count = project.pictures.length;
       link.querySelector("span").textContent = label(count + " capturas", count + " screenshots");
-      link.ariaLabel = link.querySelector("span").textContent + " · " + project.project + " · " + series.textContent;
+      link.ariaLabel =
+        link.querySelector("span").textContent + " · " + project.project + " · " + series.textContent;
     });
-    link.onclick = event => {
+    link.onclick = (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openFiltered(link.dataset.project);
@@ -758,57 +643,39 @@
     const track = byId("project-track");
     const left = track.getBoundingClientRect().left;
     const links = [...track.querySelectorAll(".project:not([hidden]) [data-project]")];
-    const first = links.find(link => link.closest(".project").getBoundingClientRect().left >= left - 2);
+    const first = links.find((link) => link.closest(".project").getBoundingClientRect().left >= left - 2);
     openFiltered((first || links[0]).dataset.project);
   };
-  picker.onchange = () => show(picker.value);
-  prev.onclick = () => stepBy(-1);
-  next.onclick = () => stepBy(1);
-  advance.onclick = () => {
-    next.focus({preventScroll:true});
-    stepBy(1);
-  };
-  modal.onkeydown = event => {
-    if (event.target === picker || event.target === formats || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (enlarged() && event.key.startsWith("Arrow")) {
-      event.preventDefault();
-      const directions = {ArrowLeft:[-90,0], ArrowRight:[90,0], ArrowUp:[0,-90], ArrowDown:[0,90]};
-      const [left, top] = directions[event.key];
-      stage.scrollBy({left, top, behavior:reduced.matches ? "instant" : "smooth"});
-      return;
-    }
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") event.preventDefault();
-    if (event.key === "ArrowRight") next.click();
-    if (event.key === "ArrowLeft") prev.click();
-    if (event.key.toLowerCase() === "z") magnify.click();
-    if (event.key.toLowerCase() === "f" && !full.hidden) full.click();
-  };
-  function resetPicker() {
-    for (const option of picker.options) option.hidden = option.disabled = false;
+
+  function show(key, position = 0, filter = "all") {
+    scope = filter;
+    const n = projects.findIndex((p) => p.key === key);
+    openProject(n, position ? position + 1 : 0);
   }
-  close.onclick = () => {
-    resetPicker();
-    modal.close();
-  };
+  function openFiltered(key, position = 0) {
+    const filter =
+      document.querySelector(".evidence-filters [aria-pressed=true]")?.dataset.scope || "all";
+    show(key, position, filter);
+  }
   modal.onclose = () => {
     if (modal.open) return;
-    stopMotion();
-    resetSample();
-    dense.removeAttribute("src");
-    preview.width = preview.height = 0;
-    drag = null;
-    resetPicker();
-    if (enteredFull && document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    if (!modal.open && location.hash.startsWith("#evidence-"))
+    if (zoom.open) zoom.close();
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    hideMenus();
+    if (location.hash.startsWith("#evidence-"))
       history.replaceState(null, "", location.pathname + location.search + savedHash);
   };
   function route() {
-    const match = /^#evidence-([a-z-]+)(?:\/(\d{1,3}))?$/.exec(location.hash);
-    if (match && Object.hasOwn(data, match[1])) {
-      resetPicker();
-      show(match[1], Number(match[2] || 1) - 1);
+    const match = /^#evidence-([a-z-]+)(?:\/(architecture|\d{1,3}))?$/.exec(location.hash);
+    if (!match || !Object.hasOwn(data, match[1])) {
+      if (modal.open) modal.close();
+      return;
     }
-    else if (modal.open) modal.close();
+    const n = projects.findIndex((p) => p.key === match[1]);
+    const id = match[2] === "architecture" ? 0 : Number(match[2]);
+    const pos = match[2] ? projects[n].slides.findIndex((s) => s.id === id) : 0;
+    scope = "all";
+    openProject(n, Math.max(0, pos));
   }
   window.addEventListener("hashchange", route);
   route();

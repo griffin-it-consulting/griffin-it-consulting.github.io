@@ -42,7 +42,10 @@ Starter and Standard include one revision. Advanced includes two. A follow-up me
 
 ## AWS Architecture Series
 
-The [seven projects](https://griffin-it-consulting.github.io/?lang=en#projects) include four AWS deployments, one partial AWS test and two local simulations. The gallery contains **42 screenshots** from those tests.
+The [seven projects](https://griffin-it-consulting.github.io/?lang=en#projects) include four AWS deployments, one partial AWS test and two local simulations. Explore **42 screenshots and 7 architecture diagrams**. Each walkthrough opens with the test result. Select the diagram to see how the components connect, then follow the deployment, verification and cleanup where applicable. The two local projects show simulated workflows and test runs.
+
+- **[Compare HTTP 200 and 403 in AWS WAF](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform)** · The service accepted a normal request. WAF blocked a request with a forged Host header.
+- **[Inspect the S3 controls](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation)** · All four public access blocks were enabled. [See how CloudTrail, S3 and KMS fit together](https://griffin-it-consulting.github.io/?lang=en#evidence-secure-cloud-foundation/architecture).
 
 | Architecture | Observed result | Evidence |
 | --- | --- | --- |
@@ -54,7 +57,7 @@ The [seven projects](https://griffin-it-consulting.github.io/?lang=en#projects) 
 | **[Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#architecture)**<br>Partial AWS | Athena and DynamoDB returned the same USD 146 total for synthetic data. The test covered six of seven components individually. | [Test](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.md#tested-in-aws) · [5 screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence-intelligent-finops) · [CI](https://github.com/griffin-it-consulting/aws-intelligent-finops/actions) |
 | **[AI Business Automation](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#architecture)**<br>Local | Processing the same inquiry twice in SQLite produced one contact and one simulated delivery. | [Test](https://github.com/griffin-it-consulting/aws-ai-business-automation/blob/main/README.md#tested-locally) · [4 screenshots](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions) |
 
-The gallery offers the original PNG, a 1920 px version and a Full HD version with margins. The 36 AWS screenshots also have 4K enlargements. Each image has a description in English and Spanish.
+Select a screenshot to zoom in on the highlighted result. Swipe or use the arrow keys to navigate. The **⋯** menu links to the original image, the project README and the GitHub Actions run. You can also copy a direct link or download a PNG at 1920 px or in Full HD. The 36 AWS screenshots include 4K enlargements.
 
 **Secure Cloud Foundation** · Edited CloudShell view · [Full HD · 1920 × 1080](assets/evidence-full-hd/secure-cloud-foundation/01-cloudshell-controles.png) · [No margins](assets/evidence-1920/secure-cloud-foundation/01-cloudshell-controles.png)
 
@@ -89,7 +92,7 @@ Preview the site in [English](http://127.0.0.1:8080/) or [Spanish](http://127.0.
 
 - [index.html](index.html) holds both languages, service fees, delivery times and review requirements.
 - [griffin.js](griffin.js) builds the price comparison and contact estimate from the service cards. [griffin.css](griffin.css) controls the responsive layout and local fonts.
-- [evidence-data.js](evidence-data.js) contains the project records and bilingual captions. [evidence.js](evidence.js) renders the gallery and image descriptions.
+- [evidence-data.js](evidence-data.js) contains the project records and bilingual captions. [evidence.js](evidence.js) and [gallery.css](gallery.css) render the gallery. The [architecture diagrams](assets/architecture/) are available in English and Spanish.
 - [assets/reports](assets/reports/) contains the HTML, PDF and Markdown reports.
 - [contact.html](contact.html) and [contact.js](contact.js) handle the standalone inquiry form.
 

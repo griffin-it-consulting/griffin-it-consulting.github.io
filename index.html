@@ -19,10 +19,10 @@
   <link rel="icon" href="assets/griffin.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/UnifrakturMaguntia-Book.ttf" crossorigin>
-  <link rel="stylesheet" href="griffin.css?v=46">
-  <script defer src="evidence-data.js?v=10"></script>
-  <script defer src="griffin.js?v=25"></script>
-  <script defer src="evidence.js?v=24"></script>
+  <link rel="stylesheet" href="griffin.css?v=47">
+  <script defer src="evidence-data.js?v=11"></script>
+  <script defer src="griffin.js?v=26"></script>
+  <script defer src="evidence.js?v=25"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -896,103 +896,82 @@
       <a href="mailto:emanuelgm1998@gmail.com">emanuelgm1998@gmail.com</a>
     </form>
   </dialog>
-  <dialog id="gallery" aria-labelledby="gallery-name">
-    <div class="cinema-bar">
-      <img class="cinema-brand" src="assets/griffin.png" alt="" width="38" height="38">
-      <div class="cinema-project">
-        <label id="gallery-title" for="gallery-project">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-          <b id="gallery-series"></b>
-        </label>
-        <select id="gallery-project"></select>
-        <span id="gallery-name" class="sr-only"></span>
-      </div>
-      <div class="gallery-links">
-        <button type="button" id="gallery-share" class="cinema-action">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a5 5 0 0 0-7-7l-1.8 1.7M14 11a5 5 0 0 0-7-.2l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
-        </button>
-        <span role="status" id="gallery-notice"></span>
-        <a id="gallery-original" target="_blank" rel="noopener" data-es="Original ↗">Original ↗</a>
-        <a id="gallery-readme" target="_blank" rel="noopener">README ↗</a>
-        <a id="gallery-ci" aria-label="GitHub Actions" target="_blank" rel="noopener"><span>GitHub </span>Actions ↗</a>
-        <div class="cinema-action" id="gallery-download">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-          <span aria-hidden="true">PNG ▾</span>
-          <select id="gallery-formats" aria-label="Download PNG">
-            <option value="" disabled selected data-es="Descargar PNG">Download PNG</option>
-            <option value="full-hd">Full HD · 1920 × 1080</option>
-            <option value="1920" data-es="1920 px · Sin márgenes">1920 px · No margins</option>
-            <option value="original">Original</option>
-            <option value="4k" id="gallery-4k" data-es="Ampliación 4K · 3840 px">4K enlargement · 3840 px</option>
-          </select>
+  <dialog id="gallery">
+    <div id="gallery-host">
+      <template id="gallery-template">
+        <link rel="stylesheet" href="gallery.css?v=1" />
+        <div id="viewer">
+          <header>
+            <button
+              id="project"
+              autofocus
+              class="project"
+              aria-expanded="false"
+              aria-controls="list"
+            ></button>
+            <div id="count"></div>
+            <button class="icon" id="more" aria-expanded="false" aria-controls="options"></button>
+            <button class="icon" id="close"></button>
+            <div class="pop" id="list" hidden></div>
+            <div class="pop" id="options" hidden>
+              <a id="original" target="_blank" rel="noopener"></a>
+              <a id="readme" target="_blank" rel="noopener"></a>
+              <a id="ci" target="_blank" rel="noopener"></a>
+              <button id="share"></button>
+              <button id="fullscreen"></button>
+              <details id="downloads">
+                <summary></summary>
+                <a id="raw" download>PNG</a>
+                <a id="wide" download>1920 px</a>
+                <a id="hd" download>Full HD</a>
+                <a id="uhd" download>4K</a>
+              </details>
+              <button id="language"></button>
+            </div>
+            <div role="status" id="notice"></div>
+          </header>
+          <main>
+            <button id="shot" aria-haspopup="dialog">
+              <img id="picture" draggable="false" />
+              <span id="mark"></span>
+              <span id="expand"></span>
+            </button>
+            <article aria-live="polite" aria-atomic="true">
+              <div class="eyebrow">
+                <span id="scope"></span>
+                <span id="phase"></span>
+              </div>
+              <div id="metric"></div>
+              <h1 id="headline"></h1>
+              <p id="copy"></p>
+              <div class="under">
+                <div class="credit" id="source"></div>
+                <button class="step" id="nextStep"></button>
+              </div>
+            </article>
+          </main>
+          <footer>
+            <div class="foot">
+              <h2 id="caption"></h2>
+              <div class="row">
+                <button class="icon" id="back"></button>
+                <button class="icon" id="next"></button>
+              </div>
+            </div>
+            <nav id="rail" class="thumbs"></nav>
+          </footer>
         </div>
-      </div>
-      <button type="button" id="gallery-fit" data-es="Ajustar">Fit</button>
-      <span id="gallery-scale"></span>
-      <button type="button" class="cinema-action" id="gallery-motion" aria-controls="gallery-frame" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/>
-          <path class="play" d="M7 4l13 8-13 8z"/>
-          <path class="replay" d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .8 6"/>
-        </svg>
-      </button>
-      <button class="cinema-action" id="gallery-magnify" aria-pressed="false">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/></svg>
-      </button>
-      <button class="cinema-action" id="gallery-full" aria-pressed="false" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
-      </button>
-      <button class="cinema-action" id="gallery-close" autofocus>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
-      </button>
-    </div>
-    <div id="gallery-stage">
-      <button id="gallery-zoom" aria-describedby="gallery-heading gallery-caption">
-        <span id="gallery-frame">
-          <img fetchpriority="high" id="gallery-image" draggable="false" alt="">
-          <img decoding="async" id="gallery-dense" alt="" aria-hidden="true" draggable="false" hidden>
-          <canvas id="gallery-preview" aria-hidden="true" hidden></canvas>
-          <span id="gallery-marker" aria-hidden="true"></span>
-        </span>
-      </button>
-      <button id="gallery-detail" hidden>
-        <span id="gallery-detail-label"></span>
-        <span class="detail-window"><img id="gallery-crop" alt="" draggable="false"></span>
-      </button>
-    </div>
-    <button class="cinema-action" id="gallery-prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/><path class="series-step" d="m21 5-7 7 7 7"/></svg></button>
-    <button class="cinema-action" id="gallery-next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/><path class="series-step" d="m3 5 7 7-7 7"/></svg></button>
-    <div class="cinema-caption">
-      <div class="gallery-brief" aria-live="polite" aria-atomic="true">
-        <div class="gallery-meta">
-          <span id="gallery-scope"></span><span id="gallery-source"></span>
-        </div>
-        <h2 id="gallery-heading"></h2>
-        <div class="gallery-result">
-          <strong id="gallery-value"></strong>
-          <span id="gallery-measure"></span>
-        </div>
-        <p id="gallery-caption"></p>
-        <span id="gallery-position" class="sr-only"></span>
-      </div>
-      <button id="gallery-highlight" type="button" aria-pressed="true" aria-controls="gallery-marker">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="3.5"/></svg>
-        <span data-es="Resaltar resultado">Highlight result</span>
-        <i aria-hidden="true"></i>
-      </button>
-    </div>
-    <div class="cinema-reel">
-      <div class="reel-heading">
-        <span id="gallery-count"></span><i aria-hidden="true"></i>
-        <button type="button" id="gallery-continue" hidden>
-          <span>
-            <small id="gallery-continue-label"></small>
-            <strong id="gallery-continue-name"></strong>
-          </span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div id="gallery-strip" role="group"></div>
+        <dialog id="zoom">
+          <div id="pan"><img id="large" draggable="false" /></div>
+          <div class="zoomtools">
+            <button id="minus" class="icon"></button>
+            <span id="percent"></span>
+            <button id="plus" class="icon"></button>
+            <button id="fit" class="icon"></button>
+            <button id="exit" class="icon"></button>
+          </div>
+        </dialog>
+      </template>
     </div>
   </dialog>
 </body>
