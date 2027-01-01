@@ -66,10 +66,16 @@ python -m http.server 8080 --bind 127.0.0.1
 
 GitHub Pages publica la raíz de `main`. El sitio usa HTML, CSS y JavaScript sin compilación. `index.html` incluye ambos idiomas, `evidence-data.js` organiza las capturas por proyecto, y `assets/reports/` reúne los informes. Las tipografías Inter y UnifrakturMaguntia se sirven localmente.
 
-## Contacto
-
-Usa el [formulario de consulta](https://griffin-it-consulting.github.io/?lang=es#contacto), que FormSubmit entrega por correo, o escribe a [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
-
 ## Uso
 
 © 2026 Emanuel González. El contenido personal, la marca, los textos y los activos de certificación no pueden reutilizarse sin permiso. El código del sitio se publica con fines de transparencia y evaluación técnica. Contacta al autor antes de reutilizarlo.
+
+## Contacto
+
+<div align="center">
+
+[Formulario de consulta](https://griffin-it-consulting.github.io/?lang=es#contacto) &nbsp;·&nbsp; [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com)
+
+<sub>FormSubmit envía las consultas del formulario por correo.</sub>
+
+</div>

@@ -66,10 +66,16 @@ python -m http.server 8080 --bind 127.0.0.1
 
 GitHub Pages serves the root of `main`. The site uses HTML, CSS and JavaScript without a build step. `index.html` contains both languages, `evidence-data.js` groups screenshots by project, and `assets/reports/` contains the sample reports. Inter and UnifrakturMaguntia are served locally.
 
-## Contact
-
-Use the [inquiry form](https://griffin-it-consulting.github.io/#contacto), which FormSubmit delivers by email, or write to [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com).
-
 ## Usage
 
 © 2026 Emanuel González. Personal content, branding, copy and certification assets may not be reused without permission. The site source is published for transparency and technical review. Contact the author before reusing it.
+
+## Contact
+
+<div align="center">
+
+[Inquiry form](https://griffin-it-consulting.github.io/#contacto) &nbsp;·&nbsp; [emanuelgm1998@gmail.com](mailto:emanuelgm1998@gmail.com)
+
+<sub>FormSubmit delivers form inquiries by email.</sub>
+
+</div>
