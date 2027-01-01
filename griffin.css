@@ -294,7 +294,7 @@ form a{margin:auto}
 #show-evidence:hover{text-decoration:underline;text-underline-offset:4px}
 .evidence:has(.evidence-preview){display:grid;grid-template-columns:200px minmax(0,1fr);gap:5px 24px;justify-content:start}
 .evidence-preview{grid-row:1/3;position:relative;isolation:isolate;overflow:hidden;align-items:end;width:100%;height:113px;border:1px solid #354353;border-radius:9px;color:white;font-size:.79rem;font-weight:550}
-.evidence-preview img,.evidence-preview:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;z-index:-2}
+.evidence-preview img,.evidence-preview:after{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-2}
 .evidence-preview:after{content:"";background:linear-gradient(transparent 30%,#050911d9 82%,#050911);z-index:-1}
 .evidence-preview span{padding:10px 12px;width:100%;display:flex;align-items:center;justify-content:space-between}
 .evidence-preview:hover{border-color:var(--gold)}
@@ -313,8 +313,6 @@ form a{margin:auto}
 .project-series{margin-left:auto;color:#b9ad96}
 .project-status{flex-wrap:wrap;row-gap:4px}
 .preview-series{position:absolute;left:10px;top:9px;color:#f3d6a3;background:#0b1019dc;padding:4px 8px;border:1px solid #e2bf822f;border-radius:5px;text-transform:uppercase}
-.evidence-preview img{transition:transform .35s}
-.evidence-preview:hover img{transform:scale(1.05)}
 /* Griffin 4.0 */
 :root{--night:#080b10;--gold:#dfbc80;--text:#c7cdd6;--muted:#a0a9b7;--ink:#f4f5f8;--line:#242b35;--surface:#10151d;scroll-padding-top:86px}
 body{background:var(--night);letter-spacing:-.01em}
@@ -614,7 +612,7 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
   border-radius:6px;background:#09101a;border:1px solid #354255;
   justify-content:center;text-decoration:none
 }
-.project-shots img{width:100%;height:100%;object-fit:cover}
+.project-shots img{width:100%;height:100%;object-fit:contain}
 .project-shots span{
   position:absolute;inset:0;display:grid;place-items:center;background:#040a14bc;
   color:white;font-size:.92rem;font-weight:590;font-variant-numeric:tabular-nums
@@ -657,8 +655,6 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 .project-links{column-gap:14px}
 .project-links .related-service{border-left:1px solid #343d49;padding-left:14px;min-height:16px;line-height:1.25}
 .project-links .project-shots a{height:clamp(56px,4.9vw,74px)}
-.project-shots img{transition:transform .25s ease-out}
-.project-shots a:is(:hover,:focus-visible) img{transform:scale(1.06)}
 .project-shots span{background:#0c1423c9}
 .project p{color:#b1bdcc}
 .project p strong{color:#e0e6ef}
@@ -891,7 +887,6 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
 @media(hover:none){
   .project:hover,.actions a:hover{transform:none}
   .project:hover{border-color:#29303a;box-shadow:none}
-  .project-shots a:hover img{transform:none}
 }
 
 /* Independent consultant and verified credentials */

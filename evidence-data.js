@@ -8,10 +8,10 @@ window.griffinEvidence = {
       {
         "id": 1,
         "file": "01-despliegue-y-controles.png",
-        "previewFile": "01-cloudshell-controles.png",
+        "useOriginalThumbnail": true,
         "originalSize": [1280, 511],
-        "focus": [0.181, 0.338],
-        "region": [2, 32.5, 32.2, 2.6],
+        "focus": [0.156, 0.398],
+        "region": [1.8, 38.4, 27.7, 2.9],
         "thumb": {
           "es": "Controles",
           "en": "Controls"
@@ -25,8 +25,8 @@ window.griffinEvidence = {
           "es": "Resultado"
         },
         "source": {
-          "es": "CloudShell · Vista editada",
-          "en": "CloudShell · Edited view"
+          "es": "AWS CloudShell",
+          "en": "AWS CloudShell"
         },
         "metric": "4/4",
         "heading": {

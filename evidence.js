@@ -17,9 +17,10 @@
   const number = (n) => String(n).padStart(2, "0");
   const seriesLabel = (project) =>
     label("Serie AWS ", "AWS series ") + number(project.series) + " / " + number(projects.length);
-  const previewFile = (photo) => photo.previewFile || photo.file;
-  const asset = (folder, key, photo) => "assets/" + folder + "/" + key + "/" + previewFile(photo);
-  const thumbnail = (key, photo) => asset("evidence-thumbs", key, photo).replace(/\.png$/, ".webp");
+  const asset = (folder, key, photo) => "assets/" + folder + "/" + key + "/" + photo.file;
+  const thumbnail = (key, photo) => photo.useOriginalThumbnail
+    ? asset("evidence", key, photo)
+    : asset("evidence-thumbs", key, photo).replace(/\.png$/, ".webp");
   const screenshotText = (p) =>
     [p.source[lang()], p.title[lang()], p.metric, p.heading[lang()]].filter(Boolean).join(" · ");
   function setThumbnail(img, key, photo) {
@@ -39,8 +40,8 @@
         alt: p.title,
         label: p.thumb,
         thumbnail: thumbnail(key, p),
-        src: asset("evidence-1920", key, p),
-        original: "assets/evidence/" + key + "/" + p.file,
+        src: asset("evidence-full-hd", key, p),
+        original: asset("evidence", key, p),
       }));
       const stage = { en: "Architecture", es: "Arquitectura" };
       slides.splice(1, 0, {
@@ -231,6 +232,7 @@
     $("source").innerHTML =
       ico(!s.id ? "map" : /Shell|Terraform/.test(s.source.en) ? "terminal" : "box") + s.source[lang()];
     $("picture").classList.remove("ready");
+    $("resolution").textContent = "";
     $("shot").classList.add("loading");
     $("picture").src = src(s);
     $("picture").alt = s.alt[lang()];
@@ -277,8 +279,8 @@
     if (s.id) {
       $("raw").href = s.original;
       $("raw").textContent = "Original" + " · " + s.originalSize.join(" × ");
-      $("wide").href = s.src;
-      $("hd").href = asset("evidence-full-hd", d.key, s);
+      $("wide").href = asset("evidence-1920", d.key, s);
+      $("hd").href = s.src;
       if (!d.local) $("uhd").href = asset("evidence-4k", d.key, s);
     }
     share.textContent =
@@ -347,7 +349,6 @@
     pendingFocus = false;
     animation?.cancel();
     animation = null;
-    $("expand").hidden = false;
     motionLabel();
   }
   motion.onclick = () => {
@@ -367,8 +368,22 @@
     if (document.hidden) stopFocus();
   });
 
-  // Move the source image and its highlight together. For a long output line,
-  // read from the first column to the last before returning to the resting crop.
+  // Regions refer to the unpadded source. Account for the margins in each
+  // Full HD export before positioning the highlight or either zoom mode.
+  function imageRegion(s, W, H) {
+    if (!s.region) return [0, 0, W, H];
+    const [ow, oh] = s.originalSize;
+    const fit = Math.min(W / ow, H / oh);
+    const width = Math.round(ow * fit), height = Math.round(oh * fit);
+    const [x, y, w, h] = s.region;
+    return [
+      Math.floor((W - width) / 2) + width * x / 100,
+      Math.floor((H - height) / 2) + height * y / 100,
+      width * w / 100,
+      height * h / 100,
+    ];
+  }
+  // Pan across long lines, then return to the entire screenshot.
   function focusResult(w, h, W, H, x, y, a, b) {
     const scale = Math.max(restScale, Math.min(Math.max(1, restScale * 1.36), (h - 24) / b, 3.5 * w / a));
     const top = bound(h / 2 - (y + b / 2) * scale, Math.min(0, h - H * scale), 0);
@@ -376,12 +391,6 @@
     const overflow = Math.max(0, (a * scale - w + 32) / 2);
     const start = bound(center + overflow, w - W * scale, 0);
     const end = bound(center - overflow, w - W * scale, 0);
-    // The whole image remains tappable when the badge would cover the result.
-    const badge = $("expand");
-    const intersects = badge.classList.contains("above")
-      ? top + y * scale < 64
-      : top + (y + b) * scale > h - 64;
-    badge.hidden = intersects && start + (x + a) * scale > w - 132;
     const pan = start - end > 1 ? Math.min(4800, 800 + (start - end) * 4) : 0;
     const hold = pan ? 800 : 2100;
     const duration = 1200 + hold + pan + (pan ? 1450 : 0) + 1050;
@@ -399,7 +408,7 @@
       { transform: transform(end, top, scale), offset: 1 - 1050 / duration, easing: ease },
       { transform: rest },
     );
-    const effect = capture.animate(frames, { duration, delay: 320 });
+    const effect = capture.animate(frames, { duration, delay: 900 });
     animation = effect;
     effect.onfinish = () => {
       if (animation === effect) stopFocus();
@@ -408,29 +417,20 @@
   function frame() {
     let p = $("picture"),
       s = slide(),
-      box = $("shot"),
-      w = box.clientWidth,
-      h = box.clientHeight,
+      box = $("stage").getBoundingClientRect(),
+      w = box.width,
+      h = box.height,
       W = p.naturalWidth,
       H = p.naturalHeight;
     if (!modal.open || !W || !w || !h || !p.complete || !ui.querySelector("link").sheet) return;
     p.classList.add("ready");
     $("shot").classList.remove("loading");
-    let [x, y, a, b] = (s.region || [0, 0, 100, 100]).map((v, k) => (v * (k % 2 ? H : W)) / 100);
-    let scale = Math.min(w / W, h / H);
-    if (s.id)
-      scale = Math.max(
-        scale,
-        Math.min(w / (a + W * 0.055), h / (b + H * 0.12), w / (W * (w < 560 ? 0.37 : 0.5)), 1.35),
-      );
-    let left =
-      scale * W < w ? (w - W * scale) / 2 : bound(w * 0.5 - (x + a * 0.5) * scale, w - W * scale, 0);
-    let top =
-      scale * H < h ? (h - H * scale) / 2 : bound(h * 0.48 - (y + b * 0.5) * scale, h - H * scale, 0);
-    // Leave the CloudShell heading visible above the highlighted output.
-    if (at === 0 && current().key === "secure-cloud-foundation") top = bound(-H * 0.081 * scale, h - H * scale, 0);
-    if (at === 0 && current().key === "devsecops-platform" && top < 0) top = bound(-H * 0.103 * scale, h - H * scale, 0);
-    const rest = transform(left, top, scale);
+    $("resolution").textContent = s.id
+      ? (W === 1920 && H === 1080 ? "Full HD" : "PNG") + " · " + W + " × " + H
+      : "SVG · " + s.label[lang()];
+    const [x, y, a, b] = imageRegion(s, W, H);
+    const scale = Math.min(w / W, h / H);
+    const rest = transform((w - W * scale) / 2, (h - H * scale) / 2, scale);
     if (animation && rest !== capture.dataset.rest) stopFocus();
     capture.dataset.rest = rest;
     restScale = scale;
@@ -438,11 +438,6 @@
     capture.style.height = H + "px";
     capture.style.transform = rest;
     $("mark").hidden = !s.id;
-    $("expand").classList.toggle("small", !s.id);
-    $("expand").classList.toggle(
-      "above",
-      !!s.id && top + (y + b) * scale > h - 65 && left + (x + a) * scale > w - 132,
-    );
     const pad = Math.min(2, 2 / scale);
     $("mark").style.setProperty("--outline", Math.min(2, 1 / scale) + "px");
     place($("mark"), x - pad, y - pad, a + 2 * pad, b + 2 * pad);
@@ -454,7 +449,7 @@
   }
   ui.querySelector("link").addEventListener("load", frame);
   $("picture").onload = frame;
-  new ResizeObserver(frame).observe($("shot"));
+  new ResizeObserver(frame).observe($("stage"));
   let start = null,
     swiped = false;
   $("shot").onpointerdown = (e) => {
@@ -495,17 +490,13 @@
     z = fit
       ? minimum
       : Math.max(1, minimum * 1.65, restScale * 1.6);
-    let [x, y, w, h] = slide().region || [0, 0, 100, 100];
-    if (at === 0 && current().key === "devsecops-platform" && pan.clientWidth < 1150 * z) {
-      x = 45;
-      w = 15;
-    }
-    if (at === 0 && current().key === "secure-cloud-foundation" && pan.clientWidth < 650 * z) {
-      x = 17;
-      w = 17;
-    }
-    px = pan.clientWidth / 2 - ((x + w / 2) * large.naturalWidth * z) / 100;
-    py = pan.clientHeight / 2 - ((y + h / 2) * large.naturalHeight * z) / 100;
+    const [x, y, w, h] = imageRegion(slide(), large.naturalWidth, large.naturalHeight);
+    // The HTTP response and the S3 flags are on the right of long console lines.
+    const showEnd = at === 0 && ["devsecops-platform", "secure-cloud-foundation"].includes(current().key);
+    px = showEnd && w * z + 32 > pan.clientWidth
+      ? pan.clientWidth - 16 - (x + w) * z
+      : pan.clientWidth / 2 - (x + w / 2) * z;
+    py = pan.clientHeight / 2 - (y + h / 2) * z;
     draw();
   }
   function rescale(factor, x = pan.clientWidth / 2, y = pan.clientHeight / 2) {
@@ -692,7 +683,6 @@
       thumb.loading = "lazy";
       thumb.decoding = "async";
       setThumbnail(thumb, key, photo);
-      thumb.style.objectPosition = photo.focus.map((x) => x * 100 + "%").join(" ");
       tile.append(thumb);
       const remaining = project.pictures.length - i;
       const more = i === 3 && remaining > 1;
