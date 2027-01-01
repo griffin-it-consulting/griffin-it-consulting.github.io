@@ -859,7 +859,7 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 @media(max-width:740px){:root{scroll-padding-top:63px}}
 
 /* Keep all projects in reading order, including when scripts are disabled. */
-.project-carousel{position:relative;display:flow-root;--meter-gap:22px;--arrow-offset:min(54px,var(--pad))}
+.project-carousel{position:relative;display:flow-root;--arrow-offset:min(54px,var(--pad))}
 #project-track{
   --gap:16px;--columns:3;
   display:grid;grid-auto-flow:column;gap:var(--gap);
@@ -871,10 +871,10 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 .project-carousel:has(.project-controls:not([hidden])) #project-track::-webkit-scrollbar{display:none}
 .project{scroll-snap-align:start;min-width:0}
 .project p strong{display:block;color:var(--text);font-weight:560;margin-bottom:4px}
-.project-controls{display:flex;justify-content:center;padding-top:var(--meter-gap)}
+.project-controls{display:flex;justify-content:center;align-items:center}
 /* Keep a full touch target around the smaller gold arrow. */
 .project-arrow{
-  position:absolute;top:calc((100% - var(--meter-gap) - 2px) / 2);translate:0 -50%;
+  position:absolute;top:50%;translate:0 -50%;
   width:44px;height:44px;justify-content:center;border-radius:50%;
   color:#f2ce91b8;outline-offset:-3px;transition:color .2s,transform .2s
 }
@@ -890,17 +890,10 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 #project-prev{left:calc(-1 * var(--arrow-offset))}
 #project-next{right:calc(-1 * var(--arrow-offset))}
 #project-prev svg{transform:rotate(180deg)}
-.project-meter{width:clamp(96px,22vw,148px);height:2px;background:#dfbc8026;border-radius:4px;overflow:hidden}
-.project-meter::before{
-  content:"";display:block;width:calc(100% * var(--visible) / var(--count));height:100%;
-  background:linear-gradient(90deg,#cfa66699,#f4d8a1bb);border-radius:inherit;
-  transform:translateX(calc(100% * var(--first) / var(--visible)));transition:transform .3s ease,width .25s
-}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1030px){#project-track{--columns:2}}
 @media(max-width:670px){#project-track{--columns:1}}
 @media(max-width:740px){
-  .project-carousel{--meter-gap:18px}
   .project-arrow::before{inset:8px;background-color:#0a0e1466}
   .project-arrow svg{width:16px;height:16px}
   .project-arrow{color:#f2ce91cc}
@@ -998,14 +991,6 @@ summary .price,.plans h3 b,.usd{color:var(--amount);font-variant-numeric:tabular
 #primary-nav [aria-current=location]{color:var(--gold)}
 :is(section,main)[tabindex="-1"]:focus{outline:none}
 #projects,#services,#certificaciones{scroll-margin-top:0}
-#project-position{font-size:.79rem;letter-spacing:.01em;color:#bdc7d6;font-variant-numeric:tabular-nums}
-.project-controls{align-items:center;gap:16px;padding-top:14px}
-.project-arrow{top:calc(50% - 25px)}
-.project-meter{height:3px;order:0}
-.project-meter::before{background:var(--gold)}
-#project-play{height:36px;width:36px;justify-content:center;border-radius:50%;border:1px solid #38414d;color:var(--gold);background:#10161d}
-#project-play:hover{border-color:var(--gold)}
-#project-play[data-playing=true] .play,#project-play[data-playing=false] .pause{display:none}
 .project-links{column-gap:14px}
 .project-links .related-service{border-left:1px solid #343d49;padding-left:14px;min-height:16px;line-height:1.25}
 .project-links .project-shots a{height:clamp(56px,4.9vw,74px)}
@@ -1084,10 +1069,7 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
   .project-arrow::before{inset:3px}
   #project-prev{order:-1}
   #project-next{order:2}
-  #project-play{order:1}
   #project-track{margin-inline:0}
-  #project-position{font-size:.74rem}
-  .project-meter{width:clamp(38px,15vw,86px)}
   .project-links .project-shots a{height:clamp(50px,14.5vw,72px)}
   .project-links a{font-size:.82rem}
   .project-links .related-service{min-height:28px}
@@ -1166,10 +1148,8 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
   .project-links .related-service{padding-left:8px;border:0}
   .project-links .project-shots{gap:6px}
   .project-links .project-shots a{height:clamp(54px,15vw,82px);border-radius:7px}
-  .project-controls #project-play{height:44px;width:44px}
   .project-controls .project-arrow{width:46px;height:46px}
   .project-arrow::before{border-color:#dfbc805e;background:#dfbc800b}
-  #project-position{font-size:.8rem}
   #services{padding-top:22px}
   #sample-review,.proof-links a,.plans a{min-height:44px}
   .plans a{display:flex;width:100%;justify-content:center;border:1px solid #dfbc8055;border-radius:8px;background:#dfbc800a;margin-top:12px}
@@ -1199,7 +1179,7 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
   .bar .brand{font-size:.79rem}
   .bar .languages button{min-width:29px}
   .bar #menu{min-width:36px}
-  .actions svg,.project-meter,.project-links .open-project svg{display:none}
+  .actions svg,.project-links .open-project svg{display:none}
   .project-links{margin-inline:13px;column-gap:5px}
   .project-links .related-service{padding-left:3px}
   .evidence-filters button{font-size:.8rem}
@@ -1248,8 +1228,7 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
 
 /* One action row and manual navigation on single-card screens. */
 @media(max-width:670px){
-  .project-links .project-shots,.project-status .project-series,
-  .project-controls .project-meter,#project-play{display:none}
+  .project-links .project-shots,.project-status .project-series{display:none}
   .project-links{
     display:grid;grid-template-columns:auto 1fr auto;
     align-items:center;gap:0 clamp(12px,4vw,21px);padding:8px 0;
@@ -1275,7 +1254,7 @@ footer .reach a:last-child{border:1px solid #dfbc8070;padding:10px 15px;border-r
 
 /* Native touch scrolling. Keep the position available to screen readers. */
 @media(max-width:670px),(max-height:510px) and (pointer:coarse){
-  .project-controls .project-arrow,.project-controls .project-meter,#project-play{display:none}
+  .project-controls .project-arrow{display:none}
   .project-controls{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #project-track{scrollbar-width:none}
   #project-track::-webkit-scrollbar{display:none}

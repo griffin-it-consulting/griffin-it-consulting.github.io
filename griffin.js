@@ -146,21 +146,12 @@
     const controls = carousel.querySelector(".project-controls");
     const filters = find(".evidence-filters");
     const metadata = card => window.griffinEvidence[card.querySelector("[data-project]").dataset.project];
-    const meter = find(".project-meter");
     const status = find("#project-position");
-    const autoplay = find("#project-play");
-    const compact = matchMedia("(max-width: 670px), (max-height: 510px) and (pointer: coarse)");
-    let first = 0, visible = 1, direction = 1, timer, pending;
-    let playing = !reduced.matches, inView = false, hovered = false;
+    let first = 0, visible = 1, pending;
 
     function labelControls() {
       const es = document.documentElement.lang === "es";
       const end = visible > 1 ? "–" + (first + visible) : "";
-      status.setAttribute("aria-live", playing && !compact.matches ? "off" : "polite");
-      autoplay.dataset.playing = playing;
-      autoplay.title = autoplay.ariaLabel = playing
-        ? (es ? "Pausar carrusel" : "Pause carousel")
-        : (es ? "Reanudar carrusel" : "Resume carousel");
       const prefix = visible === 1 ? (es ? "Proyecto " : "Project ") : (es ? "Proyectos " : "Projects ");
       const position = prefix + (first + 1) + end + (es ? " de " : " of ") + cards.length;
       status.textContent = position;
@@ -184,30 +175,10 @@
       if (visible === count && first === start && status.textContent) return;
       visible = count;
       first = start;
-      meter.style.setProperty("--count", cards.length);
-      meter.style.setProperty("--visible", visible);
-      meter.style.setProperty("--first", first);
       labelControls();
     }
 
-    function schedule() {
-      clearTimeout(timer);
-      if (compact.matches || !playing || hovered || !inView || document.hidden || find("dialog[open]")) return;
-      timer = setTimeout(() => {
-        if (first === cards.length - visible) direction = -1;
-        if (first === 0) direction = 1;
-        move(first + direction);
-        schedule();
-      }, 6500);
-    }
-    function stopAutoplay() {
-      if (!playing) return;
-      playing = false;
-      labelControls();
-      schedule();
-    }
     function stepBy(delta) {
-      stopAutoplay();
       move((pending ?? first) + delta);
     }
     find("#project-prev").onclick = () => stepBy(-1);
@@ -221,30 +192,9 @@
       const delta = {ArrowLeft:-1, ArrowRight:1, Home:-current, End:cards.length-visible-current};
       stepBy(delta[event.key]);
     });
-    autoplay.onclick = () => {
-      playing = !playing;
-      labelControls();
-      schedule();
-    };
-    carousel.addEventListener("focusin", event => {
-      if (event.target !== autoplay) stopAutoplay();
-    });
-    track.addEventListener("pointerenter", event => {
-      hovered = event.pointerType === "mouse";
-      schedule();
-    });
-    track.addEventListener("pointerleave", () => { hovered = false; schedule(); });
-    track.addEventListener("pointerdown", stopAutoplay);
-    track.addEventListener("wheel", event => {
-      if (event.deltaX || event.shiftKey) stopAutoplay();
-    }, {passive:true});
     track.addEventListener("scroll", sync, {passive:true});
     track.addEventListener("scrollend", () => { pending = undefined; });
     new ResizeObserver(sync).observe(track);
-    new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= 0.45;
-      schedule();
-    }, {threshold:0.45}).observe(track);
     // Trace each diagram once as it comes into view, including after a swipe.
     const diagrams = new IntersectionObserver(entries => {
       let order = 0;
@@ -255,14 +205,6 @@
       }
     }, {threshold:.7});
     for (const diagram of track.querySelectorAll(".flow")) diagrams.observe(diagram);
-    document.addEventListener("visibilitychange", schedule);
-    const modals = new MutationObserver(schedule);
-    document.querySelectorAll("dialog").forEach(el => modals.observe(el, {attributeFilter:["open"]}));
-    compact.addEventListener("change", () => {
-      labelControls();
-      schedule();
-    });
-    reduced.addEventListener("change", stopAutoplay);
     new MutationObserver(labelControls).observe(document.documentElement, {attributeFilter:["lang"]});
     if (filters && window.griffinEvidence) {
       const options = filters.querySelectorAll("button");
@@ -271,7 +213,6 @@
         const matches = projects.filter(card => scope === "all" || metadata(card).local === (scope === "local"));
         button.querySelector("b").textContent = matches.reduce((sum, card) => sum + metadata(card).pictures.length, 0);
         button.onclick = () => {
-          stopAutoplay();
           for (const option of options) option.setAttribute("aria-pressed", option === button);
           for (const project of projects) project.hidden = !matches.includes(project);
           cards = matches;
